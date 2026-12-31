@@ -1,7 +1,7 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "SkoolBox",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "identifier": "com.foniolabs.skoolbox",
   "build": {
     "frontendDist": "../out",
@@ -12,7 +12,7 @@
   "app": {
     "windows": [
       {
-        "title": "SkoolBox AI Tutor",
+        "title": "SkoolBox",
         "width": 1280,
         "height": 800,
         "minWidth": 900,
@@ -41,7 +41,7 @@
       "icons/icon.ico"
     ],
     "category": "Education",
-    "shortDescription": "AI-powered teaching assistant for Nigerian secondary schools",
-    "longDescription": "SkoolBox is an offline-first learning platform with an AI tutor for secondary school students in underserved Nigerian communities."
+    "shortDescription": "Lesson notes, plans, tests and exams for teachers",
+    "longDescription": "SkoolBox helps teachers write lesson notes, lesson plans, tests, exams and quizzes on their own laptop, with or without internet."
   }
 }

@@ -149,7 +149,7 @@ Write-Note "archive: $(Get-Mb (Get-Item $archive).Length) MB"
 $config = @"
 ;!@Install@!UTF-8!
 Title="SkoolBox"
-BeginPrompt="Install SkoolBox, including the offline AI tutor?"
+BeginPrompt="Install SkoolBox, with Martha, your offline teaching assistant?"
 RunProgram="$installerName"
 ;!@InstallEnd@!
 "@

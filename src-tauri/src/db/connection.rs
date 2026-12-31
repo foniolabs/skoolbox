@@ -33,6 +33,21 @@ pub fn open_db(app: &AppHandle) -> Result<Connection, String> {
 pub fn init_db(conn: &Connection) -> Result<(), String> {
     conn.execute_batch(
         "
+        CREATE TABLE IF NOT EXISTS documents (
+            id TEXT PRIMARY KEY,
+            kind TEXT NOT NULL,
+            title TEXT NOT NULL,
+            class_level TEXT NOT NULL,
+            subject TEXT NOT NULL,
+            topic TEXT NOT NULL,
+            content TEXT NOT NULL,
+            updated_at TEXT NOT NULL,
+            -- What the AI first wrote, kept beside the teacher's corrections.
+            original_content TEXT NOT NULL DEFAULT '',
+            -- When the teacher confirmed the current text; empty means not checked.
+            checked_at TEXT NOT NULL DEFAULT ''
+        );
+
         CREATE TABLE IF NOT EXISTS students (
             id TEXT PRIMARY KEY,
             full_name TEXT NOT NULL,
@@ -413,6 +428,11 @@ pub fn init_db(conn: &Connection) -> Result<(), String> {
         ",
     )
     .map_err(|e| format!("Failed to create indexes: {}", e))?;
+
+    // Documents tables made before teacher review lack these; adding twice just errors.
+    for column in ["original_content", "checked_at"] {
+        let _ = conn.execute(&format!("ALTER TABLE documents ADD COLUMN {column} TEXT NOT NULL DEFAULT ''"), []);
+    }
 
     Ok(())
 }

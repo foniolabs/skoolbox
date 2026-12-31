@@ -94,6 +94,7 @@ pub fn run() {
             commands::ai::ask_ai_tutor,
             commands::ai::generate_quiz_ai,
             commands::ai::ask_student_tutor,
+            commands::ai::ask_martha,
             commands::ai::check_connectivity,
             // ── AI Agent (new — all 4 layers + memory + feedback) ───────────
             commands::agent::ai_agent_chat,
@@ -148,6 +149,15 @@ pub fn run() {
             commands::stt::stt_start,
             commands::stt::stt_stop,
             commands::stt::stt_cancel,
+            // ── Teacher documents ───────────────────────────────────────────
+            commands::documents::generate_document,
+            commands::documents::cancel_generation,
+            commands::documents::save_document,
+            commands::documents::list_documents,
+            commands::documents::delete_document,
+            commands::documents::export_document,
+            commands::school::get_school,
+            commands::school::save_school,
             // ── Level checks ────────────────────────────────────────────────
             commands::levels::save_level_check,
             commands::levels::get_level_checks,

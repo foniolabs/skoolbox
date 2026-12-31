@@ -1,6 +1,6 @@
 [package]
 name = "schoolbox"
-version = "0.1.0"
+version = "0.2.0"
 description = "SkoolBox AI Tutor - Offline-first learning platform"
 authors = ["Foniolabs"]
 license = "MIT"

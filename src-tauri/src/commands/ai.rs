@@ -1,3 +1,4 @@
+use tauri::ipc::Channel;
 use crate::ai::ollama;
 use crate::ai::prompts;
 use crate::ai::provider;
@@ -113,6 +114,25 @@ pub async fn ask_student_tutor(
     let system = prompts::student_tutor_prompt(&subject, &topic, &class_level);
     let response = provider::chat(&prov, &system, messages, 2000).await?;
     Ok(response)
+}
+
+/// Martha for teachers: offline, with the reply sent to the screen as it is written.
+#[tauri::command]
+pub async fn ask_martha(
+    messages: Vec<(String, String)>,
+    subject: String,
+    class_level: String,
+    on_text: Channel<String>,
+) -> Result<String, String> {
+    let model = ollama::best_installed_model()
+        .await
+        .ok_or("The AI model is not running yet. Wait a minute and try again, or restart SkoolBox.")?;
+    let system = prompts::teacher_assistant_prompt(&subject, &class_level);
+    ollama::stream_turns(&model, &system, messages, 1000, |piece| {
+        let _ = on_text.send(piece.to_string());
+        true
+    })
+    .await
 }
 
 /// Check whether the active AI backend is reachable (for online/offline UI state).

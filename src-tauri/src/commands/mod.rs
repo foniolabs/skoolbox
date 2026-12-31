@@ -8,3 +8,5 @@ pub mod classroom;
 pub mod curriculum;
 pub mod knowledge;
 pub mod levels;
+pub mod documents;
+pub mod school;

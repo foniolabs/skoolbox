@@ -1,5 +1,6 @@
-import { Bot } from 'lucide-react';
+import { MessageCircle } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { dropItalics } from '../../lib/docMarkdown';
 import type { ChatMessage as ChatMessageType } from '../../stores/useChatStore';
 
 interface ChatMessageProps {
@@ -8,7 +9,7 @@ interface ChatMessageProps {
 
 /** **bold** inside a line. */
 function inline(text: string): ReactNode[] {
-  return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
+  return dropItalics(text).split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
     part.startsWith('**') && part.endsWith('**') && part.length > 4 ? (
       <strong key={i} className="font-semibold">
         {part.slice(2, -2)}
@@ -23,7 +24,7 @@ function inline(text: string): ReactNode[] {
 function formatContent(content: string) {
   return content.split('\n').map((raw, i) => {
     const line = raw.trimEnd();
-    if (!line.trim()) return <div key={i} className="h-2" />;
+    if (!line.trim() || /^\s*([-*_])\1{2,}$/.test(line)) return <div key={i} className="h-2" />;
 
     const heading = line.match(/^\s*#{1,6}\s+(.*)$/);
     if (heading) {
@@ -73,23 +74,23 @@ export default function ChatMessage({ message }: ChatMessageProps) {
       {!isUser && (
         <div
           aria-hidden="true"
-          className="mb-5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-dark"
+          className="mb-5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-accent-light"
         >
-          <Bot className="h-4 w-4 text-white" />
+          <MessageCircle className="h-4 w-4 text-primary" />
         </div>
       )}
 
       <div className={`flex max-w-[85%] flex-col sm:max-w-[75%] ${isUser ? 'items-end' : 'items-start'}`}>
         <div
-          className={`space-y-1 rounded-2xl px-4 py-3 text-[15px] leading-relaxed ${
+          className={`space-y-1 rounded-xl px-3.5 py-2.5 text-[13.5px] leading-relaxed ${
             isUser
-              ? 'rounded-br-md bg-primary-dark text-white'
-              : 'rounded-bl-md bg-bg-secondary text-text-primary'
+              ? 'rounded-br-md bg-primary text-white'
+              : 'rounded-bl-md bg-bg-app text-text-primary'
           }`}
         >
           {formatContent(message.content)}
         </div>
-        <p className="mt-1 px-1 text-xs text-text-muted">{formatTime(message.timestamp)}</p>
+        <p className="mt-1 px-1 text-[11px] text-text-muted">{formatTime(message.timestamp)}</p>
       </div>
     </div>
   );

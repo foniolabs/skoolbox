@@ -55,37 +55,37 @@ function SidebarContent({
   const name = user?.full_name || roleLabel
 
   return (
-    <div className="flex h-full flex-col overflow-hidden bg-primary-dark text-white">
+    <div className="flex h-full flex-col overflow-hidden bg-bg-app text-text-primary">
       <div
-        className={`flex h-16 shrink-0 items-center ${collapsed ? 'justify-center' : 'justify-between px-5'}`}
+        className={`flex h-[56px] shrink-0 items-center ${collapsed ? 'justify-center' : 'justify-between px-4'}`}
       >
         <div className="flex items-center gap-2.5">
-          <img src={logo.src} alt="" className="h-8 w-auto rounded-md bg-white p-0.5" />
-          {!collapsed && <span className="text-lg font-bold tracking-tight">SkoolBox</span>}
+          <img src={logo.src} alt="" className="h-6 w-auto" />
+          {!collapsed && <span className="text-base font-bold tracking-[-0.03em]">SkoolBox</span>}
         </div>
         {onClose && (
           <button
             onClick={onClose}
             aria-label="Close menu"
-            className="flex h-11 w-11 items-center justify-center rounded-lg text-white/80 hover:bg-white/10"
+            className="flex h-11 w-11 items-center justify-center rounded-lg text-text-secondary hover:bg-[#ECEFF3]"
           >
             <X className="h-5 w-5" />
           </button>
         )}
       </div>
 
-      <nav aria-label="Main" className={`flex-1 space-y-6 overflow-y-auto overflow-x-hidden py-3 ${collapsed ? 'px-2' : 'px-3'}`}>
+      <nav aria-label="Main" className={`flex-1 space-y-4 overflow-y-auto overflow-x-hidden py-3 ${collapsed ? 'px-2' : 'px-3'}`}>
         {groups.map((group, i) => (
           <div key={group.title ?? i}>
             {group.title &&
               (collapsed ? (
-                <div aria-hidden="true" className="mx-2 mb-2 h-px bg-white/15" />
+                <div aria-hidden="true" className="mx-2 mb-2 h-px bg-border" />
               ) : (
-                <p className="mb-1.5 px-3 text-xs font-semibold uppercase tracking-wider text-white/60">
+                <p className="mb-1 px-2.5 text-xs font-medium text-text-muted">
                   {group.title}
                 </p>
               ))}
-            <ul className="space-y-1">
+            <ul className="space-y-0.5">
               {group.items.map(({ label, to, icon: Icon, end }) => (
                 <li key={to}>
                   <NavLink
@@ -94,16 +94,16 @@ function SidebarContent({
                     title={collapsed ? label : undefined}
                     aria-label={collapsed ? label : undefined}
                     className={({ isActive }) =>
-                      `flex min-h-[44px] items-center rounded-lg text-sm font-medium transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 ${
-                        collapsed ? 'justify-center' : 'gap-3 px-3'
+                      `flex min-h-[34px] items-center rounded-lg text-[13px] transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                        collapsed ? 'justify-center' : 'gap-2.5 px-2.5'
                       } ${
                         isActive
-                          ? 'bg-white text-primary-dark shadow-sm'
-                          : 'text-white/85 hover:bg-white/10 hover:text-white'
+                          ? 'bg-white font-medium text-primary shadow-card'
+                          : 'font-medium text-text-secondary hover:bg-[#ECEFF3] hover:text-text-primary'
                       }`
                     }
                   >
-                    <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
+                    <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
                     {!collapsed && <span className="whitespace-nowrap">{label}</span>}
                   </NavLink>
                 </li>
@@ -113,13 +113,13 @@ function SidebarContent({
         ))}
       </nav>
 
-      <div className={`shrink-0 space-y-1 border-t border-white/15 ${collapsed ? 'p-2' : 'p-3'}`}>
+      <div className={`shrink-0 space-y-1 border-t border-border ${collapsed ? 'p-2' : 'p-3'}`}>
         {typeof footer === 'function' ? footer(collapsed) : footer}
         {collapsed ? (
           <div className="flex flex-col items-center gap-1 py-1">
             <div
               title={`${name} (${roleLabel})`}
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-accent-light text-sm font-bold text-primary-dark"
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-accent-light text-xs font-medium text-primary"
             >
               {initials}
             </div>
@@ -127,30 +127,30 @@ function SidebarContent({
               onClick={handleLogout}
               aria-label="Sign out"
               title="Sign out"
-              className="flex h-11 w-11 items-center justify-center rounded-lg text-white/80 transition-colors hover:bg-white/10 hover:text-white"
+              className="flex h-11 w-11 items-center justify-center rounded-lg text-text-muted transition-colors hover:bg-[#ECEFF3] hover:text-text-primary"
             >
-              <LogOut className="h-[18px] w-[18px]" />
+              <LogOut className="h-4 w-4" />
             </button>
           </div>
         ) : (
-          <div className="flex items-center gap-3 rounded-lg px-3 py-2">
+          <div className="flex items-center gap-2.5 rounded-lg py-2 pl-1">
             <div
               aria-hidden="true"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent-light text-sm font-bold text-primary-dark"
+              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent-light text-[11px] font-medium text-primary"
             >
               {initials}
             </div>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-semibold">{name}</p>
-              <p className="text-xs text-white/70">{roleLabel}</p>
+              <p className="truncate text-[13px] font-medium">{name}</p>
+              <p className="text-[11px] text-text-muted">{roleLabel}</p>
             </div>
             <button
               onClick={handleLogout}
               aria-label="Sign out"
               title="Sign out"
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-white/80 transition-colors hover:bg-white/10 hover:text-white"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-text-muted transition-colors hover:bg-[#ECEFF3] hover:text-text-primary"
             >
-              <LogOut className="h-[18px] w-[18px]" />
+              <LogOut className="h-4 w-4" />
             </button>
           </div>
         )}
@@ -188,8 +188,8 @@ export default function Sidebar(props: SidebarProps) {
   return (
     <>
       <aside
-        className={`fixed inset-y-0 left-0 z-40 hidden print:!hidden transition-[width] duration-200 motion-reduce:transition-none lg:block ${
-          collapsed ? 'w-[72px]' : 'w-64'
+        className={`fixed inset-y-3 left-3 z-40 hidden print:!hidden transition-[width] duration-200 motion-reduce:transition-none lg:block ${
+          collapsed ? 'w-[56px]' : 'w-[204px]'
         }`}
       >
         <SidebarContent {...props} collapsed={collapsed} />
@@ -198,7 +198,7 @@ export default function Sidebar(props: SidebarProps) {
           aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           aria-expanded={!collapsed}
           title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-          className="absolute -right-3 top-[22px] z-10 flex h-6 w-6 items-center justify-center rounded-full border border-border bg-white text-text-secondary shadow transition-colors hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          className="absolute -right-3 top-[16px] z-10 flex h-6 w-6 items-center justify-center rounded-full border border-border bg-white text-text-secondary shadow transition-colors hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
           <CollapseIcon className="h-4 w-4" aria-hidden="true" />
         </button>

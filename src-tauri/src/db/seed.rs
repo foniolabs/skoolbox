@@ -419,7 +419,7 @@ pub fn seed_if_empty(conn: &Connection) -> Result<(), String> {
 
         -- Default settings
         INSERT OR IGNORE INTO settings (key, value) VALUES
-            ('school_name', 'SkoolBox Demo School'),
+            ('school_name', ''),
             ('tts_voice', 'Ezinne'),
             ('tts_speed', '1.0'),
             ('offline_mode', 'false'),

@@ -6,7 +6,7 @@ import { useAuthStore } from '../../stores/useAuthStore'
 import PageLoading from '../layout/PageLoading'
 
 export function homeFor(role?: string) {
-  return role === 'student' ? '/student' : '/dashboard'
+  return role === 'student' ? '/login' : '/home'
 }
 
 /**
@@ -32,15 +32,16 @@ export default function AuthGuard({ role, children }: { role: 'teacher' | 'stude
 /** For the sign-in pages and `/`: anyone already signed in goes to their home. */
 export function RedirectHome({ children }: { children?: ReactNode }) {
   const router = useRouter()
-  const { isLoggedIn, user } = useAuthStore()
+  const { isLoggedIn, user, logout } = useAuthStore()
   const [ready, setReady] = useState(false)
 
   useEffect(() => setReady(true), [])
 
   useEffect(() => {
-    if (ready && isLoggedIn) router.replace(homeFor(user?.role))
+    if (ready && isLoggedIn && user?.role === 'student') logout()
+    else if (ready && isLoggedIn) router.replace(homeFor(user?.role))
     else if (ready && !children) router.replace('/login')
-  }, [ready, isLoggedIn, user?.role, router, children])
+  }, [ready, isLoggedIn, user?.role, router, children, logout])
 
   return ready && !isLoggedIn && children ? <>{children}</> : <PageLoading />
 }

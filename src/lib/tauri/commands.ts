@@ -436,6 +436,22 @@ export async function askStudentTutor(data: {
   return invoke<string>('ask_student_tutor', data)
 }
 
+/** Martha for teachers. Calls `onText` with each new piece and resolves with the whole reply. */
+export async function askMartha(
+  data: { messages: [string, string][]; subject: string; classLevel: string },
+  onText: (piece: string) => void
+): Promise<string> {
+  if (!isTauri) {
+    const reply = await askStudentTutor({ ...data, topic: '' })
+    onText(reply)
+    return reply
+  }
+  const { Channel } = await import('@tauri-apps/api/core')
+  const channel = new Channel<string>()
+  channel.onmessage = onText
+  return invoke<string>('ask_martha', { ...data, onText: channel })
+}
+
 // ── Auth ─────────────────────────────────────────────
 
 export interface User {

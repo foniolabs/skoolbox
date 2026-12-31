@@ -5,10 +5,9 @@
 body {
   margin: 0;
   font-family: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
-  background-color: #F7F6F1;
-  color: #17231C;
-  line-height: 1.6;
-  word-spacing: 0.05em;
+  background-color: #F7F8FA;
+  color: #14284B;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -26,12 +25,12 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #C9CFC6;
+  background: #D3D7DE;
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #5F6E64;
+  background: #6B6A77;
 }
 
 /* Typing animation for whiteboard */
@@ -49,7 +48,9 @@ body {
 .animate-dot-3 { animation: bounce-dot 1.4s ease-in-out 0.4s infinite; }
 
 h1, h2, h3 {
-  letter-spacing: -0.015em;
+  letter-spacing: -0.035em;
+  word-spacing: 0.05em;
+  text-wrap: balance;
 }
 
 button:not(:disabled), a, [role='button'] {
@@ -58,12 +59,8 @@ button:not(:disabled), a, [role='button'] {
 
 /* Keyboard users always get a visible focus ring. */
 :focus-visible {
-  outline: 2px solid #25632D;
+  outline: 2px solid #1F4E8C;
   outline-offset: 2px;
-}
-
-aside :focus-visible {
-  outline-color: #fff;
 }
 
 @media (prefers-reduced-motion: reduce) {

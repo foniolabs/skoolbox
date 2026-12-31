@@ -9,8 +9,8 @@ export default function DemoBanner() {
   useEffect(() => setMounted(true), [])
   if (!mounted || isTauri) return null
   return (
-    <div className="bg-amber-100 px-4 py-2 text-center text-xs font-medium text-amber-900">
-      Demo with sample data. Nothing you change is saved, and the AI tutor needs the{' '}
+    <div className="print:hidden border-b border-border bg-white px-4 py-1.5 text-center text-xs text-text-secondary">
+      Demo with sample data. Nothing you change is saved, and writing documents needs the{' '}
       <a href="https://skoolbox.xyz/#download" className="font-semibold underline">
         desktop app
       </a>

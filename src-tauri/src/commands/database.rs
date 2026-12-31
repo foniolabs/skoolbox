@@ -535,6 +535,9 @@ pub fn get_setting(db: State<DbState>, key: String) -> Result<Option<String>, St
 
 #[tauri::command(async)]
 pub fn set_setting(db: State<DbState>, key: String, value: String) -> Result<(), String> {
+    if key.starts_with("school_") {
+        return Err("School details are changed on the School page.".into());
+    }
     let conn = db.db.lock().map_err(|e| e.to_string())?;
     conn.execute(
         "INSERT INTO settings (key, value) VALUES (?1, ?2) ON CONFLICT(key) DO UPDATE SET value = ?2",

@@ -131,6 +131,104 @@ async fn post_chat(
     Ok(parsed.message.content)
 }
 
+#[derive(Debug, Deserialize)]
+struct StreamLine {
+    message: Option<OllamaMessage>,
+    error: Option<String>,
+    #[serde(default)]
+    done: bool,
+}
+
+/// Single-turn call that hands each piece of text to `on_piece` as it arrives.
+/// Returning `false` from `on_piece` stops the model. Returns the text so far.
+pub async fn stream_chat(
+    model: &str,
+    system_prompt: &str,
+    user_message: &str,
+    max_tokens: u32,
+    on_piece: impl FnMut(&str) -> bool,
+) -> Result<String, String> {
+    let turns = vec![("user".to_string(), user_message.to_string())];
+    stream_turns(model, system_prompt, turns, max_tokens, on_piece).await
+}
+
+/// Like `stream_chat`, but with a whole conversation as `(role, text)` pairs.
+pub async fn stream_turns(
+    model: &str,
+    system_prompt: &str,
+    turns: Vec<(String, String)>,
+    max_tokens: u32,
+    mut on_piece: impl FnMut(&str) -> bool,
+) -> Result<String, String> {
+    // No overall timeout: a long note on a slow laptop takes minutes. Give up
+    // only if nothing at all arrives for a while.
+    let client = reqwest::Client::builder()
+        .read_timeout(std::time::Duration::from_secs(request_timeout_secs()))
+        .build()
+        .map_err(|e| e.to_string())?;
+    let message = |role: &str, content: &str| OllamaMessage {
+        role: role.to_string(),
+        content: content.to_string(),
+    };
+    let request = OllamaChatRequest {
+        model: model.to_string(),
+        messages: std::iter::once(message("system", system_prompt))
+            .chain(turns.iter().map(|(role, text)| message(role, text)))
+            .collect(),
+        stream: true,
+        options: OllamaOptions {
+            temperature: 0.4,
+            num_ctx: 4096,
+            num_predict: max_tokens,
+            num_thread: generation_threads(),
+        },
+        format: None,
+        keep_alive: "30m".to_string(),
+    };
+
+    let mut response = client
+        .post(format!("{}/api/chat", host()))
+        .json(&request)
+        .send()
+        .await
+        .map_err(|e| format!("Could not reach the AI model. Restart SkoolBox and try again. ({e})"))?;
+    if !response.status().is_success() {
+        let status = response.status();
+        let body = response.text().await.unwrap_or_default();
+        return Err(format!("The AI model returned an error {status}: {body}"));
+    }
+
+    // One JSON object per line; a network chunk can end in the middle of one.
+    let mut buffer: Vec<u8> = Vec::new();
+    let mut text = String::new();
+    while let Some(chunk) = response
+        .chunk()
+        .await
+        .map_err(|e| format!("The AI stopped responding: {e}"))?
+    {
+        buffer.extend_from_slice(&chunk);
+        while let Some(end) = buffer.iter().position(|&b| b == b'\n') {
+            let line: Vec<u8> = buffer.drain(..=end).collect();
+            let Ok(parsed) = serde_json::from_slice::<StreamLine>(&line) else {
+                continue;
+            };
+            if let Some(error) = parsed.error {
+                return Err(format!("The AI model returned an error: {error}"));
+            }
+            if let Some(m) = parsed.message {
+                text.push_str(&m.content);
+                if !on_piece(&m.content) {
+                    return Ok(text);
+                }
+            }
+            if parsed.done {
+                return Ok(text);
+            }
+        }
+    }
+    Err("The AI stopped before finishing. Try again.".to_string())
+}
+
 /// Single-turn call (mirrors `claude_api::call_claude`).
 pub async fn call_ollama(
     model: &str,
