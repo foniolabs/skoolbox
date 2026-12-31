@@ -5,6 +5,10 @@ import Button from '../shared/Button'
 import { updateStudent } from '../../lib/tauri/commands'
 
 const classLevelOptions = [
+  { label: 'Pry 1', value: 'Pry 1' },
+  { label: 'Pry 2', value: 'Pry 2' },
+  { label: 'Pry 3', value: 'Pry 3' },
+  { label: 'Pry 4', value: 'Pry 4' },
   { label: 'Pry 5', value: 'Pry 5' },
   { label: 'Pry 6', value: 'Pry 6' },
   { label: 'JSS1', value: 'JSS1' },

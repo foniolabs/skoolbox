@@ -5,6 +5,7 @@ import {
   BarChart3,
   BookOpen,
   ClipboardCheck,
+  Gauge,
   GraduationCap,
   LayoutDashboard,
   Library,
@@ -26,6 +27,7 @@ const groups: SidebarGroup[] = [
       { label: 'Prepare', to: '/prepare', icon: BookOpen },
       { label: 'Teach', to: '/teach', icon: GraduationCap },
       { label: 'Assess', to: '/assess', icon: ClipboardCheck },
+      { label: 'Level Check', to: '/levels', icon: Gauge },
       { label: 'Monitor', to: '/monitor', icon: BarChart3 },
       { label: 'Ask Martha', to: '/ask-martha', icon: MessageCircle },
     ],
@@ -52,7 +54,7 @@ export default function Layout({ children }: { children: ReactNode }) {
     <div
       className={`min-h-screen bg-bg-app transition-[padding-left] duration-200 motion-reduce:transition-none ${
         collapsed ? 'lg:pl-[72px]' : 'lg:pl-64'
-      }`}
+      } print:!pl-0`}
     >
       <Sidebar
         groups={groups}

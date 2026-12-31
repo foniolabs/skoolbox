@@ -188,7 +188,7 @@ export default function Sidebar(props: SidebarProps) {
   return (
     <>
       <aside
-        className={`fixed inset-y-0 left-0 z-40 hidden transition-[width] duration-200 motion-reduce:transition-none lg:block ${
+        className={`fixed inset-y-0 left-0 z-40 hidden print:!hidden transition-[width] duration-200 motion-reduce:transition-none lg:block ${
           collapsed ? 'w-[72px]' : 'w-64'
         }`}
       >
@@ -204,7 +204,7 @@ export default function Sidebar(props: SidebarProps) {
         </button>
       </aside>
 
-      <header className="sticky top-0 z-40 flex h-14 items-center gap-2 border-b border-border bg-white px-2 lg:hidden">
+      <header className="print:!hidden sticky top-0 z-40 flex h-14 items-center gap-2 border-b border-border bg-white px-2 lg:hidden">
         <button
           onClick={() => setOpen(true)}
           aria-label="Open menu"

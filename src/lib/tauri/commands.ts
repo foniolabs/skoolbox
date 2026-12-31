@@ -143,6 +143,52 @@ export async function createStudent(fullName: string, classLevel: string): Promi
   return invoke<Student>('create_student', { fullName, classLevel })
 }
 
+// ── Level check commands ──────────────────────────────
+
+export interface LevelCheck {
+  id: string
+  student_id: string
+  subject: string // 'reading' | 'numeracy'
+  level: number // 0 to 4
+  item_set: string // 'A' | 'B'
+  responses: string // JSON
+  checked_at: string
+}
+
+// The web demo keeps checks in memory only.
+let mockLevelChecks: LevelCheck[] = []
+
+export async function saveLevelCheck(data: {
+  studentId: string
+  subject: string
+  level: number
+  itemSet: string
+  responses: string
+}): Promise<LevelCheck> {
+  if (!isTauri) {
+    const check: LevelCheck = {
+      id: `lc-${Date.now()}`, student_id: data.studentId, subject: data.subject, level: data.level,
+      item_set: data.itemSet, responses: data.responses, checked_at: new Date().toISOString(),
+    }
+    mockLevelChecks = [...mockLevelChecks, check]
+    return check
+  }
+  return invoke<LevelCheck>('save_level_check', data)
+}
+
+export async function getLevelChecks(): Promise<LevelCheck[]> {
+  if (!isTauri) return mockLevelChecks
+  return invoke<LevelCheck[]>('get_level_checks')
+}
+
+export async function deleteLevelCheck(checkId: string): Promise<void> {
+  if (!isTauri) {
+    mockLevelChecks = mockLevelChecks.filter((c) => c.id !== checkId)
+    return
+  }
+  return invoke('delete_level_check', { checkId })
+}
+
 // ── Subject & Topic commands ──────────────────────────
 
 export async function getSubjects(classLevel?: string): Promise<Subject[]> {

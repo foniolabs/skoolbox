@@ -64,7 +64,7 @@ The app serves two roles in one binary:
 | Charts | [Recharts](https://recharts.org/) |
 | Math | [KaTeX](https://katex.org/) |
 | Animation | [Framer Motion](https://www.framer.com/motion/) |
-| Local DB | SQLite via `tauri-plugin-sql` |
+| Local DB | SQLite via [`rusqlite`](https://docs.rs/rusqlite/) in the Rust backend |
 | AI | [Anthropic Claude](https://www.anthropic.com/) |
 | TTS | Azure Speech Services + Web Speech API |
 
@@ -142,6 +142,64 @@ npm run build
 ```
 
 Built installers land in `src-tauri/target/release/bundle/`.
+
+---
+
+## Windows installer (offline build)
+
+The plain `tauri:build` above produces an app that expects Ollama to already be
+installed. A **release** installer instead carries its own model runtime, so a
+school can install it on a laptop that has never been online.
+
+It takes two steps, because **the model cannot go inside the installer**.
+`makensis` is a 32-bit process: it cannot memory-map a 2.4 GB model, and even a
+2.0 GB one leaves too little address space to write the output. Splitting the
+weights across several files does not help — the installer itself then exceeds
+the limit. So the installer is built lean, and the weights are wrapped around it:
+
+```powershell
+# 1. Stage the Ollama runtime (no weights) and build the installer
+./scripts/stage-windows-runtime.ps1 -SkipModel
+npm run tauri build -- --config src-tauri/tauri.windows.offline.conf.json
+
+# 2. Wrap installer + weights into one self-extracting exe (~2.6 GB)
+./scripts/build-windows-sfx.ps1
+```
+
+Teachers download and run the single `SkoolBox-Setup-offline.exe`. It extracts to
+a temp folder, runs the ordinary installer, and moves the weights into
+`%APPDATA%\com.foniolabs.skoolbox\`, where [`ai/runtime.rs`](src-tauri/src/ai/runtime.rs)
+finds them on first launch.
+
+The result is **too large for a GitHub Release** (2 GiB per-file limit), so it is
+distributed from external hosting. CI uploads it as a workflow artifact; download
+it from there and publish it to the shared drive.
+
+| Flag | Effect |
+|---|---|
+| `-SkipModel` | Stage the runtime only. Always used for the installer itself. |
+| `-GgufPath <file>` | Use a specific model — for a fine-tuned Martha checkpoint. Works on either script. |
+| `-IncludeCuda` | Keep the NVIDIA runners (adds ~1.7 GB). Only for machines with an NVIDIA GPU. |
+
+Downloads are cached in `%LOCALAPPDATA%\skoolbox-build`, so re-runs are fast.
+
+CI builds the same thing: **Actions → Release (Windows)**, which runs on demand
+or on a `v*` tag.
+
+> **Disk use:** each laptop ends up with roughly 4.8 GB — the weights land in
+> app data, and Ollama imports a second copy into its own model store.
+
+### What the release config changes
+
+The generated overlay (`src-tauri/tauri.windows.offline.conf.json`) is not
+committed — it is written from whatever was actually staged, which keeps the
+build from failing on a file that a given flag combination left out. It also:
+
+- builds **NSIS only** — a full bundle is past the size where MSI works, and NSIS
+  installs per-user, so teachers without admin rights can install it;
+- embeds the **full WebView2 installer** — Tauri's default downloads WebView2
+  during installation, which would break an offline install on a machine that
+  does not already have it.
 
 ---
 

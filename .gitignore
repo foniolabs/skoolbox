@@ -76,3 +76,8 @@ reviewer/node_modules/
 out/
 next-env.d.ts
 *.tsbuildinfo
+
+# Local secrets, worker state and build output
+.dev.vars
+.wrangler/
+target/

@@ -1,0 +1,90 @@
+name: Release (Windows)
+
+# Builds the Windows installer. Kept out of ci.yml because a Rust release build
+# plus a multi-GB download is far too slow to run on every pull request.
+#
+# The model cannot go inside the NSIS installer: makensis is a 32-bit process and
+# cannot memory-map a 2.4 GB model or write an installer that large. So the
+# installer is always built lean, and build-windows-sfx.ps1 wraps it together
+# with the weights into one self-extracting exe (~2.6 GB) that teachers download
+# and run. That file is too large for a GitHub Release (2 GiB per-file limit), so
+# it is uploaded as a workflow artifact and published to external hosting.
+#
+# Set include_model=false for a ~250 MB build when you only need to test the app.
+
+on:
+  workflow_dispatch:
+    inputs:
+      include_model:
+        description: "Wrap the model weights into a fully offline installer (~2.6 GB)"
+        type: boolean
+        default: true
+  push:
+    tags: ["v*"]
+
+jobs:
+  build:
+    name: build installer
+    runs-on: windows-latest
+    timeout-minutes: 120
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Only the Ollama zip is cached. Caching the 2.4 GB model too would eat most
+      # of the repo's 10 GB cache budget and evict the Rust cache, which saves far
+      # more build time.
+      - name: Cache Ollama runtime download
+        uses: actions/cache@v4
+        with:
+          path: ~/AppData/Local/skoolbox-build/ollama-windows-amd64-*.zip
+          key: skoolbox-runtime-ollama-v0.34.4
+
+      - name: Stage offline runtime
+        shell: pwsh
+        run: ./scripts/stage-windows-runtime.ps1 -SkipModel
+
+      - name: Build installer
+        run: npm run tauri build -- --config src-tauri/tauri.windows.offline.conf.json
+
+      # Downloads the weights itself if they are not already cached.
+      - name: Pack self-extracting offline installer
+        if: github.event_name != 'workflow_dispatch' || inputs.include_model
+        shell: pwsh
+        run: ./scripts/build-windows-sfx.ps1
+
+      - name: Upload offline installer
+        if: github.event_name != 'workflow_dispatch' || inputs.include_model
+        uses: actions/upload-artifact@v4
+        with:
+          name: skoolbox-windows-offline-installer
+          path: src-tauri/target/release/bundle/SkoolBox-Setup-offline.exe
+          if-no-files-found: error
+          retention-days: 30
+          # Already stored uncompressed on purpose; re-zipping 2.6 GB of quantised
+          # weights buys nothing and costs several minutes.
+          compression-level: 0
+
+      - name: Upload lean installer
+        if: github.event_name == 'workflow_dispatch' && !inputs.include_model
+        uses: actions/upload-artifact@v4
+        with:
+          name: skoolbox-windows-installer
+          path: src-tauri/target/release/bundle/nsis/*.exe
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0

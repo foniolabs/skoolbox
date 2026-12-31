@@ -148,6 +148,10 @@ pub fn run() {
             commands::stt::stt_start,
             commands::stt::stt_stop,
             commands::stt::stt_cancel,
+            // ── Level checks ────────────────────────────────────────────────
+            commands::levels::save_level_check,
+            commands::levels::get_level_checks,
+            commands::levels::delete_level_check,
             // ── Auth ────────────────────────────────────────────────────────
             commands::auth::login,
             commands::auth::register,

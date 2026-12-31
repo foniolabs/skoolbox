@@ -205,7 +205,7 @@ pub fn get_all_users(db: State<DbState>) -> Result<Vec<User>, String> {
 /// Remove a student and every record that references them, on a single
 /// connection. Keeps the DB consistent so deleted students don't linger on the
 /// dashboard/monitor views (which read the `students` table).
-fn cascade_delete_student(conn: &rusqlite::Connection, student_id: &str) -> Result<(), String> {
+pub(crate) fn cascade_delete_student(conn: &rusqlite::Connection, student_id: &str) -> Result<(), String> {
     for sql in [
         "DELETE FROM student_progress WHERE student_id = ?1",
         "DELETE FROM quiz_attempts WHERE student_id = ?1",
@@ -214,6 +214,7 @@ fn cascade_delete_student(conn: &rusqlite::Connection, student_id: &str) -> Resu
         "DELETE FROM student_mistakes WHERE student_id = ?1",
         "DELETE FROM conversation_summaries WHERE student_id = ?1",
         "DELETE FROM ai_feedback WHERE student_id = ?1",
+        "DELETE FROM level_checks WHERE student_id = ?1",
         "DELETE FROM users WHERE student_id = ?1",
         "DELETE FROM students WHERE id = ?1",
     ] {

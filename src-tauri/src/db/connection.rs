@@ -374,6 +374,25 @@ pub fn init_db(conn: &Connection) -> Result<(), String> {
     )
     .map_err(|e| format!("Failed to create generated_lessons table: {}", e))?;
 
+    // One-to-one reading and maths level checks. Every check is kept, so first
+    // and latest levels can be compared.
+    conn.execute_batch(
+        "
+        CREATE TABLE IF NOT EXISTS level_checks (
+            id TEXT PRIMARY KEY,
+            student_id TEXT NOT NULL,
+            subject TEXT NOT NULL,
+            level INTEGER NOT NULL,
+            item_set TEXT NOT NULL,
+            responses TEXT NOT NULL,
+            checked_at TEXT NOT NULL,
+            FOREIGN KEY (student_id) REFERENCES students(id)
+        );
+        CREATE INDEX IF NOT EXISTS idx_level_checks_student ON level_checks(student_id);
+        ",
+    )
+    .map_err(|e| format!("Failed to create level_checks table: {}", e))?;
+
     // Migrations for existing databases
     let _ = conn.execute("ALTER TABLE topics ADD COLUMN is_taught INTEGER DEFAULT 0", []);
     // Student lifecycle status: 'active' | 'suspended'. Suspended students can't log in.

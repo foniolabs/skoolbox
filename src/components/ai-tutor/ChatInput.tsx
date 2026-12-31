@@ -72,10 +72,6 @@ export default function ChatInput({ onSend, disabled = false }: ChatInputProps) 
             <SendHorizontal className="h-5 w-5" />
           </button>
         </div>
-        <p className="mt-2 text-center text-xs text-text-muted">
-          Martha can make mistakes. Check important facts.
-          <span className="hidden sm:inline"> Press Shift + Enter for a new line.</span>
-        </p>
       </div>
     </div>
   );

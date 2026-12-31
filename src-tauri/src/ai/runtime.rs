@@ -27,6 +27,10 @@ use tauri::{AppHandle, Manager};
 /// Name of the model seeded from the bundled GGUF (see `best_installed_model`).
 pub const BUNDLED_MODEL: &str = "martha";
 
+/// Weights file name, whether bundled beside the Modelfile or delivered into
+/// app data. Must match the `FROM` line in `Martha.offline.Modelfile`.
+const MODEL_FILE: &str = "skoolbox-qwen.gguf";
+
 /// Handle to the Ollama process we started, so it can be stopped on app exit.
 /// If Ollama was already running (dev machine), this holds `None` and we leave
 /// that server alone.
@@ -131,13 +135,63 @@ pub fn ensure_ollama(app: &AppHandle) -> Option<Child> {
         .path()
         .resolve("runtime/Martha.offline.Modelfile", tauri::path::BaseDirectory::Resource)
         .ok();
-    std::thread::spawn(move || seed_model(bin, store, modelfile));
+    let app_data = app.path().app_data_dir().ok();
+    std::thread::spawn(move || seed_model(bin, store, modelfile, app_data));
 
     child
 }
 
+/// Locate a Modelfile whose weights actually exist.
+///
+/// Weights ship beside the Modelfile when they are small enough to bundle. They
+/// are too large for the Windows installer (NSIS cannot produce an installer
+/// this size), so a release delivers them into app data instead — see
+/// `scripts/build-windows-sfx.ps1`. In that case the bundled Modelfile's
+/// relative `FROM` cannot resolve, so a copy is written next to the weights
+/// with an absolute path.
+fn resolve_modelfile(modelfile: Option<PathBuf>, app_data: Option<PathBuf>) -> Option<PathBuf> {
+    let modelfile = modelfile.filter(|p| p.exists())?;
+
+    if modelfile.with_file_name(MODEL_FILE).exists() {
+        return Some(modelfile);
+    }
+
+    let dir = app_data?;
+    let weights = dir.join(MODEL_FILE);
+    if !weights.exists() {
+        return None;
+    }
+
+    let template = std::fs::read_to_string(&modelfile)
+        .map_err(|e| log::error!("Could not read bundled Modelfile: {e}"))
+        .ok()?;
+    let rewritten = template
+        .lines()
+        .map(|line| {
+            if line.trim_start().starts_with("FROM ") {
+                format!("FROM {}", weights.display())
+            } else {
+                line.to_string()
+            }
+        })
+        .collect::<Vec<_>>()
+        .join("\n");
+
+    let generated = dir.join("Martha.generated.Modelfile");
+    std::fs::write(&generated, rewritten)
+        .map_err(|e| log::error!("Could not write generated Modelfile: {e}"))
+        .ok()?;
+    log::info!("Using weights delivered to app data ({}).", weights.display());
+    Some(generated)
+}
+
 /// Wait for the server, then import the bundled model if it isn't present yet.
-fn seed_model(bin: PathBuf, store: Option<PathBuf>, modelfile: Option<PathBuf>) {
+fn seed_model(
+    bin: PathBuf,
+    store: Option<PathBuf>,
+    modelfile: Option<PathBuf>,
+    app_data: Option<PathBuf>,
+) {
     // Wait up to ~20 s for `ollama serve` to accept connections.
     let mut ready = false;
     for _ in 0..40 {
@@ -157,9 +211,9 @@ fn seed_model(bin: PathBuf, store: Option<PathBuf>, modelfile: Option<PathBuf>) 
         return;
     }
 
-    let Some(modelfile) = modelfile.filter(|p| p.exists()) else {
+    let Some(modelfile) = resolve_modelfile(modelfile, app_data) else {
         log::warn!(
-            "No bundled Modelfile — cannot seed '{BUNDLED_MODEL}' offline. \
+            "No Modelfile with matching weights — cannot seed '{BUNDLED_MODEL}' offline. \
              (A dev machine can `ollama pull` instead.)"
         );
         return;

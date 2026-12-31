@@ -1,0 +1,1841 @@
+{
+ "qwen3-4b": {
+  "results": [
+   {
+    "kind": "math",
+    "id": "m01",
+    "ok": true,
+    "note": "got 530.0, want 530",
+    "tokens": 75,
+    "output": "Cost of 3 exercise books = 3 × ₦150 = ₦450  \nCost of 2 pencils = 2 × ₦40 = ₦80  \nTotal cost = ₦450 + ₦80 = ₦530  \n\nAnswer: 530"
+   },
+   {
+    "kind": "math",
+    "id": "m02",
+    "ok": true,
+    "note": "got 150.0, want 150",
+    "tokens": 61,
+    "output": "3/8 of 240 = (3 × 240) ÷ 8 = 720 ÷ 8 = 90 yams sold.\n\n240 - 90 = 150 yams left.\n\nAnswer: 150"
+   },
+   {
+    "kind": "math",
+    "id": "m03",
+    "ok": true,
+    "note": "got 360.0, want 360",
+    "tokens": 54,
+    "output": "15% of ₦2,400 = (15/100) × 2400 = 0.15 × 2400 = ₦360\n\nAnswer: 360"
+   },
+   {
+    "kind": "math",
+    "id": "m04",
+    "ok": true,
+    "note": "got 30.0, want 30",
+    "tokens": 45,
+    "output": "Perimeter of a rectangle = 2 × (length + width)  \n= 2 × (9 + 6)  \n= 2 × 15  \n= 30  \n\nAnswer: 30"
+   },
+   {
+    "kind": "math",
+    "id": "m05",
+    "ok": true,
+    "note": "got 24.0, want 24",
+    "tokens": 225,
+    "output": "Let Chika’s current age be $ x $.\n\nSince Chika is 3 times as old as her brother, her brother’s age is $ \\frac{x}{3} $.\n\nIn 4 years:\n- Chika’s age will be $ x + 4 $\n- Brother’s age will be $ \\frac{x}{3} + 4 $\n\nSum of their ages in 4 years:  \n$ (x + 4) + \\left( \\frac{x}{3} + 4 \\right) = 40 $\n\nSimplify:  \n$ x + \\frac{x}{3} + 8 = 40 $\n\n$ \\frac{3x + x}{3} + 8 = 40 $\n\n$ \\frac{4x}{3} + 8 = 40 $\n\nSubtract 8:  \n$ \\frac{4x}{3} = 32 $\n\nMultiply both sides by 3:  \n$ 4x = 96 $\n\nDivide by 4:  \n$ x = 24 $\n\nAnswer: 24"
+   },
+   {
+    "kind": "math",
+    "id": "m06",
+    "ok": true,
+    "note": "got 12.0, want 12",
+    "tokens": 51,
+    "output": "3x - 7 = 2x + 5  \nSubtract 2x from both sides:  \nx - 7 = 5  \nAdd 7 to both sides:  \nx = 12  \n\nAnswer: 12"
+   },
+   {
+    "kind": "math",
+    "id": "m07",
+    "ok": true,
+    "note": "got 25.0, want 25",
+    "tokens": 66,
+    "output": "Ratio of boys to girls = 3:5  \nTotal parts = 3 + 5 = 8  \nTotal pupils = 40  \n\nEach part = 40 ÷ 8 = 5  \n\nGirls = 5 parts = 5 × 5 = 25  \n\nAnswer: 25"
+   },
+   {
+    "kind": "math",
+    "id": "m08",
+    "ok": true,
+    "note": "got 72.0, want 72",
+    "tokens": 37,
+    "output": "Average speed = Total distance ÷ Total time  \n= 180 km ÷ 2.5 hours  \n= 72 km/h  \n\nAnswer: 72"
+   },
+   {
+    "kind": "math",
+    "id": "m09",
+    "ok": true,
+    "note": "got 1.42, want 1.42",
+    "tokens": 118,
+    "output": "To add 2/3 and 3/4:\n\nFind a common denominator: LCM of 3 and 4 is 12.\n\n2/3 = 8/12  \n3/4 = 9/12  \n\n8/12 + 9/12 = 17/12  \n\nConvert 17/12 to decimal:  \n17 ÷ 12 = 1.4166... ≈ 1.42 (correct to 2 decimal places)\n\nAnswer: 1.42"
+   },
+   {
+    "kind": "math",
+    "id": "m10",
+    "ok": true,
+    "note": "got 154.0, want 154",
+    "tokens": 71,
+    "output": "Area of a circle = πr²  \nGiven: r = 7 cm, π = 22/7  \n\nArea = (22/7) × 7²  \n= (22/7) × 49  \n= 22 × 7  \n= 154  \n\nAnswer: 154"
+   },
+   {
+    "kind": "math",
+    "id": "m11",
+    "ok": true,
+    "note": "got 15.0, want 15",
+    "tokens": 107,
+    "output": "Cost price = ₦8,000  \nSelling price = ₦9,200  \nProfit = 9200 - 8000 = ₦1,200  \n\nPercentage profit = (Profit ÷ Cost price) × 100  \n= (1200 ÷ 8000) × 100  \n= 0.15 × 100  \n= 15%\n\nAnswer: 15"
+   },
+   {
+    "kind": "math",
+    "id": "m12",
+    "ok": true,
+    "note": "got 23.0, want 23",
+    "tokens": 31,
+    "output": "2^5 = 32  \n3^2 = 9  \n32 - 9 = 23  \n\nAnswer: 23"
+   },
+   {
+    "kind": "math",
+    "id": "m13",
+    "ok": true,
+    "note": "got 3.0, want 3",
+    "tokens": 85,
+    "output": "We solve the quadratic equation:  \nx² - 5x + 6 = 0  \n\nFactor the quadratic:  \n(x - 2)(x - 3) = 0  \n\nSet each factor to zero:  \nx - 2 = 0 → x = 2  \nx - 3 = 0 → x = 3  \n\nThe larger root is 3.  \n\nAnswer: 3"
+   },
+   {
+    "kind": "math",
+    "id": "m14",
+    "ok": true,
+    "note": "got 5.0, want 5",
+    "tokens": 113,
+    "output": "We are asked to evaluate:\n\n$$\n\\log_{10} 1000 + \\log_{10} 100\n$$\n\nWe know that:\n\n- $\\log_{10} 1000 = \\log_{10} (10^3) = 3$\n- $\\log_{10} 100 = \\log_{10} (10^2) = 2$\n\nSo:\n\n$$\n3 + 2 = 5\n$$\n\nAnswer: 5"
+   },
+   {
+    "kind": "math",
+    "id": "m15",
+    "ok": true,
+    "note": "got 65000.0, want 65000",
+    "tokens": 116,
+    "output": "Simple interest formula:  \nI = P × r × t  \nWhere:  \nP = ₦50,000  \nr = 10% = 0.10  \nt = 3 years  \n\nInterest = 50000 × 0.10 × 3 = ₦15,000  \n\nTotal amount = Principal + Interest  \n= 50000 + 15000 = ₦65,000  \n\nAnswer: 65000"
+   },
+   {
+    "kind": "quiz",
+    "id": "q1",
+    "ok": true,
+    "note": "ok",
+    "tokens": 198,
+    "output": "{\"questions\":[{\"question\":\"What is 1/2 of 10?\",\"options\":[\"4\",\"5\",\"6\",\"8\"],\"correct_answer\":\"5\",\"explanation\":\"To find 1/2 of 10, divide 10 by 2, which gives 5.\"},{\"question\":\"Which fraction is equivalent to 3/6?\",\"options\":[\"1/2\",\"1/3\",\"2/3\",\"1/4\"],\"correct_answer\":\"1/2\",\"explanation\":\"3/6 simplifies to 1/2 because both numerator and denominator can be divided by 3.\"},{\"question\":\"What is the sum of 1/4 and 1/4?\",\"options\":[\"1/4\",\"1/2\",\"1/8\",\"2/4\"],\"correct_answer\":\"1/2\",\"explanation\":\"Adding 1/4 and 1/4 gives 2/4, which simplifies to 1/2.\"}]}"
+   },
+   {
+    "kind": "quiz",
+    "id": "q2",
+    "ok": true,
+    "note": "ok",
+    "tokens": 271,
+    "output": "{\n  \"questions\": [\n    {\n      \"question\": \"What is the main gas that plants absorb from the air during photosynthesis?\",\n      \"options\": [\n        \"Oxygen\",\n        \"Carbon dioxide\",\n        \"Nitrogen\",\n        \"Hydrogen\"\n      ],\n      \"correct_answer\": \"Carbon dioxide\",\n      \"explanation\": \"Plants absorb carbon dioxide from the air through their leaves during photosynthesis. This gas is used to produce glucose and oxygen.\"\n    },\n    {\n      \"question\": \"Where does photosynthesis mainly take place in a plant?\",\n      \"options\": [\n        \"Roots\",\n        \"Stem\",\n        \"Leaves\",\n        \"Flowers\"\n      ],\n      \"correct_answer\": \"Leaves\",\n      \"explanation\": \"The leaves contain chlorophyll, the green pigment that captures sunlight and enables photosynthesis to occur efficiently.\"\n    },\n    {\n      \"question\": \"What is released as a by-product of photosynthesis?\",\n      \"options\": [\n        \"Carbon dioxide\",\n        \"Oxygen\",\n        \"Water\",\n        \"Nitrogen\"\n      ],\n      \"correct_answer\": \"Oxygen\",\n      \"explanation\": \"During photosynthesis, plants use sunlight to convert carbon dioxide and water into glucose, and oxygen is released as a by-product.\"\n    }\n  ]\n}"
+   },
+   {
+    "kind": "quiz",
+    "id": "q3",
+    "ok": true,
+    "note": "ok",
+    "tokens": 203,
+    "output": "{\"questions\":[{\"question\":\"Which of the following is a noun?\",\"options\":[\"Run\",\"Jump\",\"Book\",\"Sing\"],\"correct_answer\":\"Book\",\"explanation\":\"A noun is a word that names a person, place, thing, or idea. 'Book' is a thing, so it is a noun.\"},{\"question\":\"Which of the following is a verb?\",\"options\":[\"Table\",\"Eat\",\"Chair\",\"Play\"],\"correct_answer\":\"Eat\",\"explanation\":\"A verb is a word that shows an action. 'Eat' shows an action, so it is a verb.\"},{\"question\":\"Which of these sentences uses a noun and a verb correctly?\",\"options\":[\"She go to school.\",\"He play football and run.\",\"The cat jump on the table.\",\"She likes to read books and write stories.\"],\"correct_answer\":\"She likes to read books and write stories.\",\"explanation\":\"This sentence includes both nouns (books, stories) and verbs (read, write), which are used correctly in context.\"}]}"
+   },
+   {
+    "kind": "quiz",
+    "id": "q4",
+    "ok": true,
+    "note": "ok",
+    "tokens": 291,
+    "output": "{\n  \"questions\": [\n    {\n      \"question\": \"Which of the following is the longest river in Nigeria?\",\n      \"options\": [\n        \"Niger River\",\n        \"Ogun River\",\n        \"Benue River\",\n        \"Cross River\"\n      ],\n      \"correct_answer\": \"Niger River\",\n      \"explanation\": \"The Niger River is the longest river in Nigeria, flowing from the south to the north and passing through several states before emptying into the Atlantic Ocean.\"\n    },\n    {\n      \"question\": \"What type of relief is found in the southern part of Nigeria?\",\n      \"options\": [\n        \"Plateau\",\n        \"Highlands\",\n        \"Lowlands\",\n        \"Mountains\"\n      ],\n      \"correct_answer\": \"Lowlands\",\n      \"explanation\": \"The southern part of Nigeria has lowland areas with flat or gently sloping terrain, which is suitable for farming and agriculture.\"\n    },\n    {\n      \"question\": \"Which river flows through the central part of Nigeria and joins the Niger River?\",\n      \"options\": [\n        \"Ogun River\",\n        \"Benue River\",\n        \"Cross River\",\n        \"Wase River\"\n      ],\n      \"correct_answer\": \"Benue River\",\n      \"explanation\": \"The Benue River flows through the central part of Nigeria and meets the Niger River, forming a major water system in the country.\"\n    }\n  ]\n}"
+   },
+   {
+    "kind": "quiz",
+    "id": "q5",
+    "ok": true,
+    "note": "ok",
+    "tokens": 272,
+    "output": "{\"questions\":[{\"question\":\"What is 34 + 25?\",\"options\":[\"59\",\"60\",\"58\",\"61\"],\"correct_answer\":\"59\",\"explanation\":\"34 + 25 = 59. Add the units (4 + 5 = 9) and the tens (30 + 20 = 50), then combine to get 59.\"},{\"question\":\"What is 46 + 17?\",\"options\":[\"63\",\"62\",\"64\",\"65\"],\"correct_answer\":\"63\",\"explanation\":\"46 + 17 = 63. Add the units (6 + 7 = 13, write 3, carry 1), then add the tens (4 + 1 + 1 = 6), so it becomes 63.\"},{\"question\":\"What is 28 + 35?\",\"options\":[\"63\",\"62\",\"64\",\"65\"],\"correct_answer\":\"63\",\"explanation\":\"28 + 35 = 63. Add the units (8 + 5 = 13, write 3, carry 1), then add the tens (2 + 3 + 1 = 6), so it becomes 63.\"}]}"
+   },
+   {
+    "kind": "lesson",
+    "id": "l1",
+    "ok": true,
+    "note": "ok",
+    "tokens": 581,
+    "output": "{\n  \"title\": \"Understanding Simple Fractions\",\n  \"objectives\": [\n    \"Students will be able to identify simple fractions (e.g., 1/2, 1/3, 1/4) in real-life contexts.\",\n    \"Students will be able to represent fractions using visual models such as circles and rectangles.\",\n    \"Students will be able to compare simple fractions using diagrams and verbal explanations.\"\n  ],\n  \"materials\": [\n    \"Paper cutouts of circles and rectangles divided into equal parts\",\n    \"Pencils and crayons\",\n    \"Whiteboard and markers\",\n    \"Fraction cards (1/2, 1/3, 1/4, 2/4, 3/4)\",\n    \"Worksheet with fraction exercises\"\n  ],\n  \"activities\": [\n    {\n      \"minutes\": 10,\n      \"description\": \"The teacher introduces the concept of fractions using a real-life example (e.g., sharing a pizza or a chocolate bar). The class discusses how one piece out of two, three, or four equal parts is called a fraction. The teacher draws a circle and divides it into halves, thirds, and fourths, labeling each part with the correct fraction. Students follow along and identify the parts.\"\n    },\n    {\n      \"minutes\": 10,\n      \"description\": \"Students work in pairs to draw their own shapes (circles or rectangles) and divide them into equal parts. They label each part with the correct fraction (e.g., 1/4, 2/4). The teacher circulates to assist and correct misconceptions. Afterward, students share their drawings with the class and explain what fraction each part represents.\"\n    },\n    {\n      \"minutes\": 10,\n      \"description\": \"The teacher presents two fraction cards (e.g., 1/2 and 1/4) and asks students to compare them using visual models. Students use paper cutouts to show which fraction is larger. The class discusses the reasoning behind the comparison. Then, students complete a short worksheet where they match fractions to pictures and circle the larger fraction.\"\n    },\n    {\n      \"minutes\": 10,\n      \"description\": \"Students complete a group activity where they create a 'Fraction Story' using a real-life scenario (e.g., sharing a cake among friends). Each group presents their story, explaining how fractions are used. The teacher asks follow-up questions to reinforce understanding and ensure all students can explain fractions in context.\"\n    }\n  ],\n  \"assessment\": \"The teacher evaluates students' understanding through observation during group activities, accuracy in drawing and labeling fractions, and their ability to explain fraction comparisons verbally during the group presentation. A quick exit ticket is given at the end: students write down one fraction they learned and explain what it means in their own words.\"\n}"
+   },
+   {
+    "kind": "lesson",
+    "id": "l2",
+    "ok": true,
+    "note": "ok",
+    "tokens": 429,
+    "output": "{\n  \"title\": \"Understanding Linear Equations\",\n  \"objectives\": [\n    \"Students will be able to define a linear equation and identify its components.\",\n    \"Students will be able to solve simple linear equations using inverse operations.\",\n    \"Students will be able to apply linear equations to solve real-life word problems.\"\n  ],\n  \"materials\": [\n    \"Whiteboard and markers\",\n    \"Worksheet on linear equations\",\n    \"Real-life problem cards (e.g., age, cost, distance)\",\n    \"Pencil and eraser\"\n  ],\n  \"activities\": [\n    {\n      \"minutes\": 10,\n      \"description\": \"The teacher introduces linear equations using real-life examples (e.g., cost of apples, distance traveled). Students participate in a group discussion to identify patterns in equations like 2x + 3 = 7. The teacher writes examples on the board and explains the structure of linear equations (ax + b = c).\"\n    },\n    {\n      \"minutes\": 10,\n      \"description\": \"Students work in pairs to solve simple linear equations (e.g., 3x - 5 = 10) using inverse operations. The teacher circulates to provide guidance and correct misconceptions. A quick class check is done to ensure understanding.\"\n    },\n    {\n      \"minutes\": 10,\n      \"description\": \"Students are given real-life word problems (e.g., 'A boy has 5 more books than his sister. Together they have 25 books. How many books does each have?') and are asked to translate them into linear equations and solve them. The teacher facilitates discussion and reviews solutions.\"\n    },\n    {\n      \"minutes\": 10,\n      \"description\": \"Students complete a short independent worksheet with 5 linear equations to solve. The teacher collects the worksheets for assessment and provides feedback during the next class.\"\n    }\n  ],\n  \"assessment\": \"Students are assessed through their participation in group discussions, accuracy in solving equations during pair work, and correct translation and solution of real-life word problems on the worksheet.\"\n}"
+   },
+   {
+    "kind": "follow",
+    "id": "i1",
+    "ok": true,
+    "note": "49 words",
+    "tokens": 66,
+    "output": "Photosynthesis is how green plants make their own food using sunlight, water, and carbon dioxide. They use sunlight to turn water and air into sugar (food) and oxygen (which we breathe). It’s like a plant’s magic trick – sunshine powers it to grow and give us fresh air! 🌿☀️🌱"
+   },
+   {
+    "kind": "follow",
+    "id": "i2",
+    "ok": true,
+    "note": "ok",
+    "tokens": 23,
+    "output": "1. Lagos  \n2. Kano  \n3. Niger  \n4. Oyo  \n5. Benue"
+   },
+   {
+    "kind": "follow",
+    "id": "i3",
+    "ok": true,
+    "note": "YES",
+    "tokens": 2,
+    "output": "YES"
+   },
+   {
+    "kind": "hard",
+    "id": "h01",
+    "ok": true,
+    "note": "got 3870.0, want 3870",
+    "tokens": 136,
+    "output": "Original price = ₦4,500  \nDiscount = 20% of 4,500 = 0.20 × 4500 = ₦900  \nDiscounted price = 4500 – 900 = ₦3,600  \n\nVAT = 7.5% of 3600 = 0.075 × 3600 = ₦270  \n\nTotal amount paid = 3600 + 270 = ₦3,870  \n\nAnswer: 3870"
+   },
+   {
+    "kind": "hard",
+    "id": "h02",
+    "ok": true,
+    "note": "got 300.0, want 300",
+    "tokens": 236,
+    "output": "Let the price of one pen be *p* and the price of one book be *b*.\n\nFrom the problem:\n\n1) 2p + 3b = 1300  \n2) 4p + b = 1100\n\nWe solve these equations.\n\nFirst, simplify equation (2):  \n4p + b = 1100 → b = 1100 - 4p\n\nSubstitute into equation (1):\n\n2p + 3(1100 - 4p) = 1300  \n2p + 3300 - 12p = 1300  \n-10p + 3300 = 1300  \n-10p = 1300 - 3300  \n-10p = -2000  \np = 200\n\nNow find b:  \nb = 1100 - 4(200) = 1100 - 800 = 300\n\nAnswer: 300"
+   },
+   {
+    "kind": "hard",
+    "id": "h03",
+    "ok": true,
+    "note": "got 26620.0, want 26620",
+    "tokens": 167,
+    "output": "We use the compound interest formula:\n\n$$\nA = P(1 + r)^t\n$$\n\nWhere:  \n- $ A $ = amount after time $ t $  \n- $ P = 20000 $ (principal)  \n- $ r = 10\\% = 0.10 $  \n- $ t = 3 $ years  \n\n$$\nA = 20000(1 + 0.10)^3 = 20000(1.1)^3\n$$\n\n$$\n1.1^3 = 1.331\n$$\n\n$$\nA = 20000 \\times 1.331 = 26620\n$$\n\nAnswer: 26620"
+   },
+   {
+    "kind": "hard",
+    "id": "h04",
+    "ok": true,
+    "note": "got 0.583, want 0.583",
+    "tokens": 73,
+    "output": "Total number of balls = 4 (red) + 5 (blue) + 3 (green) = 12  \nNumber of balls that are NOT blue = 4 + 3 = 7  \n\nProbability of NOT blue = 7 / 12 ≈ 0.583  \n\nAnswer: 0.583"
+   },
+   {
+    "kind": "hard",
+    "id": "h05",
+    "ok": true,
+    "note": "got 36.0, want 36",
+    "tokens": 102,
+    "output": "To find when the two bells will next ring together, we need to find the **Least Common Multiple (LCM)** of 12 and 18.\n\n- Prime factors:\n  - 12 = 2² × 3\n  - 18 = 2 × 3²\n\nLCM = 2² × 3² = 4 × 9 = 36\n\nSo, they will ring together every 36 minutes.\n\nAnswer: 36"
+   },
+   {
+    "kind": "hard",
+    "id": "h06",
+    "ok": true,
+    "note": "got 72.0, want 72",
+    "tokens": 129,
+    "output": "Mean = sum of scores ÷ number of scores  \nGiven mean = 68, number of scores = 5  \n\nSo, sum of scores = 68 × 5 = 340  \n\nSum of four known scores = 55 + 72 + 80 + 61  \n= 55 + 72 = 127  \n127 + 80 = 207  \n207 + 61 = 268  \n\nFifth score = 340 − 268 = 72  \n\nAnswer: 72"
+   },
+   {
+    "kind": "hard",
+    "id": "h07",
+    "ok": true,
+    "note": "got 120.0, want 120",
+    "tokens": 232,
+    "output": "Let the capacity of the tank be $ C $ litres.\n\nInitially, the tank is $ \\frac{2}{5} $ full, so it contains $ \\frac{2}{5}C $ litres.\n\nAfter adding 36 litres, it becomes $ \\frac{7}{10} $ full, so it contains $ \\frac{7}{10}C $ litres.\n\nThe difference is 36 litres:\n\n$$\n\\frac{7}{10}C - \\frac{2}{5}C = 36\n$$\n\nConvert $ \\frac{2}{5} $ to tenths: $ \\frac{2}{5} = \\frac{4}{10} $\n\n$$\n\\frac{7}{10}C - \\frac{4}{10}C = \\frac{3}{10}C = 36\n$$\n\nMultiply both sides by $ \\frac{10}{3} $:\n\n$$\nC = 36 \\times \\frac{10}{3} = 120\n$$\n\nAnswer: 120"
+   },
+   {
+    "kind": "hard",
+    "id": "h08",
+    "ok": true,
+    "note": "got 26600.0, want 26600",
+    "tokens": 84,
+    "output": "Fuel used per 100 km = 8 litres  \nSo, fuel used for 350 km = (8/100) × 350 = 28 litres  \n\nCost per litre = ₦950  \nTotal cost = 28 × 950 = ₦26,600  \n\nAnswer: 26600"
+   },
+   {
+    "kind": "hard",
+    "id": "h09",
+    "ok": true,
+    "note": "got 6.0, want 6",
+    "tokens": 87,
+    "output": "Total pupils = 45  \nFootball players = 28  \nVolleyball players = 21  \nBoth = 10  \n\nUsing the principle of inclusion-exclusion:  \nPlayers who play football or volleyball = 28 + 21 - 10 = 39  \n\nSo, pupils who play **neither** = 45 - 39 = 6  \n\nAnswer: 6"
+   },
+   {
+    "kind": "hard",
+    "id": "h10",
+    "ok": true,
+    "note": "got 45.0, want 45",
+    "tokens": 75,
+    "output": "f(x) = 2x² - 3x + 1  \nf(-4) = 2(-4)² - 3(-4) + 1  \n= 2(16) + 12 + 1  \n= 32 + 12 + 1  \n= 45  \n\nAnswer: 45"
+   },
+   {
+    "kind": "facts",
+    "id": "k1",
+    "ok": false,
+    "note": "Bakura",
+    "tokens": 4,
+    "output": "Bakura"
+   },
+   {
+    "kind": "facts",
+    "id": "k2",
+    "ok": true,
+    "note": "36",
+    "tokens": 3,
+    "output": "36"
+   },
+   {
+    "kind": "facts",
+    "id": "k3",
+    "ok": true,
+    "note": "Carbon dioxide",
+    "tokens": 3,
+    "output": "Carbon dioxide"
+   },
+   {
+    "kind": "facts",
+    "id": "k4",
+    "ok": true,
+    "note": "taught",
+    "tokens": 3,
+    "output": "taught"
+   },
+   {
+    "kind": "facts",
+    "id": "k5",
+    "ok": true,
+    "note": "Niger and Benue",
+    "tokens": 6,
+    "output": "Niger and Benue"
+   }
+  ],
+  "meta": {
+   "results": [
+    {
+     "kind": "math",
+     "id": "m01",
+     "ok": true,
+     "note": "got 530.0, want 530",
+     "tokens": 75,
+     "output": "Cost of 3 exercise books = 3 × ₦150 = ₦450  \nCost of 2 pencils = 2 × ₦40 = ₦80  \nTotal cost = ₦450 + ₦80 = ₦530  \n\nAnswer: 530"
+    },
+    {
+     "kind": "math",
+     "id": "m02",
+     "ok": true,
+     "note": "got 150.0, want 150",
+     "tokens": 61,
+     "output": "3/8 of 240 = (3 × 240) ÷ 8 = 720 ÷ 8 = 90 yams sold.\n\n240 - 90 = 150 yams left.\n\nAnswer: 150"
+    },
+    {
+     "kind": "math",
+     "id": "m03",
+     "ok": true,
+     "note": "got 360.0, want 360",
+     "tokens": 54,
+     "output": "15% of ₦2,400 = (15/100) × 2400 = 0.15 × 2400 = ₦360\n\nAnswer: 360"
+    },
+    {
+     "kind": "math",
+     "id": "m04",
+     "ok": true,
+     "note": "got 30.0, want 30",
+     "tokens": 45,
+     "output": "Perimeter of a rectangle = 2 × (length + width)  \n= 2 × (9 + 6)  \n= 2 × 15  \n= 30  \n\nAnswer: 30"
+    },
+    {
+     "kind": "math",
+     "id": "m05",
+     "ok": true,
+     "note": "got 24.0, want 24",
+     "tokens": 225,
+     "output": "Let Chika’s current age be $ x $.\n\nSince Chika is 3 times as old as her brother, her brother’s age is $ \\frac{x}{3} $.\n\nIn 4 years:\n- Chika’s age will be $ x + 4 $\n- Brother’s age will be $ \\frac{x}{3} + 4 $\n\nSum of their ages in 4 years:  \n$ (x + 4) + \\left( \\frac{x}{3} + 4 \\right) = 40 $\n\nSimplify:  \n$ x + \\frac{x}{3} + 8 = 40 $\n\n$ \\frac{3x + x}{3} + 8 = 40 $\n\n$ \\frac{4x}{3} + 8 = 40 $\n\nSubtract 8:  \n$ \\frac{4x}{3} = 32 $\n\nMultiply both sides by 3:  \n$ 4x = 96 $\n\nDivide by 4:  \n$ x = 24 $\n\nAnswer: 24"
+    },
+    {
+     "kind": "math",
+     "id": "m06",
+     "ok": true,
+     "note": "got 12.0, want 12",
+     "tokens": 51,
+     "output": "3x - 7 = 2x + 5  \nSubtract 2x from both sides:  \nx - 7 = 5  \nAdd 7 to both sides:  \nx = 12  \n\nAnswer: 12"
+    },
+    {
+     "kind": "math",
+     "id": "m07",
+     "ok": true,
+     "note": "got 25.0, want 25",
+     "tokens": 66,
+     "output": "Ratio of boys to girls = 3:5  \nTotal parts = 3 + 5 = 8  \nTotal pupils = 40  \n\nEach part = 40 ÷ 8 = 5  \n\nGirls = 5 parts = 5 × 5 = 25  \n\nAnswer: 25"
+    },
+    {
+     "kind": "math",
+     "id": "m08",
+     "ok": true,
+     "note": "got 72.0, want 72",
+     "tokens": 37,
+     "output": "Average speed = Total distance ÷ Total time  \n= 180 km ÷ 2.5 hours  \n= 72 km/h  \n\nAnswer: 72"
+    },
+    {
+     "kind": "math",
+     "id": "m09",
+     "ok": true,
+     "note": "got 1.42, want 1.42",
+     "tokens": 118,
+     "output": "To add 2/3 and 3/4:\n\nFind a common denominator: LCM of 3 and 4 is 12.\n\n2/3 = 8/12  \n3/4 = 9/12  \n\n8/12 + 9/12 = 17/12  \n\nConvert 17/12 to decimal:  \n17 ÷ 12 = 1.4166... ≈ 1.42 (correct to 2 decimal places)\n\nAnswer: 1.42"
+    },
+    {
+     "kind": "math",
+     "id": "m10",
+     "ok": true,
+     "note": "got 154.0, want 154",
+     "tokens": 71,
+     "output": "Area of a circle = πr²  \nGiven: r = 7 cm, π = 22/7  \n\nArea = (22/7) × 7²  \n= (22/7) × 49  \n= 22 × 7  \n= 154  \n\nAnswer: 154"
+    },
+    {
+     "kind": "math",
+     "id": "m11",
+     "ok": true,
+     "note": "got 15.0, want 15",
+     "tokens": 107,
+     "output": "Cost price = ₦8,000  \nSelling price = ₦9,200  \nProfit = 9200 - 8000 = ₦1,200  \n\nPercentage profit = (Profit ÷ Cost price) × 100  \n= (1200 ÷ 8000) × 100  \n= 0.15 × 100  \n= 15%\n\nAnswer: 15"
+    },
+    {
+     "kind": "math",
+     "id": "m12",
+     "ok": true,
+     "note": "got 23.0, want 23",
+     "tokens": 31,
+     "output": "2^5 = 32  \n3^2 = 9  \n32 - 9 = 23  \n\nAnswer: 23"
+    },
+    {
+     "kind": "math",
+     "id": "m13",
+     "ok": true,
+     "note": "got 3.0, want 3",
+     "tokens": 85,
+     "output": "We solve the quadratic equation:  \nx² - 5x + 6 = 0  \n\nFactor the quadratic:  \n(x - 2)(x - 3) = 0  \n\nSet each factor to zero:  \nx - 2 = 0 → x = 2  \nx - 3 = 0 → x = 3  \n\nThe larger root is 3.  \n\nAnswer: 3"
+    },
+    {
+     "kind": "math",
+     "id": "m14",
+     "ok": true,
+     "note": "got 5.0, want 5",
+     "tokens": 113,
+     "output": "We are asked to evaluate:\n\n$$\n\\log_{10} 1000 + \\log_{10} 100\n$$\n\nWe know that:\n\n- $\\log_{10} 1000 = \\log_{10} (10^3) = 3$\n- $\\log_{10} 100 = \\log_{10} (10^2) = 2$\n\nSo:\n\n$$\n3 + 2 = 5\n$$\n\nAnswer: 5"
+    },
+    {
+     "kind": "math",
+     "id": "m15",
+     "ok": true,
+     "note": "got 65000.0, want 65000",
+     "tokens": 116,
+     "output": "Simple interest formula:  \nI = P × r × t  \nWhere:  \nP = ₦50,000  \nr = 10% = 0.10  \nt = 3 years  \n\nInterest = 50000 × 0.10 × 3 = ₦15,000  \n\nTotal amount = Principal + Interest  \n= 50000 + 15000 = ₦65,000  \n\nAnswer: 65000"
+    },
+    {
+     "kind": "quiz",
+     "id": "q1",
+     "ok": true,
+     "note": "ok",
+     "tokens": 198,
+     "output": "{\"questions\":[{\"question\":\"What is 1/2 of 10?\",\"options\":[\"4\",\"5\",\"6\",\"8\"],\"correct_answer\":\"5\",\"explanation\":\"To find 1/2 of 10, divide 10 by 2, which gives 5.\"},{\"question\":\"Which fraction is equivalent to 3/6?\",\"options\":[\"1/2\",\"1/3\",\"2/3\",\"1/4\"],\"correct_answer\":\"1/2\",\"explanation\":\"3/6 simplifies to 1/2 because both numerator and denominator can be divided by 3.\"},{\"question\":\"What is the sum of 1/4 and 1/4?\",\"options\":[\"1/4\",\"1/2\",\"1/8\",\"2/4\"],\"correct_answer\":\"1/2\",\"explanation\":\"Adding 1/4 and 1/4 gives 2/4, which simplifies to 1/2.\"}]}"
+    },
+    {
+     "kind": "quiz",
+     "id": "q2",
+     "ok": true,
+     "note": "ok",
+     "tokens": 271,
+     "output": "{\n  \"questions\": [\n    {\n      \"question\": \"What is the main gas that plants absorb from the air during photosynthesis?\",\n      \"options\": [\n        \"Oxygen\",\n        \"Carbon dioxide\",\n        \"Nitrogen\",\n        \"Hydrogen\"\n      ],\n      \"correct_answer\": \"Carbon dioxide\",\n      \"explanation\": \"Plants absorb carbon dioxide from the air through their leaves during photosynthesis. This gas is used to produce glucose and oxygen.\"\n    },\n    {\n      \"question\": \"Where does photosynthesis mainly take place in a plant?\",\n      \"options\": [\n        \"Roots\",\n        \"Stem\",\n        \"Leaves\",\n        \"Flowers\"\n      ],\n      \"correct_answer\": \"Leaves\",\n      \"explanation\": \"The leaves contain chlorophyll, the green pigment that captures sunlight and enables photosynthesis to occur efficiently.\"\n    },\n    {\n      \"question\": \"What is released as a by-product of photosynthesis?\",\n      \"options\": [\n        \"Carbon dioxide\",\n        \"Oxygen\",\n        \"Water\",\n        \"Nitrogen\"\n      ],\n      \"correct_answer\": \"Oxygen\",\n      \"explanation\": \"During photosynthesis, plants use sunlight to convert carbon dioxide and water into glucose, and oxygen is released as a by-product.\"\n    }\n  ]\n}"
+    },
+    {
+     "kind": "quiz",
+     "id": "q3",
+     "ok": true,
+     "note": "ok",
+     "tokens": 203,
+     "output": "{\"questions\":[{\"question\":\"Which of the following is a noun?\",\"options\":[\"Run\",\"Jump\",\"Book\",\"Sing\"],\"correct_answer\":\"Book\",\"explanation\":\"A noun is a word that names a person, place, thing, or idea. 'Book' is a thing, so it is a noun.\"},{\"question\":\"Which of the following is a verb?\",\"options\":[\"Table\",\"Eat\",\"Chair\",\"Play\"],\"correct_answer\":\"Eat\",\"explanation\":\"A verb is a word that shows an action. 'Eat' shows an action, so it is a verb.\"},{\"question\":\"Which of these sentences uses a noun and a verb correctly?\",\"options\":[\"She go to school.\",\"He play football and run.\",\"The cat jump on the table.\",\"She likes to read books and write stories.\"],\"correct_answer\":\"She likes to read books and write stories.\",\"explanation\":\"This sentence includes both nouns (books, stories) and verbs (read, write), which are used correctly in context.\"}]}"
+    },
+    {
+     "kind": "quiz",
+     "id": "q4",
+     "ok": true,
+     "note": "ok",
+     "tokens": 291,
+     "output": "{\n  \"questions\": [\n    {\n      \"question\": \"Which of the following is the longest river in Nigeria?\",\n      \"options\": [\n        \"Niger River\",\n        \"Ogun River\",\n        \"Benue River\",\n        \"Cross River\"\n      ],\n      \"correct_answer\": \"Niger River\",\n      \"explanation\": \"The Niger River is the longest river in Nigeria, flowing from the south to the north and passing through several states before emptying into the Atlantic Ocean.\"\n    },\n    {\n      \"question\": \"What type of relief is found in the southern part of Nigeria?\",\n      \"options\": [\n        \"Plateau\",\n        \"Highlands\",\n        \"Lowlands\",\n        \"Mountains\"\n      ],\n      \"correct_answer\": \"Lowlands\",\n      \"explanation\": \"The southern part of Nigeria has lowland areas with flat or gently sloping terrain, which is suitable for farming and agriculture.\"\n    },\n    {\n      \"question\": \"Which river flows through the central part of Nigeria and joins the Niger River?\",\n      \"options\": [\n        \"Ogun River\",\n        \"Benue River\",\n        \"Cross River\",\n        \"Wase River\"\n      ],\n      \"correct_answer\": \"Benue River\",\n      \"explanation\": \"The Benue River flows through the central part of Nigeria and meets the Niger River, forming a major water system in the country.\"\n    }\n  ]\n}"
+    },
+    {
+     "kind": "quiz",
+     "id": "q5",
+     "ok": true,
+     "note": "ok",
+     "tokens": 272,
+     "output": "{\"questions\":[{\"question\":\"What is 34 + 25?\",\"options\":[\"59\",\"60\",\"58\",\"61\"],\"correct_answer\":\"59\",\"explanation\":\"34 + 25 = 59. Add the units (4 + 5 = 9) and the tens (30 + 20 = 50), then combine to get 59.\"},{\"question\":\"What is 46 + 17?\",\"options\":[\"63\",\"62\",\"64\",\"65\"],\"correct_answer\":\"63\",\"explanation\":\"46 + 17 = 63. Add the units (6 + 7 = 13, write 3, carry 1), then add the tens (4 + 1 + 1 = 6), so it becomes 63.\"},{\"question\":\"What is 28 + 35?\",\"options\":[\"63\",\"62\",\"64\",\"65\"],\"correct_answer\":\"63\",\"explanation\":\"28 + 35 = 63. Add the units (8 + 5 = 13, write 3, carry 1), then add the tens (2 + 3 + 1 = 6), so it becomes 63.\"}]}"
+    },
+    {
+     "kind": "lesson",
+     "id": "l1",
+     "ok": true,
+     "note": "ok",
+     "tokens": 581,
+     "output": "{\n  \"title\": \"Understanding Simple Fractions\",\n  \"objectives\": [\n    \"Students will be able to identify simple fractions (e.g., 1/2, 1/3, 1/4) in real-life contexts.\",\n    \"Students will be able to represent fractions using visual models such as circles and rectangles.\",\n    \"Students will be able to compare simple fractions using diagrams and verbal explanations.\"\n  ],\n  \"materials\": [\n    \"Paper cutouts of circles and rectangles divided into equal parts\",\n    \"Pencils and crayons\",\n    \"Whiteboard and markers\",\n    \"Fraction cards (1/2, 1/3, 1/4, 2/4, 3/4)\",\n    \"Worksheet with fraction exercises\"\n  ],\n  \"activities\": [\n    {\n      \"minutes\": 10,\n      \"description\": \"The teacher introduces the concept of fractions using a real-life example (e.g., sharing a pizza or a chocolate bar). The class discusses how one piece out of two, three, or four equal parts is called a fraction. The teacher draws a circle and divides it into halves, thirds, and fourths, labeling each part with the correct fraction. Students follow along and identify the parts.\"\n    },\n    {\n      \"minutes\": 10,\n      \"description\": \"Students work in pairs to draw their own shapes (circles or rectangles) and divide them into equal parts. They label each part with the correct fraction (e.g., 1/4, 2/4). The teacher circulates to assist and correct misconceptions. Afterward, students share their drawings with the class and explain what fraction each part represents.\"\n    },\n    {\n      \"minutes\": 10,\n      \"description\": \"The teacher presents two fraction cards (e.g., 1/2 and 1/4) and asks students to compare them using visual models. Students use paper cutouts to show which fraction is larger. The class discusses the reasoning behind the comparison. Then, students complete a short worksheet where they match fractions to pictures and circle the larger fraction.\"\n    },\n    {\n      \"minutes\": 10,\n      \"description\": \"Students complete a group activity where they create a 'Fraction Story' using a real-life scenario (e.g., sharing a cake among friends). Each group presents their story, explaining how fractions are used. The teacher asks follow-up questions to reinforce understanding and ensure all students can explain fractions in context.\"\n    }\n  ],\n  \"assessment\": \"The teacher evaluates students' understanding through observation during group activities, accuracy in drawing and labeling fractions, and their ability to explain fraction comparisons verbally during the group presentation. A quick exit ticket is given at the end: students write down one fraction they learned and explain what it means in their own words.\"\n}"
+    },
+    {
+     "kind": "lesson",
+     "id": "l2",
+     "ok": true,
+     "note": "ok",
+     "tokens": 429,
+     "output": "{\n  \"title\": \"Understanding Linear Equations\",\n  \"objectives\": [\n    \"Students will be able to define a linear equation and identify its components.\",\n    \"Students will be able to solve simple linear equations using inverse operations.\",\n    \"Students will be able to apply linear equations to solve real-life word problems.\"\n  ],\n  \"materials\": [\n    \"Whiteboard and markers\",\n    \"Worksheet on linear equations\",\n    \"Real-life problem cards (e.g., age, cost, distance)\",\n    \"Pencil and eraser\"\n  ],\n  \"activities\": [\n    {\n      \"minutes\": 10,\n      \"description\": \"The teacher introduces linear equations using real-life examples (e.g., cost of apples, distance traveled). Students participate in a group discussion to identify patterns in equations like 2x + 3 = 7. The teacher writes examples on the board and explains the structure of linear equations (ax + b = c).\"\n    },\n    {\n      \"minutes\": 10,\n      \"description\": \"Students work in pairs to solve simple linear equations (e.g., 3x - 5 = 10) using inverse operations. The teacher circulates to provide guidance and correct misconceptions. A quick class check is done to ensure understanding.\"\n    },\n    {\n      \"minutes\": 10,\n      \"description\": \"Students are given real-life word problems (e.g., 'A boy has 5 more books than his sister. Together they have 25 books. How many books does each have?') and are asked to translate them into linear equations and solve them. The teacher facilitates discussion and reviews solutions.\"\n    },\n    {\n      \"minutes\": 10,\n      \"description\": \"Students complete a short independent worksheet with 5 linear equations to solve. The teacher collects the worksheets for assessment and provides feedback during the next class.\"\n    }\n  ],\n  \"assessment\": \"Students are assessed through their participation in group discussions, accuracy in solving equations during pair work, and correct translation and solution of real-life word problems on the worksheet.\"\n}"
+    },
+    {
+     "kind": "follow",
+     "id": "i1",
+     "ok": true,
+     "note": "49 words",
+     "tokens": 66,
+     "output": "Photosynthesis is how green plants make their own food using sunlight, water, and carbon dioxide. They use sunlight to turn water and air into sugar (food) and oxygen (which we breathe). It’s like a plant’s magic trick – sunshine powers it to grow and give us fresh air! 🌿☀️🌱"
+    },
+    {
+     "kind": "follow",
+     "id": "i2",
+     "ok": true,
+     "note": "ok",
+     "tokens": 23,
+     "output": "1. Lagos  \n2. Kano  \n3. Niger  \n4. Oyo  \n5. Benue"
+    },
+    {
+     "kind": "follow",
+     "id": "i3",
+     "ok": true,
+     "note": "YES",
+     "tokens": 2,
+     "output": "YES"
+    }
+   ],
+   "tokens_per_second": 4.214151337058449,
+   "load_seconds": 11.0859067,
+   "wall_seconds": 932.3474774360657,
+   "memory_gb": 3.211969549,
+   "file_gb": 2.49728112
+  }
+ },
+ "qwen3-1.7b": {
+  "results": [
+   {
+    "kind": "math",
+    "id": "m01",
+    "ok": true,
+    "note": "got 530.0, want 530",
+    "tokens": 75,
+    "output": "Cost of 3 exercise books: 3 × ₦150 = ₦450  \nCost of 2 pencils: 2 × ₦40 = ₦80  \n\nTotal cost: ₦450 + ₦80 = ₦530  \n\nAnswer: 530"
+   },
+   {
+    "kind": "math",
+    "id": "m02",
+    "ok": true,
+    "note": "got 150.0, want 150",
+    "tokens": 75,
+    "output": "1. Total yams: 240  \n2. Fraction sold: 3/8  \n3. Yams sold: $ 240 \\times \\frac{3}{8} = 90 $  \n4. Yams left: $ 240 - 90 = 150 $\n\nAnswer: 150"
+   },
+   {
+    "kind": "math",
+    "id": "m03",
+    "ok": true,
+    "note": "got 360.0, want 360",
+    "tokens": 95,
+    "output": "To find 15% of ₦2,400:\n\n1. Convert 15% to a decimal: $ \\frac{15}{100} = 0.15 $\n2. Multiply 0.15 by ₦2,400:\n   $$\n   0.15 \\times 2400 = 360\n   $$\n\nAnswer: 360"
+   },
+   {
+    "kind": "math",
+    "id": "m04",
+    "ok": true,
+    "note": "got 30.0, want 30",
+    "tokens": 69,
+    "output": "The perimeter of a rectangle is given by the formula:  \nPerimeter = 2 × (length + width)\n\nGiven:\n- Length = 9 m\n- Width = 6 m\n\nPerimeter = 2 × (9 + 6) = 2 × 15 = 30\n\nAnswer: 30"
+   },
+   {
+    "kind": "math",
+    "id": "m05",
+    "ok": true,
+    "note": "got 24.0, want 24",
+    "tokens": 179,
+    "output": "Let Chika's current age be $ x $ and her brother's age be $ y $.\n\nWe are given:\n1. $ x = 3y $ (Chika is 3 times as old as her brother)\n2. In 4 years, the sum of their ages will be 40:  \n   $ x + 4 + y + 4 = 40 $  \n   $ x + y + 8 = 40 $  \n   $ x + y = 32 $\n\nSubstitute $ x = 3y $ into the second equation:\n$ 3y + y = 32 $  \n$ 4y = 32 $  \n$ y = 8 $\n\nNow find $ x $:  \n$ x = 3y = 3 \\times 8 = 24 $\n\nAnswer: 24"
+   },
+   {
+    "kind": "math",
+    "id": "m06",
+    "ok": true,
+    "note": "got 12.0, want 12",
+    "tokens": 51,
+    "output": "Subtract 2x from both sides:  \n3x - 2x - 7 = 5  \nx - 7 = 5  \n\nAdd 7 to both sides:  \nx = 12  \n\nAnswer: 12"
+   },
+   {
+    "kind": "math",
+    "id": "m07",
+    "ok": true,
+    "note": "got 25.0, want 25",
+    "tokens": 81,
+    "output": "Let the number of boys be $ 3x $ and the number of girls be $ 5x $.\n\nTotal pupils:  \n$ 3x + 5x = 40 $\n\n$ 8x = 40 $\n\n$ x = 5 $\n\nNumber of girls: $ 5x = 5 \\times 5 = 25 $\n\nAnswer: 25"
+   },
+   {
+    "kind": "math",
+    "id": "m08",
+    "ok": true,
+    "note": "got 72.0, want 72",
+    "tokens": 92,
+    "output": "To find the average speed, we use the formula:\n\n$$\n\\text{Average speed} = \\frac{\\text{Distance}}{\\text{Time}}\n$$\n\nGiven:\n- Distance = 180 km\n- Time = 2.5 hours\n\n$$\n\\text{Average speed} = \\frac{180}{2.5} = 72 \\text{ km/h}\n$$\n\nAnswer: 72"
+   },
+   {
+    "kind": "math",
+    "id": "m09",
+    "ok": true,
+    "note": "got 1.42, want 1.42",
+    "tokens": 155,
+    "output": "To solve $ \\frac{2}{3} + \\frac{3}{4} $:\n\n1. Find a common denominator: $ 3 \\times 4 = 12 $.\n2. Convert the fractions:\n   - $ \\frac{2}{3} = \\frac{8}{12} $\n   - $ \\frac{3}{4} = \\frac{9}{12} $\n3. Add the fractions: $ \\frac{8}{12} + \\frac{9}{12} = \\frac{17}{12} $\n4. Convert to decimal: $ \\frac{17}{12} \\approx 1.4167 $\n\nAnswer: 1.42"
+   },
+   {
+    "kind": "math",
+    "id": "m10",
+    "ok": true,
+    "note": "got 154.0, want 154",
+    "tokens": 114,
+    "output": "The area of a circle is given by the formula:  \n$$\n\\text{Area} = \\pi r^2\n$$  \nSubstitute the given values:  \n$$\n\\text{Area} = \\frac{22}{7} \\times 7^2\n$$  \n$$\n\\text{Area} = \\frac{22}{7} \\times 49\n$$  \n$$\n\\text{Area} = 22 \\times 7 = 154\n$$  \n\nAnswer: 154"
+   },
+   {
+    "kind": "math",
+    "id": "m11",
+    "ok": true,
+    "note": "got 15.0, want 15",
+    "tokens": 119,
+    "output": "Cost price = ₦8,000  \nSelling price = ₦9,200  \nProfit = Selling price - Cost price = ₦9,200 - ₦8,000 = ₦1,200  \n\nProfit percentage = (Profit / Cost price) × 100  \n= (1,200 / 8,000) × 100  \n= 0.15 × 100  \n= 15%\n\nAnswer: 15"
+   },
+   {
+    "kind": "math",
+    "id": "m12",
+    "ok": true,
+    "note": "got 23.0, want 23",
+    "tokens": 52,
+    "output": "First, calculate 2^5:  \n2^5 = 32\n\nThen calculate 3^2:  \n3^2 = 9\n\nNow subtract:  \n32 - 9 = 23\n\nAnswer: 23"
+   },
+   {
+    "kind": "math",
+    "id": "m13",
+    "ok": true,
+    "note": "got 3.0, want 3",
+    "tokens": 92,
+    "output": "To find the larger root of the quadratic equation $ x^2 - 5x + 6 = 0 $, we can factor it:\n\n$$\nx^2 - 5x + 6 = (x - 2)(x - 3) = 0\n$$\n\nSo the roots are $ x = 2 $ and $ x = 3 $.\n\nThe larger root is:\n\n$$\n\\boxed{3}\n$$"
+   },
+   {
+    "kind": "math",
+    "id": "m14",
+    "ok": true,
+    "note": "got 5.0, want 5",
+    "tokens": 132,
+    "output": "We are given:\n\n$$\n\\log_{10}(1000) + \\log_{10}(100)\n$$\n\nUsing the logarithm property $\\log_b(a) + \\log_b(c) = \\log_b(ac)$:\n\n$$\n\\log_{10}(1000 \\times 100) = \\log_{10}(100000)\n$$\n\nNow, $\\log_{10}(100000) = \\log_{10}(10^5) = 5$\n\n$$\n\\text{Answer: } 5\n$$"
+   },
+   {
+    "kind": "math",
+    "id": "m15",
+    "ok": true,
+    "note": "got 65000.0, want 65000",
+    "tokens": 145,
+    "output": "Simple interest formula:  \n$$ I = P \\times r \\times t $$  \nWhere:  \n- $ P = 50,000 $ (principal)  \n- $ r = 0.10 $ (10% as a decimal)  \n- $ t = 3 $ (years)  \n\nCalculate interest:  \n$$ I = 50,000 \\times 0.10 \\times 3 = 15,000 $$  \n\nTotal amount = Principal + Interest  \n$$ A = 50,000 + 15,000 = 65,000 $$  \n\nAnswer: 65000"
+   },
+   {
+    "kind": "quiz",
+    "id": "q1",
+    "ok": true,
+    "note": "ok",
+    "tokens": 258,
+    "output": "{\"questions\":[{\"question\":\"What is 3/4 of 8?\",\"options\":[\"4\",\"6\",\"5\",\"7\"],\"correct_answer\":\"4\",\"explanation\":\"To find 3/4 of 8, multiply 8 by 3/4. 8 × 3/4 = 6. However, 3/4 of 8 is 6, not 4. So the correct answer is 6.\"},{\"question\":\"Which of the following is equivalent to 2/3?\",\"options\":[\"1/2\",\"1/3\",\"2/4\",\"4/6\"],\"correct_answer\":\"4/6\",\"explanation\":\"2/3 is equivalent to 4/6 because both numerator and denominator are multiplied by 2.\"},{\"question\":\"If a pizza is cut into 6 equal slices and 2 slices are eaten, what fraction of the pizza is left?\",\"options\":[\"1/3\",\"1/2\",\"2/3\",\"3/6\"],\"correct_answer\":\"1/2\",\"explanation\":\"2 slices are eaten out of 6, so 4 slices are left. 4/6 simplifies to 2/3, but the question asks for the fraction left, which is 1/2.\"}]}"
+   },
+   {
+    "kind": "quiz",
+    "id": "q2",
+    "ok": false,
+    "note": "correct_answer is not one of the options",
+    "tokens": 200,
+    "output": "{\"questions\":[{\"question\":\"What is the main product of photosynthesis in plants?\",\"options\":[\"A. Water\",\"B. Oxygen\",\"C. Glucose\",\"D. Carbon dioxide\"],\"correct_answer\":\"C\",\"explanation\":\"Photosynthesis produces glucose and oxygen. The glucose is used for energy, and oxygen is released as a byproduct.\"},{\"question\":\"Which part of the plant is directly involved in photosynthesis?\",\"options\":[\"A. Roots\",\"B. Leaves\",\"C. Stem\",\"D. Flowers\"],\"correct_answer\":\"B\",\"explanation\":\"Leaves contain chlorophyll, which captures sunlight and performs photosynthesis.\"},{\"question\":\"What is the role of chlorophyll in photosynthesis?\",\"options\":[\"A. To absorb water\",\"B. To release oxygen\",\"C. To capture sunlight\",\"D. To store glucose\"],\"correct_answer\":\"C\",\"explanation\":\"Chlorophyll absorbs sunlight energy, which is used to convert carbon dioxide and water into glucose and oxygen.\"}]}"
+   },
+   {
+    "kind": "quiz",
+    "id": "q3",
+    "ok": false,
+    "note": "correct_answer is not one of the options",
+    "tokens": 188,
+    "output": "{\"questions\":[{\"question\":\"Which of the following is a noun?\",\"options\":[\"A. Run\",\"B. Jump\",\"C. Book\",\"D. Fly\"],\"correct_answer\":\"C\",\"explanation\":\"A noun is a word that names a person, place, thing, or idea. 'Book' is a noun.\"},{\"question\":\"Which of the following is a verb?\",\"options\":[\"A. Eat\",\"B. Sleep\",\"C. Book\",\"D. Play\"],\"correct_answer\":\"A\",\"explanation\":\"A verb is a word that shows an action or state of being. 'Eat' is a verb.\"},{\"question\":\"Which of the following is a noun?\",\"options\":[\"A. Run\",\"B. Jump\",\"C. Book\",\"D. Fly\"],\"correct_answer\":\"C\",\"explanation\":\"A noun is a word that names a person, place, thing, or idea. 'Book' is a noun.\"}]}"
+   },
+   {
+    "kind": "quiz",
+    "id": "q4",
+    "ok": true,
+    "note": "ok",
+    "tokens": 221,
+    "output": "{\"questions\":[{\"question\":\"What is the main river in Nigeria that flows into the Atlantic Ocean?\",\"options\":[\"Niger River\",\"Benue River\",\"Lagos River\",\"Yam River\"],\"correct_answer\":\"Niger River\",\"explanation\":\"The Niger River is the longest river in Nigeria and flows into the Atlantic Ocean. It is the main river that drains Nigeria's territory.\"},{\"question\":\"Which river is known for its role in the formation of the Delta region in Nigeria?\",\"options\":[\"Niger River\",\"Benue River\",\"Lagos River\",\"Yam River\"],\"correct_answer\":\"Benue River\",\"explanation\":\"The Benue River is the largest river in Nigeria and forms the Delta region, which is a significant geographical feature of the country.\"},{\"question\":\"What is the primary source of water for the Niger River?\",\"options\":[\"Lake Chad\",\"Lake Victoria\",\"Lake Turkana\",\"Lake Nasser\"],\"correct_answer\":\"Lake Chad\",\"explanation\":\"Lake Chad is the primary source of water for the Niger River, as it is the main tributary that feeds into the river.\"}]}"
+   },
+   {
+    "kind": "quiz",
+    "id": "q5",
+    "ok": false,
+    "note": "need exactly 3 questions",
+    "tokens": 185,
+    "output": "{\"questions\":[{\"question\":\"What is 47 + 28?\",\"options\":[\"A. 75\",\"B. 73\",\"C. 76\",\"D. 74\"],\"correct_answer\":\"A\",\"explanation\":\"47 + 28 = 75\"}],\"questions\":[{\"question\":\"What is 34 + 15?\",\"options\":[\"A. 49\",\"B. 50\",\"C. 48\",\"D. 51\"],\"correct_answer\":\"B\",\"explanation\":\"34 + 15 = 49\"}],\"questions\":[{\"question\":\"What is 52 + 37?\",\"options\":[\"A. 89\",\"B. 90\",\"C. 88\",\"D. 87\"],\"correct_answer\":\"B\",\"explanation\":\"52 + 37 = 89\"}]}"
+   },
+   {
+    "kind": "lesson",
+    "id": "l1",
+    "ok": true,
+    "note": "ok",
+    "tokens": 261,
+    "output": "{\n  \"title\": \"Simple Fractions\",\n  \"objectives\": [\n    \"Students will be able to identify and represent simple fractions using visual models.\",\n    \"Students will be able to explain the concept of numerator and denominator.\",\n    \"Students will be able to perform basic fraction addition and subtraction.\"\n  ],\n  \"materials\": [\n    \"Fraction circles or strips\",\n    \"Whiteboard and markers\",\n    \"Printed fraction cards\",\n    \"Pencils and paper\"\n  ],\n  \"activities\": [\n    {\n      \"minutes\": 10,\n      \"description\": \"Introduction and review of basic concepts (5 minutes) and demonstration of fraction circles (5 minutes)\"\n    },\n    {\n      \"minutes\": 10,\n      \"description\": \"Students will work in pairs to identify and draw simple fractions using fraction circles (10 minutes)\"\n    },\n    {\n      \"minutes\": 10,\n      \"description\": \"Whole class discussion on numerator and denominator (5 minutes) and practice exercises (5 minutes)\"\n    },\n    {\n      \"minutes\": 10,\n      \"description\": \"Fraction addition and subtraction practice (10 minutes) with guided examples\"\n    }\n  ],\n  \"assessment\": \"Observation during activities and participation in class discussions.\"\n}"
+   },
+   {
+    "kind": "lesson",
+    "id": "l2",
+    "ok": false,
+    "note": "minutes add up to 50, not 40",
+    "tokens": 265,
+    "output": "{\n  \"title\": \"Linear Equations\",\n  \"objectives\": [\n    \"To understand the concept of linear equations in two variables.\",\n    \"To solve linear equations in two variables using substitution and elimination.\",\n    \"To graph linear equations on a coordinate plane.\"\n  ],\n  \"materials\": [\n    \"Whiteboard and markers\",\n    \"Graph paper\",\n    \"Printed worksheets\",\n    \"Smartphone or tablet for demonstration\"\n  ],\n  \"activities\": [\n    {\n      \"minutes\": 10,\n      \"description\": \"Introduction and review of linear equations. Define linear equations and their forms.\"\n    },\n    {\n      \"minutes\": 15,\n      \"description\": \"Demonstration of solving linear equations using substitution and elimination. Provide examples.\"\n    },\n    {\n      \"minutes\": 10,\n      \"description\": \"Group activity: Solve given linear equations using substitution and elimination.\"\n    },\n    {\n      \"minutes\": 10,\n      \"description\": \"Graphing linear equations on coordinate plane. Provide examples for students to plot.\"\n    },\n    {\n      \"minutes\": 5,\n      \"description\": \"Assessment: Quick check on understanding of linear equations.\"\n    }\n  ],\n  \"assessment\": \"Quick check on understanding of linear equations and solving methods.\"\n}"
+   },
+   {
+    "kind": "follow",
+    "id": "i1",
+    "ok": true,
+    "note": "38 words",
+    "tokens": 45,
+    "output": "Photosynthesis is when plants make their own food using sunlight. They take in carbon dioxide and water, and use sunlight to make glucose and oxygen. The oxygen comes from the water, and the glucose is used for energy."
+   },
+   {
+    "kind": "follow",
+    "id": "i2",
+    "ok": false,
+    "note": "not a state: port harcourt",
+    "tokens": 25,
+    "output": "1. Lagos  \n2. Abuja  \n3. Kaduna  \n4. Kano  \n5. Port Harcourt"
+   },
+   {
+    "kind": "follow",
+    "id": "i3",
+    "ok": true,
+    "note": "YES",
+    "tokens": 2,
+    "output": "YES"
+   },
+   {
+    "kind": "hard",
+    "id": "h01",
+    "ok": true,
+    "note": "got 3870.0, want 3870",
+    "tokens": 154,
+    "output": "1. Calculate the discounted price:  \n   20% of ₦4,500 = 0.20 × 4500 = ₦900  \n   Discounted price = ₦4,500 - ₦900 = ₦3,600\n\n2. Calculate the VAT:  \n   7.5% of ₦3,600 = 0.075 × 3600 = ₦270\n\n3. Total amount paid = ₦3,600 + ₦270 = ₦3,870\n\nAnswer: 3870"
+   },
+   {
+    "kind": "hard",
+    "id": "h02",
+    "ok": true,
+    "note": "got 300.0, want 300",
+    "tokens": 270,
+    "output": "Let the price of one pen be $ x $ and the price of one book be $ y $.\n\nWe are given:\n1. $ 2x + 3y = 1300 $  (Equation 1)\n2. $ 4x + y = 1100 $    (Equation 2)\n\nFrom Equation 2, solve for $ y $:\n$$\ny = 1100 - 4x\n$$\n\nSubstitute into Equation 1:\n$$\n2x + 3(1100 - 4x) = 1300\n$$\n$$\n2x + 3300 - 12x = 1300\n$$\n$$\n-10x + 3300 = 1300\n$$\n$$\n-10x = -2000\n$$\n$$\nx = 200\n$$\n\nNow substitute $ x = 200 $ into Equation 2:\n$$\n4(200) + y = 1100\n$$\n$$\n800 + y = 1100\n$$\n$$\ny = 300\n$$\n\nAnswer: 300"
+   },
+   {
+    "kind": "hard",
+    "id": "h03",
+    "ok": true,
+    "note": "got 26620.0, want 26620",
+    "tokens": 227,
+    "output": "To find the amount after 3 years with compound interest, we use the formula:\n\n$$\nA = P \\left(1 + \\frac{r}{n}\\right)^{nt}\n$$\n\nWhere:\n- $ A $ is the amount after $ t $ years\n- $ P $ is the principal amount (₦20,000)\n- $ r $ is the annual interest rate (10% or 0.10)\n- $ n $ is the number of times interest is compounded per year (assumed to be compounded annually, so $ n = 1 $)\n- $ t $ is the time in years (3 years)\n\n$$\nA = 20000 \\left(1 + 0.10\\right)^3\n$$\n\n$$\nA = 20000 \\times (1.1)^3\n$$\n\n$$\nA = 20000 \\times 1.331\n$$\n\n$$\nA = 26620\n$$\n\nAnswer: 26620"
+   },
+   {
+    "kind": "hard",
+    "id": "h04",
+    "ok": true,
+    "note": "got 0.583, want 0.583",
+    "tokens": 55,
+    "output": "Total number of balls = 4 + 5 + 3 = 12  \nNumber of non-blue balls = 4 red + 3 green = 7  \n\nProbability = $\\frac{7}{12}$  \n\nAnswer: 0.583"
+   },
+   {
+    "kind": "hard",
+    "id": "h05",
+    "ok": true,
+    "note": "got 36.0, want 36",
+    "tokens": 104,
+    "output": "To find when the bells will next ring together, we need to find the least common multiple (LCM) of 12 and 18.\n\n- Prime factorization:\n  - 12 = 2² × 3\n  - 18 = 2 × 3²\n\n- LCM = 2² × 3² = 4 × 9 = 36\n\nSo, the bells will next ring together in 36 minutes.\n\nAnswer: 36"
+   },
+   {
+    "kind": "hard",
+    "id": "h06",
+    "ok": true,
+    "note": "got 72.0, want 72",
+    "tokens": 92,
+    "output": "The mean of five scores is 68. The total sum of the five scores is $ 68 \\times 5 = 340 $.\n\nThe sum of the four known scores is $ 55 + 72 + 80 + 61 = 268 $.\n\nSo, the fifth score is $ 340 - 268 = 72 $.\n\nAnswer: 72"
+   },
+   {
+    "kind": "hard",
+    "id": "h07",
+    "ok": true,
+    "note": "got 120.0, want 120",
+    "tokens": 236,
+    "output": "Let the capacity of the tank be $ x $ litres.\n\nInitially, the tank is $ \\frac{2}{5} $ full:  \n$$\n\\frac{2}{5}x\n$$\n\nAfter adding 36 litres, it becomes $ \\frac{7}{10} $ full:  \n$$\n\\frac{2}{5}x + 36 = \\frac{7}{10}x\n$$\n\nSubtract $ \\frac{2}{5}x $ from both sides:  \n$$\n36 = \\frac{7}{10}x - \\frac{2}{5}x\n$$\n\nConvert $ \\frac{2}{5}x $ to $ \\frac{4}{10}x $:  \n$$\n36 = \\frac{7}{10}x - \\frac{4}{10}x = \\frac{3}{10}x\n$$\n\nSolve for $ x $:  \n$$\nx = \\frac{36 \\times 10}{3} = 120\n$$\n\nAnswer: 120"
+   },
+   {
+    "kind": "hard",
+    "id": "h08",
+    "ok": false,
+    "note": "got 3325.0, want 26600",
+    "tokens": 70,
+    "output": "1. Find the fuel consumption per 350 km:  \n   $ \\frac{350}{100} = 3.5 $ litres\n\n2. Calculate the fuel cost:  \n   $ 3.5 \\times 950 = 3325 $\n\nAnswer: 3325"
+   },
+   {
+    "kind": "hard",
+    "id": "h09",
+    "ok": true,
+    "note": "got 6.0, want 6",
+    "tokens": 101,
+    "output": "We use the principle of inclusion-exclusion.\n\nTotal pupils = 45  \nPupils playing football = 28  \nPupils playing volleyball = 21  \nPupils playing both = 10  \n\nNumber of pupils playing football or volleyball = 28 + 21 - 10 = 39  \n\nPupils playing neither = Total - (Football or Volleyball) = 45 - 39 = 6  \n\nAnswer: 6"
+   },
+   {
+    "kind": "hard",
+    "id": "h10",
+    "ok": true,
+    "note": "got 45.0, want 45",
+    "tokens": 98,
+    "output": "To find $ f(-4) $, substitute $ x = -4 $ into the function:\n\n$$\nf(-4) = 2(-4)^2 - 3(-4) + 1\n$$\n\n$$\nf(-4) = 2(16) + 12 + 1\n$$\n\n$$\nf(-4) = 32 + 12 + 1 = 45\n$$\n\nAnswer: 45"
+   },
+   {
+    "kind": "facts",
+    "id": "k1",
+    "ok": true,
+    "note": "José",
+    "tokens": 3,
+    "output": "José"
+   },
+   {
+    "kind": "facts",
+    "id": "k2",
+    "ok": true,
+    "note": "36",
+    "tokens": 3,
+    "output": "36"
+   },
+   {
+    "kind": "facts",
+    "id": "k3",
+    "ok": false,
+    "note": "oxygen",
+    "tokens": 3,
+    "output": "oxygen"
+   },
+   {
+    "kind": "facts",
+    "id": "k4",
+    "ok": false,
+    "note": "teaches",
+    "tokens": 3,
+    "output": "teaches"
+   },
+   {
+    "kind": "facts",
+    "id": "k5",
+    "ok": false,
+    "note": "Sankor and Kainji",
+    "tokens": 8,
+    "output": "Sankor and Kainji"
+   }
+  ],
+  "meta": {
+   "results": [
+    {
+     "kind": "math",
+     "id": "m01",
+     "ok": true,
+     "note": "got 530.0, want 530",
+     "tokens": 75,
+     "output": "Cost of 3 exercise books: 3 × ₦150 = ₦450  \nCost of 2 pencils: 2 × ₦40 = ₦80  \n\nTotal cost: ₦450 + ₦80 = ₦530  \n\nAnswer: 530"
+    },
+    {
+     "kind": "math",
+     "id": "m02",
+     "ok": true,
+     "note": "got 150.0, want 150",
+     "tokens": 75,
+     "output": "1. Total yams: 240  \n2. Fraction sold: 3/8  \n3. Yams sold: $ 240 \\times \\frac{3}{8} = 90 $  \n4. Yams left: $ 240 - 90 = 150 $\n\nAnswer: 150"
+    },
+    {
+     "kind": "math",
+     "id": "m03",
+     "ok": true,
+     "note": "got 360.0, want 360",
+     "tokens": 95,
+     "output": "To find 15% of ₦2,400:\n\n1. Convert 15% to a decimal: $ \\frac{15}{100} = 0.15 $\n2. Multiply 0.15 by ₦2,400:\n   $$\n   0.15 \\times 2400 = 360\n   $$\n\nAnswer: 360"
+    },
+    {
+     "kind": "math",
+     "id": "m04",
+     "ok": true,
+     "note": "got 30.0, want 30",
+     "tokens": 69,
+     "output": "The perimeter of a rectangle is given by the formula:  \nPerimeter = 2 × (length + width)\n\nGiven:\n- Length = 9 m\n- Width = 6 m\n\nPerimeter = 2 × (9 + 6) = 2 × 15 = 30\n\nAnswer: 30"
+    },
+    {
+     "kind": "math",
+     "id": "m05",
+     "ok": true,
+     "note": "got 24.0, want 24",
+     "tokens": 179,
+     "output": "Let Chika's current age be $ x $ and her brother's age be $ y $.\n\nWe are given:\n1. $ x = 3y $ (Chika is 3 times as old as her brother)\n2. In 4 years, the sum of their ages will be 40:  \n   $ x + 4 + y + 4 = 40 $  \n   $ x + y + 8 = 40 $  \n   $ x + y = 32 $\n\nSubstitute $ x = 3y $ into the second equation:\n$ 3y + y = 32 $  \n$ 4y = 32 $  \n$ y = 8 $\n\nNow find $ x $:  \n$ x = 3y = 3 \\times 8 = 24 $\n\nAnswer: 24"
+    },
+    {
+     "kind": "math",
+     "id": "m06",
+     "ok": true,
+     "note": "got 12.0, want 12",
+     "tokens": 51,
+     "output": "Subtract 2x from both sides:  \n3x - 2x - 7 = 5  \nx - 7 = 5  \n\nAdd 7 to both sides:  \nx = 12  \n\nAnswer: 12"
+    },
+    {
+     "kind": "math",
+     "id": "m07",
+     "ok": true,
+     "note": "got 25.0, want 25",
+     "tokens": 81,
+     "output": "Let the number of boys be $ 3x $ and the number of girls be $ 5x $.\n\nTotal pupils:  \n$ 3x + 5x = 40 $\n\n$ 8x = 40 $\n\n$ x = 5 $\n\nNumber of girls: $ 5x = 5 \\times 5 = 25 $\n\nAnswer: 25"
+    },
+    {
+     "kind": "math",
+     "id": "m08",
+     "ok": true,
+     "note": "got 72.0, want 72",
+     "tokens": 92,
+     "output": "To find the average speed, we use the formula:\n\n$$\n\\text{Average speed} = \\frac{\\text{Distance}}{\\text{Time}}\n$$\n\nGiven:\n- Distance = 180 km\n- Time = 2.5 hours\n\n$$\n\\text{Average speed} = \\frac{180}{2.5} = 72 \\text{ km/h}\n$$\n\nAnswer: 72"
+    },
+    {
+     "kind": "math",
+     "id": "m09",
+     "ok": true,
+     "note": "got 1.42, want 1.42",
+     "tokens": 155,
+     "output": "To solve $ \\frac{2}{3} + \\frac{3}{4} $:\n\n1. Find a common denominator: $ 3 \\times 4 = 12 $.\n2. Convert the fractions:\n   - $ \\frac{2}{3} = \\frac{8}{12} $\n   - $ \\frac{3}{4} = \\frac{9}{12} $\n3. Add the fractions: $ \\frac{8}{12} + \\frac{9}{12} = \\frac{17}{12} $\n4. Convert to decimal: $ \\frac{17}{12} \\approx 1.4167 $\n\nAnswer: 1.42"
+    },
+    {
+     "kind": "math",
+     "id": "m10",
+     "ok": true,
+     "note": "got 154.0, want 154",
+     "tokens": 114,
+     "output": "The area of a circle is given by the formula:  \n$$\n\\text{Area} = \\pi r^2\n$$  \nSubstitute the given values:  \n$$\n\\text{Area} = \\frac{22}{7} \\times 7^2\n$$  \n$$\n\\text{Area} = \\frac{22}{7} \\times 49\n$$  \n$$\n\\text{Area} = 22 \\times 7 = 154\n$$  \n\nAnswer: 154"
+    },
+    {
+     "kind": "math",
+     "id": "m11",
+     "ok": true,
+     "note": "got 15.0, want 15",
+     "tokens": 119,
+     "output": "Cost price = ₦8,000  \nSelling price = ₦9,200  \nProfit = Selling price - Cost price = ₦9,200 - ₦8,000 = ₦1,200  \n\nProfit percentage = (Profit / Cost price) × 100  \n= (1,200 / 8,000) × 100  \n= 0.15 × 100  \n= 15%\n\nAnswer: 15"
+    },
+    {
+     "kind": "math",
+     "id": "m12",
+     "ok": true,
+     "note": "got 23.0, want 23",
+     "tokens": 52,
+     "output": "First, calculate 2^5:  \n2^5 = 32\n\nThen calculate 3^2:  \n3^2 = 9\n\nNow subtract:  \n32 - 9 = 23\n\nAnswer: 23"
+    },
+    {
+     "kind": "math",
+     "id": "m13",
+     "ok": true,
+     "note": "got 3.0, want 3",
+     "tokens": 92,
+     "output": "To find the larger root of the quadratic equation $ x^2 - 5x + 6 = 0 $, we can factor it:\n\n$$\nx^2 - 5x + 6 = (x - 2)(x - 3) = 0\n$$\n\nSo the roots are $ x = 2 $ and $ x = 3 $.\n\nThe larger root is:\n\n$$\n\\boxed{3}\n$$"
+    },
+    {
+     "kind": "math",
+     "id": "m14",
+     "ok": true,
+     "note": "got 5.0, want 5",
+     "tokens": 132,
+     "output": "We are given:\n\n$$\n\\log_{10}(1000) + \\log_{10}(100)\n$$\n\nUsing the logarithm property $\\log_b(a) + \\log_b(c) = \\log_b(ac)$:\n\n$$\n\\log_{10}(1000 \\times 100) = \\log_{10}(100000)\n$$\n\nNow, $\\log_{10}(100000) = \\log_{10}(10^5) = 5$\n\n$$\n\\text{Answer: } 5\n$$"
+    },
+    {
+     "kind": "math",
+     "id": "m15",
+     "ok": true,
+     "note": "got 65000.0, want 65000",
+     "tokens": 145,
+     "output": "Simple interest formula:  \n$$ I = P \\times r \\times t $$  \nWhere:  \n- $ P = 50,000 $ (principal)  \n- $ r = 0.10 $ (10% as a decimal)  \n- $ t = 3 $ (years)  \n\nCalculate interest:  \n$$ I = 50,000 \\times 0.10 \\times 3 = 15,000 $$  \n\nTotal amount = Principal + Interest  \n$$ A = 50,000 + 15,000 = 65,000 $$  \n\nAnswer: 65000"
+    },
+    {
+     "kind": "quiz",
+     "id": "q1",
+     "ok": true,
+     "note": "ok",
+     "tokens": 258,
+     "output": "{\"questions\":[{\"question\":\"What is 3/4 of 8?\",\"options\":[\"4\",\"6\",\"5\",\"7\"],\"correct_answer\":\"4\",\"explanation\":\"To find 3/4 of 8, multiply 8 by 3/4. 8 × 3/4 = 6. However, 3/4 of 8 is 6, not 4. So the correct answer is 6.\"},{\"question\":\"Which of the following is equivalent to 2/3?\",\"options\":[\"1/2\",\"1/3\",\"2/4\",\"4/6\"],\"correct_answer\":\"4/6\",\"explanation\":\"2/3 is equivalent to 4/6 because both numerator and denominator are multiplied by 2.\"},{\"question\":\"If a pizza is cut into 6 equal slices and 2 slices are eaten, what fraction of the pizza is left?\",\"options\":[\"1/3\",\"1/2\",\"2/3\",\"3/6\"],\"correct_answer\":\"1/2\",\"explanation\":\"2 slices are eaten out of 6, so 4 slices are left. 4/6 simplifies to 2/3, but the question asks for the fraction left, which is 1/2.\"}]}"
+    },
+    {
+     "kind": "quiz",
+     "id": "q2",
+     "ok": false,
+     "note": "correct_answer is not one of the options",
+     "tokens": 200,
+     "output": "{\"questions\":[{\"question\":\"What is the main product of photosynthesis in plants?\",\"options\":[\"A. Water\",\"B. Oxygen\",\"C. Glucose\",\"D. Carbon dioxide\"],\"correct_answer\":\"C\",\"explanation\":\"Photosynthesis produces glucose and oxygen. The glucose is used for energy, and oxygen is released as a byproduct.\"},{\"question\":\"Which part of the plant is directly involved in photosynthesis?\",\"options\":[\"A. Roots\",\"B. Leaves\",\"C. Stem\",\"D. Flowers\"],\"correct_answer\":\"B\",\"explanation\":\"Leaves contain chlorophyll, which captures sunlight and performs photosynthesis.\"},{\"question\":\"What is the role of chlorophyll in photosynthesis?\",\"options\":[\"A. To absorb water\",\"B. To release oxygen\",\"C. To capture sunlight\",\"D. To store glucose\"],\"correct_answer\":\"C\",\"explanation\":\"Chlorophyll absorbs sunlight energy, which is used to convert carbon dioxide and water into glucose and oxygen.\"}]}"
+    },
+    {
+     "kind": "quiz",
+     "id": "q3",
+     "ok": false,
+     "note": "correct_answer is not one of the options",
+     "tokens": 188,
+     "output": "{\"questions\":[{\"question\":\"Which of the following is a noun?\",\"options\":[\"A. Run\",\"B. Jump\",\"C. Book\",\"D. Fly\"],\"correct_answer\":\"C\",\"explanation\":\"A noun is a word that names a person, place, thing, or idea. 'Book' is a noun.\"},{\"question\":\"Which of the following is a verb?\",\"options\":[\"A. Eat\",\"B. Sleep\",\"C. Book\",\"D. Play\"],\"correct_answer\":\"A\",\"explanation\":\"A verb is a word that shows an action or state of being. 'Eat' is a verb.\"},{\"question\":\"Which of the following is a noun?\",\"options\":[\"A. Run\",\"B. Jump\",\"C. Book\",\"D. Fly\"],\"correct_answer\":\"C\",\"explanation\":\"A noun is a word that names a person, place, thing, or idea. 'Book' is a noun.\"}]}"
+    },
+    {
+     "kind": "quiz",
+     "id": "q4",
+     "ok": true,
+     "note": "ok",
+     "tokens": 221,
+     "output": "{\"questions\":[{\"question\":\"What is the main river in Nigeria that flows into the Atlantic Ocean?\",\"options\":[\"Niger River\",\"Benue River\",\"Lagos River\",\"Yam River\"],\"correct_answer\":\"Niger River\",\"explanation\":\"The Niger River is the longest river in Nigeria and flows into the Atlantic Ocean. It is the main river that drains Nigeria's territory.\"},{\"question\":\"Which river is known for its role in the formation of the Delta region in Nigeria?\",\"options\":[\"Niger River\",\"Benue River\",\"Lagos River\",\"Yam River\"],\"correct_answer\":\"Benue River\",\"explanation\":\"The Benue River is the largest river in Nigeria and forms the Delta region, which is a significant geographical feature of the country.\"},{\"question\":\"What is the primary source of water for the Niger River?\",\"options\":[\"Lake Chad\",\"Lake Victoria\",\"Lake Turkana\",\"Lake Nasser\"],\"correct_answer\":\"Lake Chad\",\"explanation\":\"Lake Chad is the primary source of water for the Niger River, as it is the main tributary that feeds into the river.\"}]}"
+    },
+    {
+     "kind": "quiz",
+     "id": "q5",
+     "ok": false,
+     "note": "need exactly 3 questions",
+     "tokens": 185,
+     "output": "{\"questions\":[{\"question\":\"What is 47 + 28?\",\"options\":[\"A. 75\",\"B. 73\",\"C. 76\",\"D. 74\"],\"correct_answer\":\"A\",\"explanation\":\"47 + 28 = 75\"}],\"questions\":[{\"question\":\"What is 34 + 15?\",\"options\":[\"A. 49\",\"B. 50\",\"C. 48\",\"D. 51\"],\"correct_answer\":\"B\",\"explanation\":\"34 + 15 = 49\"}],\"questions\":[{\"question\":\"What is 52 + 37?\",\"options\":[\"A. 89\",\"B. 90\",\"C. 88\",\"D. 87\"],\"correct_answer\":\"B\",\"explanation\":\"52 + 37 = 89\"}]}"
+    },
+    {
+     "kind": "lesson",
+     "id": "l1",
+     "ok": true,
+     "note": "ok",
+     "tokens": 261,
+     "output": "{\n  \"title\": \"Simple Fractions\",\n  \"objectives\": [\n    \"Students will be able to identify and represent simple fractions using visual models.\",\n    \"Students will be able to explain the concept of numerator and denominator.\",\n    \"Students will be able to perform basic fraction addition and subtraction.\"\n  ],\n  \"materials\": [\n    \"Fraction circles or strips\",\n    \"Whiteboard and markers\",\n    \"Printed fraction cards\",\n    \"Pencils and paper\"\n  ],\n  \"activities\": [\n    {\n      \"minutes\": 10,\n      \"description\": \"Introduction and review of basic concepts (5 minutes) and demonstration of fraction circles (5 minutes)\"\n    },\n    {\n      \"minutes\": 10,\n      \"description\": \"Students will work in pairs to identify and draw simple fractions using fraction circles (10 minutes)\"\n    },\n    {\n      \"minutes\": 10,\n      \"description\": \"Whole class discussion on numerator and denominator (5 minutes) and practice exercises (5 minutes)\"\n    },\n    {\n      \"minutes\": 10,\n      \"description\": \"Fraction addition and subtraction practice (10 minutes) with guided examples\"\n    }\n  ],\n  \"assessment\": \"Observation during activities and participation in class discussions.\"\n}"
+    },
+    {
+     "kind": "lesson",
+     "id": "l2",
+     "ok": false,
+     "note": "minutes add up to 50, not 40",
+     "tokens": 265,
+     "output": "{\n  \"title\": \"Linear Equations\",\n  \"objectives\": [\n    \"To understand the concept of linear equations in two variables.\",\n    \"To solve linear equations in two variables using substitution and elimination.\",\n    \"To graph linear equations on a coordinate plane.\"\n  ],\n  \"materials\": [\n    \"Whiteboard and markers\",\n    \"Graph paper\",\n    \"Printed worksheets\",\n    \"Smartphone or tablet for demonstration\"\n  ],\n  \"activities\": [\n    {\n      \"minutes\": 10,\n      \"description\": \"Introduction and review of linear equations. Define linear equations and their forms.\"\n    },\n    {\n      \"minutes\": 15,\n      \"description\": \"Demonstration of solving linear equations using substitution and elimination. Provide examples.\"\n    },\n    {\n      \"minutes\": 10,\n      \"description\": \"Group activity: Solve given linear equations using substitution and elimination.\"\n    },\n    {\n      \"minutes\": 10,\n      \"description\": \"Graphing linear equations on coordinate plane. Provide examples for students to plot.\"\n    },\n    {\n      \"minutes\": 5,\n      \"description\": \"Assessment: Quick check on understanding of linear equations.\"\n    }\n  ],\n  \"assessment\": \"Quick check on understanding of linear equations and solving methods.\"\n}"
+    },
+    {
+     "kind": "follow",
+     "id": "i1",
+     "ok": true,
+     "note": "38 words",
+     "tokens": 45,
+     "output": "Photosynthesis is when plants make their own food using sunlight. They take in carbon dioxide and water, and use sunlight to make glucose and oxygen. The oxygen comes from the water, and the glucose is used for energy."
+    },
+    {
+     "kind": "follow",
+     "id": "i2",
+     "ok": false,
+     "note": "not a state: port harcourt",
+     "tokens": 25,
+     "output": "1. Lagos  \n2. Abuja  \n3. Kaduna  \n4. Kano  \n5. Port Harcourt"
+    },
+    {
+     "kind": "follow",
+     "id": "i3",
+     "ok": true,
+     "note": "YES",
+     "tokens": 2,
+     "output": "YES"
+    },
+    {
+     "kind": "hard",
+     "id": "h01",
+     "ok": true,
+     "note": "got 3870.0, want 3870",
+     "tokens": 154,
+     "output": "1. Calculate the discounted price:  \n   20% of ₦4,500 = 0.20 × 4500 = ₦900  \n   Discounted price = ₦4,500 - ₦900 = ₦3,600\n\n2. Calculate the VAT:  \n   7.5% of ₦3,600 = 0.075 × 3600 = ₦270\n\n3. Total amount paid = ₦3,600 + ₦270 = ₦3,870\n\nAnswer: 3870"
+    },
+    {
+     "kind": "hard",
+     "id": "h02",
+     "ok": true,
+     "note": "got 300.0, want 300",
+     "tokens": 270,
+     "output": "Let the price of one pen be $ x $ and the price of one book be $ y $.\n\nWe are given:\n1. $ 2x + 3y = 1300 $  (Equation 1)\n2. $ 4x + y = 1100 $    (Equation 2)\n\nFrom Equation 2, solve for $ y $:\n$$\ny = 1100 - 4x\n$$\n\nSubstitute into Equation 1:\n$$\n2x + 3(1100 - 4x) = 1300\n$$\n$$\n2x + 3300 - 12x = 1300\n$$\n$$\n-10x + 3300 = 1300\n$$\n$$\n-10x = -2000\n$$\n$$\nx = 200\n$$\n\nNow substitute $ x = 200 $ into Equation 2:\n$$\n4(200) + y = 1100\n$$\n$$\n800 + y = 1100\n$$\n$$\ny = 300\n$$\n\nAnswer: 300"
+    },
+    {
+     "kind": "hard",
+     "id": "h03",
+     "ok": true,
+     "note": "got 26620.0, want 26620",
+     "tokens": 227,
+     "output": "To find the amount after 3 years with compound interest, we use the formula:\n\n$$\nA = P \\left(1 + \\frac{r}{n}\\right)^{nt}\n$$\n\nWhere:\n- $ A $ is the amount after $ t $ years\n- $ P $ is the principal amount (₦20,000)\n- $ r $ is the annual interest rate (10% or 0.10)\n- $ n $ is the number of times interest is compounded per year (assumed to be compounded annually, so $ n = 1 $)\n- $ t $ is the time in years (3 years)\n\n$$\nA = 20000 \\left(1 + 0.10\\right)^3\n$$\n\n$$\nA = 20000 \\times (1.1)^3\n$$\n\n$$\nA = 20000 \\times 1.331\n$$\n\n$$\nA = 26620\n$$\n\nAnswer: 26620"
+    },
+    {
+     "kind": "hard",
+     "id": "h04",
+     "ok": true,
+     "note": "got 0.583, want 0.583",
+     "tokens": 55,
+     "output": "Total number of balls = 4 + 5 + 3 = 12  \nNumber of non-blue balls = 4 red + 3 green = 7  \n\nProbability = $\\frac{7}{12}$  \n\nAnswer: 0.583"
+    },
+    {
+     "kind": "hard",
+     "id": "h05",
+     "ok": true,
+     "note": "got 36.0, want 36",
+     "tokens": 104,
+     "output": "To find when the bells will next ring together, we need to find the least common multiple (LCM) of 12 and 18.\n\n- Prime factorization:\n  - 12 = 2² × 3\n  - 18 = 2 × 3²\n\n- LCM = 2² × 3² = 4 × 9 = 36\n\nSo, the bells will next ring together in 36 minutes.\n\nAnswer: 36"
+    },
+    {
+     "kind": "hard",
+     "id": "h06",
+     "ok": true,
+     "note": "got 72.0, want 72",
+     "tokens": 92,
+     "output": "The mean of five scores is 68. The total sum of the five scores is $ 68 \\times 5 = 340 $.\n\nThe sum of the four known scores is $ 55 + 72 + 80 + 61 = 268 $.\n\nSo, the fifth score is $ 340 - 268 = 72 $.\n\nAnswer: 72"
+    },
+    {
+     "kind": "hard",
+     "id": "h07",
+     "ok": true,
+     "note": "got 120.0, want 120",
+     "tokens": 236,
+     "output": "Let the capacity of the tank be $ x $ litres.\n\nInitially, the tank is $ \\frac{2}{5} $ full:  \n$$\n\\frac{2}{5}x\n$$\n\nAfter adding 36 litres, it becomes $ \\frac{7}{10} $ full:  \n$$\n\\frac{2}{5}x + 36 = \\frac{7}{10}x\n$$\n\nSubtract $ \\frac{2}{5}x $ from both sides:  \n$$\n36 = \\frac{7}{10}x - \\frac{2}{5}x\n$$\n\nConvert $ \\frac{2}{5}x $ to $ \\frac{4}{10}x $:  \n$$\n36 = \\frac{7}{10}x - \\frac{4}{10}x = \\frac{3}{10}x\n$$\n\nSolve for $ x $:  \n$$\nx = \\frac{36 \\times 10}{3} = 120\n$$\n\nAnswer: 120"
+    },
+    {
+     "kind": "hard",
+     "id": "h08",
+     "ok": false,
+     "note": "got 3325.0, want 26600",
+     "tokens": 70,
+     "output": "1. Find the fuel consumption per 350 km:  \n   $ \\frac{350}{100} = 3.5 $ litres\n\n2. Calculate the fuel cost:  \n   $ 3.5 \\times 950 = 3325 $\n\nAnswer: 3325"
+    },
+    {
+     "kind": "hard",
+     "id": "h09",
+     "ok": true,
+     "note": "got 6.0, want 6",
+     "tokens": 101,
+     "output": "We use the principle of inclusion-exclusion.\n\nTotal pupils = 45  \nPupils playing football = 28  \nPupils playing volleyball = 21  \nPupils playing both = 10  \n\nNumber of pupils playing football or volleyball = 28 + 21 - 10 = 39  \n\nPupils playing neither = Total - (Football or Volleyball) = 45 - 39 = 6  \n\nAnswer: 6"
+    },
+    {
+     "kind": "hard",
+     "id": "h10",
+     "ok": true,
+     "note": "got 45.0, want 45",
+     "tokens": 98,
+     "output": "To find $ f(-4) $, substitute $ x = -4 $ into the function:\n\n$$\nf(-4) = 2(-4)^2 - 3(-4) + 1\n$$\n\n$$\nf(-4) = 2(16) + 12 + 1\n$$\n\n$$\nf(-4) = 32 + 12 + 1 = 45\n$$\n\nAnswer: 45"
+    },
+    {
+     "kind": "facts",
+     "id": "k1",
+     "ok": true,
+     "note": "José",
+     "tokens": 3,
+     "output": "José"
+    },
+    {
+     "kind": "facts",
+     "id": "k2",
+     "ok": true,
+     "note": "36",
+     "tokens": 3,
+     "output": "36"
+    },
+    {
+     "kind": "facts",
+     "id": "k3",
+     "ok": false,
+     "note": "oxygen",
+     "tokens": 3,
+     "output": "oxygen"
+    },
+    {
+     "kind": "facts",
+     "id": "k4",
+     "ok": false,
+     "note": "teaches",
+     "tokens": 3,
+     "output": "teaches"
+    },
+    {
+     "kind": "facts",
+     "id": "k5",
+     "ok": false,
+     "note": "Sankor and Kainji",
+     "tokens": 8,
+     "output": "Sankor and Kainji"
+    }
+   ],
+   "tokens_per_second": 11.732787171568134,
+   "load_seconds": 10.0049633,
+   "wall_seconds": 458.06556940078735,
+   "memory_gb": 1.654336227,
+   "file_gb": 1.107409472
+  }
+ },
+ "qwen3-0.6b": {
+  "results": [
+   {
+    "kind": "math",
+    "id": "m01",
+    "ok": true,
+    "note": "got 530.0, want 530",
+    "tokens": 99,
+    "output": "Ada buys 3 exercise books at ₦150 each and 2 pencils at ₦40 each.  \nTotal cost of exercise books: $3 \\times 150 = ₦450$  \nTotal cost of pencils: $2 \\times 40 = ₦80$  \nTotal amount spent: $450 + 80 = ₦530$  \n\nAnswer: <530>"
+   },
+   {
+    "kind": "math",
+    "id": "m02",
+    "ok": true,
+    "note": "got 150.0, want 150",
+    "tokens": 91,
+    "output": "A farmer has 240 yams and sells $ \\frac{3}{8} $ of them.  \nTo find how many yams he has left, subtract the amount sold from the total:  \n$$ 240 - \\left( \\frac{3}{8} \\times 240 \\right) = 240 - 90 = 150 $$\n\nAnswer: 150"
+   },
+   {
+    "kind": "math",
+    "id": "m03",
+    "ok": true,
+    "note": "got 360.0, want 360",
+    "tokens": 47,
+    "output": "15% of ₦2,400 is calculated as follows:\n\n$$\n0.15 \\times 2,400 = 360\n$$\n\nAnswer: <360>"
+   },
+   {
+    "kind": "math",
+    "id": "m04",
+    "ok": true,
+    "note": "got 30.0, want 30",
+    "tokens": 94,
+    "output": "To find the perimeter of a rectangle, we use the formula:\n\n$$\nP = 2 \\times (l + w)\n$$\n\nWhere:\n- $ l = 9 $ m (length)\n- $ w = 6 $ m (width)\n\n$$\nP = 2 \\times (9 + 6) = 2 \\times 15 = 30 \\, \\text{m}\n$$\n\nAnswer: <30>"
+   },
+   {
+    "kind": "math",
+    "id": "m05",
+    "ok": true,
+    "note": "got 24.0, want 24",
+    "tokens": 193,
+    "output": "Let $ x $ be Chika's current age. Since she is 3 times as old as her brother, her brother's current age is $ \\frac{x}{3} $.\n\nIn 4 years, their ages will be $ x + 4 $ and $ \\frac{x}{3} + 4 $, respectively. The sum of their ages in 4 years will be 40:\n\n$$\nx + 4 + \\frac{x}{3} + 4 = 40\n$$\n\n$$\nx + \\frac{x}{3} + 8 = 40\n$$\n\n$$\n\\frac{4x}{3} + 8 = 40\n$$\n\n$$\n\\frac{4x}{3} = 32\n$$\n\n$$\nx = \\frac{32 \\times 3}{4} = 24\n$$\n\nAnswer: <24>"
+   },
+   {
+    "kind": "math",
+    "id": "m06",
+    "ok": true,
+    "note": "got 12.0, want 12",
+    "tokens": 89,
+    "output": "We start with the equation:\n\n$$\n3x - 7 = 2x + 5\n$$\n\nSubtract $2x$ from both sides:\n\n$$\n3x - 2x - 7 = 5\n$$\n\nSimplify:\n\n$$\nx - 7 = 5\n$$\n\nAdd 7 to both sides:\n\n$$\nx = 12\n$$\n\nAnswer: <12>"
+   },
+   {
+    "kind": "math",
+    "id": "m07",
+    "ok": true,
+    "note": "got 25.0, want 25",
+    "tokens": 117,
+    "output": "The ratio of boys to girls is 3:5, and there are 40 pupils in total.\n\nLet the number of boys be $3x$ and the number of girls be $5x$.  \nThe total number of pupils is $3x + 5x = 8x = 40$.  \nSolving for $x$:  \n$$ x = \\frac{40}{8} = 5 $$\n\nThe number of girls is $5x = 5 \\times 5 = 25$.\n\nAnswer: <25>"
+   },
+   {
+    "kind": "math",
+    "id": "m08",
+    "ok": true,
+    "note": "got 72.0, want 72",
+    "tokens": 102,
+    "output": "To find the average speed, we use the formula:\n\n$$\n\\text{Average speed} = \\frac{\\text{Distance}}{\\text{Time}}\n$$\n\nGiven:\n- Distance = 180 km\n- Time = 2.5 hours\n\n$$\n\\text{Average speed} = \\frac{180 \\text{ km}}{2.5 \\text{ hours}} = 72 \\text{ km/h}\n$$\n\nAnswer: <72>"
+   },
+   {
+    "kind": "math",
+    "id": "m09",
+    "ok": true,
+    "note": "got 1.42, want 1.42",
+    "tokens": 42,
+    "output": "2/3 + 3/4 = 0.666... + 0.75 = 1.416666...\n\nAnswer: <1.42>"
+   },
+   {
+    "kind": "math",
+    "id": "m10",
+    "ok": true,
+    "note": "got 154.0, want 154",
+    "tokens": 121,
+    "output": "We are given the radius of the circle as 7 cm and the value of π as $ \\frac{22}{7} $. The formula for the area of a circle is:\n\n$$\nA = \\pi r^2\n$$\n\nSubstituting the given values:\n\n$$\nA = \\pi \\times 7^2 = \\pi \\times 49\n$$\n\n$$\nA = \\frac{22}{7} \\times 49 = 22 \\times 7 = 154\n$$\n\nAnswer: <154>"
+   },
+   {
+    "kind": "math",
+    "id": "m11",
+    "ok": true,
+    "note": "got 15.0, want 15",
+    "tokens": 142,
+    "output": "To find the percentage profit, we first calculate the profit made by the trader:\n\n$$\n\\text{Profit} = \\text{Selling Price} - \\text{Cost Price} = 9200 - 8000 = 1200\n$$\n\nNext, we calculate the percentage profit:\n\n$$\n\\text{Percentage Profit} = \\left( \\frac{\\text{Profit}}{\\text{Cost Price}} \\right) \\times 100 = \\left( \\frac{1200}{8000} \\right) \\times 100 = 15\\%\n$$\n\nAnswer: <15>"
+   },
+   {
+    "kind": "math",
+    "id": "m12",
+    "ok": true,
+    "note": "got 23.0, want 23",
+    "tokens": 27,
+    "output": "2^5 - 3^2 = 32 - 9 = 23\n\nAnswer: <23>"
+   },
+   {
+    "kind": "math",
+    "id": "m13",
+    "ok": true,
+    "note": "got 3.0, want 3",
+    "tokens": 133,
+    "output": "We are given the quadratic equation:\n\n$$\nx^2 - 5x + 6 = 0\n$$\n\nWe can solve this by factoring:\n\n$$\nx^2 - 5x + 6 = (x - 2)(x - 3)\n$$\n\nSetting this equal to zero:\n\n$$\n(x - 2)(x - 3) = 0\n$$\n\nThis gives the solutions:\n\n$$\nx = 2 \\quad \\text{or} \\quad x = 3\n$$\n\nThe **larger root** is:\n\n$$\n\\boxed{3}\n$$\n\nAnswer: <3>"
+   },
+   {
+    "kind": "math",
+    "id": "m14",
+    "ok": true,
+    "note": "got 5.0, want 5",
+    "tokens": 122,
+    "output": "We are given:\n\n$$\n\\log_{10} 1000 + \\log_{10} 100\n$$\n\nWe know that:\n\n$$\n\\log_{10} 1000 = 3 \\quad \\text{and} \\quad \\log_{10} 100 = 2\n$$\n\nSo:\n\n$$\n\\log_{10} 1000 + \\log_{10} 100 = 3 + 2 = \\boxed{5}\n$$\n\nAnswer: <5>"
+   },
+   {
+    "kind": "math",
+    "id": "m15",
+    "ok": false,
+    "note": "got 51666.0, want 65000",
+    "tokens": 188,
+    "output": "To find the total amount after 3 years, we use the formula for simple interest:\n\n$$\nA = P \\left(1 + \\frac{r}{n}\\right)\n$$\n\nWhere:\n- $ P = 50,000 $ (principal amount)\n- $ r = 10\\% = 0.10 $ (annual interest rate)\n- $ n = 3 $ (number of years)\n\n$$\nA = 50,000 \\left(1 + \\frac{0.10}{3}\\right) = 50,000 \\left(1 + 0.0333\\right) = 50,000 \\times 1.0333\n$$\n\n$$\nA = 51,666.67\n$$\n\nAnswer: <51666>"
+   },
+   {
+    "kind": "quiz",
+    "id": "q1",
+    "ok": false,
+    "note": "correct_answer is not one of the options",
+    "tokens": 211,
+    "output": "```json\n{\"questions\": [{\"question\": \"What is a fraction?\", \"options\": [\"A. A part of a whole\", \"B. A part of a whole\", \"C. A part of a whole\", \"D. A part of a whole\"], \"correct_answer\": \"A\", \"explanation\": \"A fraction represents a part of a whole.\"}, {\"question\": \"What is the numerator in a fraction?\", \"options\": [\"A. The top number\", \"B. The bottom number\", \"C. The top number\", \"D. The bottom number\"], \"correct_answer\": \"A\", \"explanation\": \"The numerator is the top number in a fraction.\"}, {\"question\": \"What is the denominator in a fraction?\", \"options\": [\"A. The top number\", \"B. The bottom number\", \"C. The top number\", \"D. The bottom number\"], \"correct_answer\": \"B\", \"explanation\": \"The denominator is the bottom number in a fraction.\"}]}\n```"
+   },
+   {
+    "kind": "quiz",
+    "id": "q2",
+    "ok": false,
+    "note": "need exactly 3 questions",
+    "tokens": 78,
+    "output": "```json\n{\"questions\": [{\"question\": \"What is the main process that converts light energy into chemical energy?\", \"options\": [\"Photosynthesis\", \"Cell respiration\", \"Cell division\", \"Cell division\"], \"correct_answer\": \"Photosynthesis\", \"explanation\": \"Photosynthesis is the process by which plants convert light energy into chemical energy stored in glucose.\"}]}\n```"
+   },
+   {
+    "kind": "quiz",
+    "id": "q3",
+    "ok": false,
+    "note": "correct_answer is not one of the options",
+    "tokens": 206,
+    "output": "```json\n{\"questions\": [{\"question\": \"What is a noun used to describe a person or thing?\", \"options\": [\"A. a person\", \"B. a person\", \"C. a person\", \"D. a person\"], \"correct_answer\": \"A\", \"explanation\": \"A noun is used to describe a person or thing.\"}, {\"question\": \"What is a verb used to describe an action?\", \"options\": [\"A. a person\", \"B. a person\", \"C. a person\", \"D. a person\"], \"correct_answer\": \"A\", \"explanation\": \"A verb is used to describe an action.\"}, {\"question\": \"What is a noun used to describe a place or object?\", \"options\": [\"A. a person\", \"B. a person\", \"C. a person\", \"D. a person\"], \"correct_answer\": \"A\", \"explanation\": \"A noun is used to describe a place or object.\"}]}\n```"
+   },
+   {
+    "kind": "quiz",
+    "id": "q4",
+    "ok": false,
+    "note": "correct_answer is not one of the options",
+    "tokens": 214,
+    "output": "```json\n{\"questions\":[{\"question\":\"What is the main river in Nigeria that contributes to the relief of the country?\",\"options\":[\"A. Niger River\",\"B. Yorubaland River\",\"C. Kano River\",\"D. Yorubaland River\"],\"correct_answer\":\"A\",\"explanation\":\"The main river in Nigeria that contributes to the relief of the country is the Niger River.\"},{\"question\":\"Which of the following rivers is known for its significant flood events in Nigeria?\",\"options\":[\"A. Niger River\",\"B. Yorubaland River\",\"C. Kano River\",\"D. Yorubaland River\"],\"correct_answer\":\"A\",\"explanation\":\"The Niger River is known for its significant flood events in Nigeria.\"},{\"question\":\"Which of the following rivers is the largest in Nigeria?\",\"options\":[\"A. Niger River\",\"B. Yorubaland River\",\"C. Kano River\",\"D. Yorubaland River\"],\"correct_answer\":\"A\",\"explanation\":\"The Niger River is the largest in Nigeria.\"}]}\n```"
+   },
+   {
+    "kind": "quiz",
+    "id": "q5",
+    "ok": false,
+    "note": "each question needs 4 different options",
+    "tokens": 225,
+    "output": "```json\n{\"questions\":[{\"question\":\"What is 47 + 28?\",\"options\":[\"47 + 28\",\"47 + 28\",\"47 + 28\",\"47 + 28\"],\"correct_answer\":\"47 + 28\",\"explanation\":\"The sum of 47 and 28 is 75.\"},{\"question\":\"What is 35 + 17?\",\"options\":[\"35 + 17\",\"35 + 17\",\"35 + 17\",\"35 + 17\"],\"correct_answer\":\"35 + 17\",\"explanation\":\"The sum of 35 and 17 is 52.\"},{\"question\":\"What is 63 + 25?\",\"options\":[\"63 + 25\",\"63 + 25\",\"63 + 25\",\"63 + 25\"],\"correct_answer\":\"63 + 25\",\"explanation\":\"The sum of 63 and 25 is 88.\"}]}\n```"
+   },
+   {
+    "kind": "lesson",
+    "id": "l1",
+    "ok": true,
+    "note": "ok",
+    "tokens": 208,
+    "output": "```json\n{\n  \"title\": \"Simple Fractions\",\n  \"objectives\": [\n    \"Understand the basic concept of fractions\",\n    \"Recognize and write simple fractions\",\n    \"Compare and add fractions\"\n  ],\n  \"materials\": [\n    \"Fraction cards\",\n    \"Whiteboard and markers\",\n    \"Fraction worksheet\"\n  ],\n  \"activities\": [\n    {\n      \"minutes\": 10,\n      \"description\": \"Introduction to fractions using visual examples and hands-on activities\"\n    },\n    {\n      \"minutes\": 10,\n      \"description\": \"Hands-on fraction addition and subtraction using objects\"\n    },\n    {\n      \"minutes\": 10,\n      \"description\": \"Practice with fractions on the board and group work\"\n    },\n    {\n      \"minutes\": 10,\n      \"description\": \"Review and assessment with a worksheet\"\n    }\n  ],\n  \"assessment\": \"Students will complete a worksheet and give a short presentation on their understanding of simple fractions.\"\n}\n```"
+   },
+   {
+    "kind": "lesson",
+    "id": "l2",
+    "ok": true,
+    "note": "ok",
+    "tokens": 203,
+    "output": "{\n  \"title\": \"Linear Equations\",\n  \"objectives\": [\n    \"Understand the concept of linear equations and their solutions\",\n    \"Apply linear equations to solve real-world problems\",\n    \"Develop problem-solving skills through practice\"\n  ],\n  \"materials\": [\n    \"Whiteboard and markers\",\n    \"Graph paper\",\n    \"Interactive whiteboard\",\n    \"Math worksheets\"\n  ],\n  \"activities\": [\n    {\n      \"minutes\": 10,\n      \"description\": \"Introduction to Linear Equations\"\n    },\n    {\n      \"minutes\": 10,\n      \"description\": \"Solving Linear Equations\"\n    },\n    {\n      \"minutes\": 10,\n      \"description\": \"Real-World Application\"\n    },\n    {\n      \"minutes\": 10,\n      \"description\": \"Review and Assessment\"\n    }\n  ],\n  \"assessment\": \"Students will be assessed on their ability to solve linear equations and apply them to real-world scenarios.\"\n}"
+   },
+   {
+    "kind": "follow",
+    "id": "i1",
+    "ok": true,
+    "note": "35 words",
+    "tokens": 43,
+    "output": "Photosynthesis is when plants use sunlight to make food. They take in carbon dioxide and water, and then use sunlight to make glucose and oxygen. It's like a big, green machine that helps the Earth."
+   },
+   {
+    "kind": "follow",
+    "id": "i2",
+    "ok": false,
+    "note": "not a state: nigeria",
+    "tokens": 20,
+    "output": "1. Nigeria  \n2. Nigeria  \n3. Nigeria  \n4. Nigeria  \n5. Nigeria"
+   },
+   {
+    "kind": "follow",
+    "id": "i3",
+    "ok": true,
+    "note": "YES",
+    "tokens": 2,
+    "output": "YES"
+   },
+   {
+    "kind": "hard",
+    "id": "h01",
+    "ok": true,
+    "note": "got 3870.0, want 3870",
+    "tokens": 125,
+    "output": "First, calculate the discounted price:  \n$ 4,500 \\times (1 - 0.20) = 4,500 \\times 0.80 = ₦3,600 $.\n\nNext, calculate the VAT:  \n$ 3,600 \\times 0.075 = ₦270 $.\n\nFinally, add the VAT to the discounted price:  \n$ 3,600 + 270 = ₦3,870 $.\n\nAnswer: <3870>"
+   },
+   {
+    "kind": "hard",
+    "id": "h02",
+    "ok": true,
+    "note": "got 300.0, want 300",
+    "tokens": 254,
+    "output": "Let $ x $ be the price of one pen and $ y $ be the price of one book.  \nWe have the system of equations:  \n$$\n2x + 3y = 1300 \\quad \\text{(1)}\n$$  \n$$\n4x + y = 1100 \\quad \\text{(2)}\n$$  \n\nMultiply equation (2) by 3:  \n$$\n12x + 3y = 3300 \\quad \\text{(3)}\n$$  \n\nSubtract equation (1) from equation (3):  \n$$\n(12x + 3y) - (2x + 3y) = 3300 - 1300  \n$$  \n$$\n10x = 2000 \\Rightarrow x = 200 \\, \\text{naira}\n$$  \n\nSubstitute $ x = 200 $ into equation (2):  \n$$\n4(200) + y = 1100 \\Rightarrow 800 + y = 1100 \\Rightarrow y = 300 \\, \\text{naira}\n$$  \n\nAnswer: <300>"
+   },
+   {
+    "kind": "hard",
+    "id": "h03",
+    "ok": true,
+    "note": "got 26620.0, want 26620",
+    "tokens": 224,
+    "output": "To find the amount after 3 years, we use the compound interest formula:\n\n$$ A = P \\left(1 + \\frac{r}{n}\\right)^{nt} $$\n\nWhere:\n- $ A $ is the amount after time $ t $ years,\n- $ P $ is the principal amount (₦20,000),\n- $ r $ is the annual interest rate (10% or 0.10),\n- $ n $ is the number of times interest is compounded per year (1),\n- $ t $ is the time in years (3).\n\nSubstituting the values:\n\n$$ A = 20000 \\left(1 + \\frac{0.10}{1}\\right)^{1 \\times 3} $$\n$$ A = 20000 \\left(1.10\\right)^3 $$\n\n$$ A = 20000 \\times 1.331 $$\n\n$$ A = 26620 $$\n\nAnswer: <26620>"
+   },
+   {
+    "kind": "hard",
+    "id": "h04",
+    "ok": true,
+    "note": "got 0.583, want 0.583",
+    "tokens": 120,
+    "output": "We have 4 red, 5 blue, and 3 green balls in the bag.  \nTotal number of balls = $4 + 5 + 3 = 12$.\n\nThe probability that a ball is **not blue** is the number of non-blue balls divided by the total number of balls:\n\n$$\n\\frac{4 + 3}{12} = \\frac{7}{12}\n$$\n\nConvert to decimal to 3 decimal places:\n\n$$\n\\boxed{0.583}\n$$\n\nAnswer: <0.583>"
+   },
+   {
+    "kind": "hard",
+    "id": "h05",
+    "ok": true,
+    "note": "got 36.0, want 36",
+    "tokens": 136,
+    "output": "Let's solve the problem step by step:\n\n1. The bells ring every 12 and 18 minutes respectively.\n2. They ring together at 8:00.\n3. We need to find the next time they will ring together.\n\nLet $ x $ be the time in minutes after 8:00 when they ring together again.\n\nWe need to find the least common multiple (LCM) of 12 and 18.\n\n- The LCM of 12 and 18 is 36.\n- So, they will ring together again 36 minutes after 8:00.\n\nAnswer: <36>"
+   },
+   {
+    "kind": "hard",
+    "id": "h06",
+    "ok": false,
+    "note": "got 62.0, want 72",
+    "tokens": 99,
+    "output": "Let's find the fifth score:\n\n- The mean of the five test scores is 68.\n- The sum of the four scores is $55 + 72 + 80 + 61 = 278$.\n- The sum of all five scores is $5 \\times 68 = 340$.\n- The fifth score is $340 - 278 = 62$.\n\nAnswer: <62>"
+   },
+   {
+    "kind": "hard",
+    "id": "h07",
+    "ok": false,
+    "note": "got 180.0, want 120",
+    "tokens": 135,
+    "output": "Let the capacity of the tank be $ x $ liters.\n\nAfter adding 36 liters, the tank is $ \\frac{7}{10} $ full, so the remaining water is $ \\frac{2}{10}x $.\n\nWe know that the remaining water is 36 liters:\n\n$$\n\\frac{2}{10}x = 36\n$$\n\nSolving for $ x $:\n\n$$\nx = 36 \\div \\frac{2}{10} = 36 \\times \\frac{10}{2} = 180\n$$\n\nAnswer: <180>"
+   },
+   {
+    "kind": "hard",
+    "id": "h08",
+    "ok": false,
+    "note": "got 28.0, want 26600",
+    "tokens": 95,
+    "output": "To find the fuel cost for a 350 km trip:\n\n1. The car uses 8 litres of fuel for every 100 km.\n2. So, for 350 km, the fuel used is $ \\frac{350}{100} \\times 8 = 28 $ litres.\n3. The fuel cost is $ 28 \\times 950 $.\n\nAnswer: <28>"
+   },
+   {
+    "kind": "hard",
+    "id": "h09",
+    "ok": true,
+    "note": "got 6.0, want 6",
+    "tokens": 123,
+    "output": "We are given:\n- Total number of pupils = 45\n- Number of pupils playing football = 28\n- Number of pupils playing volleyball = 21\n- Number of pupils playing both = 10\n\nTo find the number of pupils who play **neither**, we subtract the number of pupils who play at least one sport from the total.\n\n$$\n\\text{Pupils playing neither} = 45 - (28 + 21 - 10) = 45 - 39 = 6\n$$\n\nAnswer: <6>"
+   },
+   {
+    "kind": "hard",
+    "id": "h10",
+    "ok": true,
+    "note": "got 45.0, want 45",
+    "tokens": 128,
+    "output": "We are given the function:\n\n$$ f(x) = 2x^2 - 3x + 1 $$\n\nWe are asked to find $ f(-4) $.\n\nSubstitute $ x = -4 $ into the function:\n\n$$\nf(-4) = 2(-4)^2 - 3(-4) + 1\n$$\n\n$$\nf(-4) = 2(16) + 12 + 1\n$$\n\n$$\nf(-4) = 32 + 12 + 1 = 45\n$$\n\nAnswer: <45>"
+   },
+   {
+    "kind": "facts",
+    "id": "k1",
+    "ok": false,
+    "note": "Plateau State, Nigeria's capital city is Plateau.",
+    "tokens": 13,
+    "output": "Plateau State, Nigeria's capital city is Plateau."
+   },
+   {
+    "kind": "facts",
+    "id": "k2",
+    "ok": false,
+    "note": "1",
+    "tokens": 2,
+    "output": "1"
+   },
+   {
+    "kind": "facts",
+    "id": "k3",
+    "ok": false,
+    "note": "Oxygen.",
+    "tokens": 4,
+    "output": "Oxygen."
+   },
+   {
+    "kind": "facts",
+    "id": "k4",
+    "ok": false,
+    "note": "teach",
+    "tokens": 3,
+    "output": "teach"
+   },
+   {
+    "kind": "facts",
+    "id": "k5",
+    "ok": false,
+    "note": "Yes.",
+    "tokens": 3,
+    "output": "Yes."
+   }
+  ],
+  "meta": {
+   "results": [
+    {
+     "kind": "math",
+     "id": "m01",
+     "ok": true,
+     "note": "got 530.0, want 530",
+     "tokens": 99,
+     "output": "Ada buys 3 exercise books at ₦150 each and 2 pencils at ₦40 each.  \nTotal cost of exercise books: $3 \\times 150 = ₦450$  \nTotal cost of pencils: $2 \\times 40 = ₦80$  \nTotal amount spent: $450 + 80 = ₦530$  \n\nAnswer: <530>"
+    },
+    {
+     "kind": "math",
+     "id": "m02",
+     "ok": true,
+     "note": "got 150.0, want 150",
+     "tokens": 91,
+     "output": "A farmer has 240 yams and sells $ \\frac{3}{8} $ of them.  \nTo find how many yams he has left, subtract the amount sold from the total:  \n$$ 240 - \\left( \\frac{3}{8} \\times 240 \\right) = 240 - 90 = 150 $$\n\nAnswer: 150"
+    },
+    {
+     "kind": "math",
+     "id": "m03",
+     "ok": true,
+     "note": "got 360.0, want 360",
+     "tokens": 47,
+     "output": "15% of ₦2,400 is calculated as follows:\n\n$$\n0.15 \\times 2,400 = 360\n$$\n\nAnswer: <360>"
+    },
+    {
+     "kind": "math",
+     "id": "m04",
+     "ok": true,
+     "note": "got 30.0, want 30",
+     "tokens": 94,
+     "output": "To find the perimeter of a rectangle, we use the formula:\n\n$$\nP = 2 \\times (l + w)\n$$\n\nWhere:\n- $ l = 9 $ m (length)\n- $ w = 6 $ m (width)\n\n$$\nP = 2 \\times (9 + 6) = 2 \\times 15 = 30 \\, \\text{m}\n$$\n\nAnswer: <30>"
+    },
+    {
+     "kind": "math",
+     "id": "m05",
+     "ok": true,
+     "note": "got 24.0, want 24",
+     "tokens": 193,
+     "output": "Let $ x $ be Chika's current age. Since she is 3 times as old as her brother, her brother's current age is $ \\frac{x}{3} $.\n\nIn 4 years, their ages will be $ x + 4 $ and $ \\frac{x}{3} + 4 $, respectively. The sum of their ages in 4 years will be 40:\n\n$$\nx + 4 + \\frac{x}{3} + 4 = 40\n$$\n\n$$\nx + \\frac{x}{3} + 8 = 40\n$$\n\n$$\n\\frac{4x}{3} + 8 = 40\n$$\n\n$$\n\\frac{4x}{3} = 32\n$$\n\n$$\nx = \\frac{32 \\times 3}{4} = 24\n$$\n\nAnswer: <24>"
+    },
+    {
+     "kind": "math",
+     "id": "m06",
+     "ok": true,
+     "note": "got 12.0, want 12",
+     "tokens": 89,
+     "output": "We start with the equation:\n\n$$\n3x - 7 = 2x + 5\n$$\n\nSubtract $2x$ from both sides:\n\n$$\n3x - 2x - 7 = 5\n$$\n\nSimplify:\n\n$$\nx - 7 = 5\n$$\n\nAdd 7 to both sides:\n\n$$\nx = 12\n$$\n\nAnswer: <12>"
+    },
+    {
+     "kind": "math",
+     "id": "m07",
+     "ok": true,
+     "note": "got 25.0, want 25",
+     "tokens": 117,
+     "output": "The ratio of boys to girls is 3:5, and there are 40 pupils in total.\n\nLet the number of boys be $3x$ and the number of girls be $5x$.  \nThe total number of pupils is $3x + 5x = 8x = 40$.  \nSolving for $x$:  \n$$ x = \\frac{40}{8} = 5 $$\n\nThe number of girls is $5x = 5 \\times 5 = 25$.\n\nAnswer: <25>"
+    },
+    {
+     "kind": "math",
+     "id": "m08",
+     "ok": true,
+     "note": "got 72.0, want 72",
+     "tokens": 102,
+     "output": "To find the average speed, we use the formula:\n\n$$\n\\text{Average speed} = \\frac{\\text{Distance}}{\\text{Time}}\n$$\n\nGiven:\n- Distance = 180 km\n- Time = 2.5 hours\n\n$$\n\\text{Average speed} = \\frac{180 \\text{ km}}{2.5 \\text{ hours}} = 72 \\text{ km/h}\n$$\n\nAnswer: <72>"
+    },
+    {
+     "kind": "math",
+     "id": "m09",
+     "ok": true,
+     "note": "got 1.42, want 1.42",
+     "tokens": 42,
+     "output": "2/3 + 3/4 = 0.666... + 0.75 = 1.416666...\n\nAnswer: <1.42>"
+    },
+    {
+     "kind": "math",
+     "id": "m10",
+     "ok": true,
+     "note": "got 154.0, want 154",
+     "tokens": 121,
+     "output": "We are given the radius of the circle as 7 cm and the value of π as $ \\frac{22}{7} $. The formula for the area of a circle is:\n\n$$\nA = \\pi r^2\n$$\n\nSubstituting the given values:\n\n$$\nA = \\pi \\times 7^2 = \\pi \\times 49\n$$\n\n$$\nA = \\frac{22}{7} \\times 49 = 22 \\times 7 = 154\n$$\n\nAnswer: <154>"
+    },
+    {
+     "kind": "math",
+     "id": "m11",
+     "ok": true,
+     "note": "got 15.0, want 15",
+     "tokens": 142,
+     "output": "To find the percentage profit, we first calculate the profit made by the trader:\n\n$$\n\\text{Profit} = \\text{Selling Price} - \\text{Cost Price} = 9200 - 8000 = 1200\n$$\n\nNext, we calculate the percentage profit:\n\n$$\n\\text{Percentage Profit} = \\left( \\frac{\\text{Profit}}{\\text{Cost Price}} \\right) \\times 100 = \\left( \\frac{1200}{8000} \\right) \\times 100 = 15\\%\n$$\n\nAnswer: <15>"
+    },
+    {
+     "kind": "math",
+     "id": "m12",
+     "ok": true,
+     "note": "got 23.0, want 23",
+     "tokens": 27,
+     "output": "2^5 - 3^2 = 32 - 9 = 23\n\nAnswer: <23>"
+    },
+    {
+     "kind": "math",
+     "id": "m13",
+     "ok": true,
+     "note": "got 3.0, want 3",
+     "tokens": 133,
+     "output": "We are given the quadratic equation:\n\n$$\nx^2 - 5x + 6 = 0\n$$\n\nWe can solve this by factoring:\n\n$$\nx^2 - 5x + 6 = (x - 2)(x - 3)\n$$\n\nSetting this equal to zero:\n\n$$\n(x - 2)(x - 3) = 0\n$$\n\nThis gives the solutions:\n\n$$\nx = 2 \\quad \\text{or} \\quad x = 3\n$$\n\nThe **larger root** is:\n\n$$\n\\boxed{3}\n$$\n\nAnswer: <3>"
+    },
+    {
+     "kind": "math",
+     "id": "m14",
+     "ok": true,
+     "note": "got 5.0, want 5",
+     "tokens": 122,
+     "output": "We are given:\n\n$$\n\\log_{10} 1000 + \\log_{10} 100\n$$\n\nWe know that:\n\n$$\n\\log_{10} 1000 = 3 \\quad \\text{and} \\quad \\log_{10} 100 = 2\n$$\n\nSo:\n\n$$\n\\log_{10} 1000 + \\log_{10} 100 = 3 + 2 = \\boxed{5}\n$$\n\nAnswer: <5>"
+    },
+    {
+     "kind": "math",
+     "id": "m15",
+     "ok": false,
+     "note": "got 51666.0, want 65000",
+     "tokens": 188,
+     "output": "To find the total amount after 3 years, we use the formula for simple interest:\n\n$$\nA = P \\left(1 + \\frac{r}{n}\\right)\n$$\n\nWhere:\n- $ P = 50,000 $ (principal amount)\n- $ r = 10\\% = 0.10 $ (annual interest rate)\n- $ n = 3 $ (number of years)\n\n$$\nA = 50,000 \\left(1 + \\frac{0.10}{3}\\right) = 50,000 \\left(1 + 0.0333\\right) = 50,000 \\times 1.0333\n$$\n\n$$\nA = 51,666.67\n$$\n\nAnswer: <51666>"
+    },
+    {
+     "kind": "quiz",
+     "id": "q1",
+     "ok": false,
+     "note": "correct_answer is not one of the options",
+     "tokens": 211,
+     "output": "```json\n{\"questions\": [{\"question\": \"What is a fraction?\", \"options\": [\"A. A part of a whole\", \"B. A part of a whole\", \"C. A part of a whole\", \"D. A part of a whole\"], \"correct_answer\": \"A\", \"explanation\": \"A fraction represents a part of a whole.\"}, {\"question\": \"What is the numerator in a fraction?\", \"options\": [\"A. The top number\", \"B. The bottom number\", \"C. The top number\", \"D. The bottom number\"], \"correct_answer\": \"A\", \"explanation\": \"The numerator is the top number in a fraction.\"}, {\"question\": \"What is the denominator in a fraction?\", \"options\": [\"A. The top number\", \"B. The bottom number\", \"C. The top number\", \"D. The bottom number\"], \"correct_answer\": \"B\", \"explanation\": \"The denominator is the bottom number in a fraction.\"}]}\n```"
+    },
+    {
+     "kind": "quiz",
+     "id": "q2",
+     "ok": false,
+     "note": "need exactly 3 questions",
+     "tokens": 78,
+     "output": "```json\n{\"questions\": [{\"question\": \"What is the main process that converts light energy into chemical energy?\", \"options\": [\"Photosynthesis\", \"Cell respiration\", \"Cell division\", \"Cell division\"], \"correct_answer\": \"Photosynthesis\", \"explanation\": \"Photosynthesis is the process by which plants convert light energy into chemical energy stored in glucose.\"}]}\n```"
+    },
+    {
+     "kind": "quiz",
+     "id": "q3",
+     "ok": false,
+     "note": "correct_answer is not one of the options",
+     "tokens": 206,
+     "output": "```json\n{\"questions\": [{\"question\": \"What is a noun used to describe a person or thing?\", \"options\": [\"A. a person\", \"B. a person\", \"C. a person\", \"D. a person\"], \"correct_answer\": \"A\", \"explanation\": \"A noun is used to describe a person or thing.\"}, {\"question\": \"What is a verb used to describe an action?\", \"options\": [\"A. a person\", \"B. a person\", \"C. a person\", \"D. a person\"], \"correct_answer\": \"A\", \"explanation\": \"A verb is used to describe an action.\"}, {\"question\": \"What is a noun used to describe a place or object?\", \"options\": [\"A. a person\", \"B. a person\", \"C. a person\", \"D. a person\"], \"correct_answer\": \"A\", \"explanation\": \"A noun is used to describe a place or object.\"}]}\n```"
+    },
+    {
+     "kind": "quiz",
+     "id": "q4",
+     "ok": false,
+     "note": "correct_answer is not one of the options",
+     "tokens": 214,
+     "output": "```json\n{\"questions\":[{\"question\":\"What is the main river in Nigeria that contributes to the relief of the country?\",\"options\":[\"A. Niger River\",\"B. Yorubaland River\",\"C. Kano River\",\"D. Yorubaland River\"],\"correct_answer\":\"A\",\"explanation\":\"The main river in Nigeria that contributes to the relief of the country is the Niger River.\"},{\"question\":\"Which of the following rivers is known for its significant flood events in Nigeria?\",\"options\":[\"A. Niger River\",\"B. Yorubaland River\",\"C. Kano River\",\"D. Yorubaland River\"],\"correct_answer\":\"A\",\"explanation\":\"The Niger River is known for its significant flood events in Nigeria.\"},{\"question\":\"Which of the following rivers is the largest in Nigeria?\",\"options\":[\"A. Niger River\",\"B. Yorubaland River\",\"C. Kano River\",\"D. Yorubaland River\"],\"correct_answer\":\"A\",\"explanation\":\"The Niger River is the largest in Nigeria.\"}]}\n```"
+    },
+    {
+     "kind": "quiz",
+     "id": "q5",
+     "ok": false,
+     "note": "each question needs 4 different options",
+     "tokens": 225,
+     "output": "```json\n{\"questions\":[{\"question\":\"What is 47 + 28?\",\"options\":[\"47 + 28\",\"47 + 28\",\"47 + 28\",\"47 + 28\"],\"correct_answer\":\"47 + 28\",\"explanation\":\"The sum of 47 and 28 is 75.\"},{\"question\":\"What is 35 + 17?\",\"options\":[\"35 + 17\",\"35 + 17\",\"35 + 17\",\"35 + 17\"],\"correct_answer\":\"35 + 17\",\"explanation\":\"The sum of 35 and 17 is 52.\"},{\"question\":\"What is 63 + 25?\",\"options\":[\"63 + 25\",\"63 + 25\",\"63 + 25\",\"63 + 25\"],\"correct_answer\":\"63 + 25\",\"explanation\":\"The sum of 63 and 25 is 88.\"}]}\n```"
+    },
+    {
+     "kind": "lesson",
+     "id": "l1",
+     "ok": true,
+     "note": "ok",
+     "tokens": 208,
+     "output": "```json\n{\n  \"title\": \"Simple Fractions\",\n  \"objectives\": [\n    \"Understand the basic concept of fractions\",\n    \"Recognize and write simple fractions\",\n    \"Compare and add fractions\"\n  ],\n  \"materials\": [\n    \"Fraction cards\",\n    \"Whiteboard and markers\",\n    \"Fraction worksheet\"\n  ],\n  \"activities\": [\n    {\n      \"minutes\": 10,\n      \"description\": \"Introduction to fractions using visual examples and hands-on activities\"\n    },\n    {\n      \"minutes\": 10,\n      \"description\": \"Hands-on fraction addition and subtraction using objects\"\n    },\n    {\n      \"minutes\": 10,\n      \"description\": \"Practice with fractions on the board and group work\"\n    },\n    {\n      \"minutes\": 10,\n      \"description\": \"Review and assessment with a worksheet\"\n    }\n  ],\n  \"assessment\": \"Students will complete a worksheet and give a short presentation on their understanding of simple fractions.\"\n}\n```"
+    },
+    {
+     "kind": "lesson",
+     "id": "l2",
+     "ok": true,
+     "note": "ok",
+     "tokens": 203,
+     "output": "{\n  \"title\": \"Linear Equations\",\n  \"objectives\": [\n    \"Understand the concept of linear equations and their solutions\",\n    \"Apply linear equations to solve real-world problems\",\n    \"Develop problem-solving skills through practice\"\n  ],\n  \"materials\": [\n    \"Whiteboard and markers\",\n    \"Graph paper\",\n    \"Interactive whiteboard\",\n    \"Math worksheets\"\n  ],\n  \"activities\": [\n    {\n      \"minutes\": 10,\n      \"description\": \"Introduction to Linear Equations\"\n    },\n    {\n      \"minutes\": 10,\n      \"description\": \"Solving Linear Equations\"\n    },\n    {\n      \"minutes\": 10,\n      \"description\": \"Real-World Application\"\n    },\n    {\n      \"minutes\": 10,\n      \"description\": \"Review and Assessment\"\n    }\n  ],\n  \"assessment\": \"Students will be assessed on their ability to solve linear equations and apply them to real-world scenarios.\"\n}"
+    },
+    {
+     "kind": "follow",
+     "id": "i1",
+     "ok": true,
+     "note": "35 words",
+     "tokens": 43,
+     "output": "Photosynthesis is when plants use sunlight to make food. They take in carbon dioxide and water, and then use sunlight to make glucose and oxygen. It's like a big, green machine that helps the Earth."
+    },
+    {
+     "kind": "follow",
+     "id": "i2",
+     "ok": false,
+     "note": "not a state: nigeria",
+     "tokens": 20,
+     "output": "1. Nigeria  \n2. Nigeria  \n3. Nigeria  \n4. Nigeria  \n5. Nigeria"
+    },
+    {
+     "kind": "follow",
+     "id": "i3",
+     "ok": true,
+     "note": "YES",
+     "tokens": 2,
+     "output": "YES"
+    },
+    {
+     "kind": "hard",
+     "id": "h01",
+     "ok": true,
+     "note": "got 3870.0, want 3870",
+     "tokens": 125,
+     "output": "First, calculate the discounted price:  \n$ 4,500 \\times (1 - 0.20) = 4,500 \\times 0.80 = ₦3,600 $.\n\nNext, calculate the VAT:  \n$ 3,600 \\times 0.075 = ₦270 $.\n\nFinally, add the VAT to the discounted price:  \n$ 3,600 + 270 = ₦3,870 $.\n\nAnswer: <3870>"
+    },
+    {
+     "kind": "hard",
+     "id": "h02",
+     "ok": true,
+     "note": "got 300.0, want 300",
+     "tokens": 254,
+     "output": "Let $ x $ be the price of one pen and $ y $ be the price of one book.  \nWe have the system of equations:  \n$$\n2x + 3y = 1300 \\quad \\text{(1)}\n$$  \n$$\n4x + y = 1100 \\quad \\text{(2)}\n$$  \n\nMultiply equation (2) by 3:  \n$$\n12x + 3y = 3300 \\quad \\text{(3)}\n$$  \n\nSubtract equation (1) from equation (3):  \n$$\n(12x + 3y) - (2x + 3y) = 3300 - 1300  \n$$  \n$$\n10x = 2000 \\Rightarrow x = 200 \\, \\text{naira}\n$$  \n\nSubstitute $ x = 200 $ into equation (2):  \n$$\n4(200) + y = 1100 \\Rightarrow 800 + y = 1100 \\Rightarrow y = 300 \\, \\text{naira}\n$$  \n\nAnswer: <300>"
+    },
+    {
+     "kind": "hard",
+     "id": "h03",
+     "ok": true,
+     "note": "got 26620.0, want 26620",
+     "tokens": 224,
+     "output": "To find the amount after 3 years, we use the compound interest formula:\n\n$$ A = P \\left(1 + \\frac{r}{n}\\right)^{nt} $$\n\nWhere:\n- $ A $ is the amount after time $ t $ years,\n- $ P $ is the principal amount (₦20,000),\n- $ r $ is the annual interest rate (10% or 0.10),\n- $ n $ is the number of times interest is compounded per year (1),\n- $ t $ is the time in years (3).\n\nSubstituting the values:\n\n$$ A = 20000 \\left(1 + \\frac{0.10}{1}\\right)^{1 \\times 3} $$\n$$ A = 20000 \\left(1.10\\right)^3 $$\n\n$$ A = 20000 \\times 1.331 $$\n\n$$ A = 26620 $$\n\nAnswer: <26620>"
+    },
+    {
+     "kind": "hard",
+     "id": "h04",
+     "ok": true,
+     "note": "got 0.583, want 0.583",
+     "tokens": 120,
+     "output": "We have 4 red, 5 blue, and 3 green balls in the bag.  \nTotal number of balls = $4 + 5 + 3 = 12$.\n\nThe probability that a ball is **not blue** is the number of non-blue balls divided by the total number of balls:\n\n$$\n\\frac{4 + 3}{12} = \\frac{7}{12}\n$$\n\nConvert to decimal to 3 decimal places:\n\n$$\n\\boxed{0.583}\n$$\n\nAnswer: <0.583>"
+    },
+    {
+     "kind": "hard",
+     "id": "h05",
+     "ok": true,
+     "note": "got 36.0, want 36",
+     "tokens": 136,
+     "output": "Let's solve the problem step by step:\n\n1. The bells ring every 12 and 18 minutes respectively.\n2. They ring together at 8:00.\n3. We need to find the next time they will ring together.\n\nLet $ x $ be the time in minutes after 8:00 when they ring together again.\n\nWe need to find the least common multiple (LCM) of 12 and 18.\n\n- The LCM of 12 and 18 is 36.\n- So, they will ring together again 36 minutes after 8:00.\n\nAnswer: <36>"
+    },
+    {
+     "kind": "hard",
+     "id": "h06",
+     "ok": false,
+     "note": "got 62.0, want 72",
+     "tokens": 99,
+     "output": "Let's find the fifth score:\n\n- The mean of the five test scores is 68.\n- The sum of the four scores is $55 + 72 + 80 + 61 = 278$.\n- The sum of all five scores is $5 \\times 68 = 340$.\n- The fifth score is $340 - 278 = 62$.\n\nAnswer: <62>"
+    },
+    {
+     "kind": "hard",
+     "id": "h07",
+     "ok": false,
+     "note": "got 180.0, want 120",
+     "tokens": 135,
+     "output": "Let the capacity of the tank be $ x $ liters.\n\nAfter adding 36 liters, the tank is $ \\frac{7}{10} $ full, so the remaining water is $ \\frac{2}{10}x $.\n\nWe know that the remaining water is 36 liters:\n\n$$\n\\frac{2}{10}x = 36\n$$\n\nSolving for $ x $:\n\n$$\nx = 36 \\div \\frac{2}{10} = 36 \\times \\frac{10}{2} = 180\n$$\n\nAnswer: <180>"
+    },
+    {
+     "kind": "hard",
+     "id": "h08",
+     "ok": false,
+     "note": "got 28.0, want 26600",
+     "tokens": 95,
+     "output": "To find the fuel cost for a 350 km trip:\n\n1. The car uses 8 litres of fuel for every 100 km.\n2. So, for 350 km, the fuel used is $ \\frac{350}{100} \\times 8 = 28 $ litres.\n3. The fuel cost is $ 28 \\times 950 $.\n\nAnswer: <28>"
+    },
+    {
+     "kind": "hard",
+     "id": "h09",
+     "ok": true,
+     "note": "got 6.0, want 6",
+     "tokens": 123,
+     "output": "We are given:\n- Total number of pupils = 45\n- Number of pupils playing football = 28\n- Number of pupils playing volleyball = 21\n- Number of pupils playing both = 10\n\nTo find the number of pupils who play **neither**, we subtract the number of pupils who play at least one sport from the total.\n\n$$\n\\text{Pupils playing neither} = 45 - (28 + 21 - 10) = 45 - 39 = 6\n$$\n\nAnswer: <6>"
+    },
+    {
+     "kind": "hard",
+     "id": "h10",
+     "ok": true,
+     "note": "got 45.0, want 45",
+     "tokens": 128,
+     "output": "We are given the function:\n\n$$ f(x) = 2x^2 - 3x + 1 $$\n\nWe are asked to find $ f(-4) $.\n\nSubstitute $ x = -4 $ into the function:\n\n$$\nf(-4) = 2(-4)^2 - 3(-4) + 1\n$$\n\n$$\nf(-4) = 2(16) + 12 + 1\n$$\n\n$$\nf(-4) = 32 + 12 + 1 = 45\n$$\n\nAnswer: <45>"
+    },
+    {
+     "kind": "facts",
+     "id": "k1",
+     "ok": false,
+     "note": "Plateau State, Nigeria's capital city is Plateau.",
+     "tokens": 13,
+     "output": "Plateau State, Nigeria's capital city is Plateau."
+    },
+    {
+     "kind": "facts",
+     "id": "k2",
+     "ok": false,
+     "note": "1",
+     "tokens": 2,
+     "output": "1"
+    },
+    {
+     "kind": "facts",
+     "id": "k3",
+     "ok": false,
+     "note": "Oxygen.",
+     "tokens": 4,
+     "output": "Oxygen."
+    },
+    {
+     "kind": "facts",
+     "id": "k4",
+     "ok": false,
+     "note": "teach",
+     "tokens": 3,
+     "output": "teach"
+    },
+    {
+     "kind": "facts",
+     "id": "k5",
+     "ok": false,
+     "note": "Yes.",
+     "tokens": 3,
+     "output": "Yes."
+    }
+   ],
+   "tokens_per_second": 43.094244872751375,
+   "load_seconds": 5.4947043,
+   "wall_seconds": 132.87598943710327,
+   "memory_gb": 0.914995616,
+   "file_gb": 0.396705472
+  }
+ }
+}

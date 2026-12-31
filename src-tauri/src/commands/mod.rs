@@ -7,3 +7,4 @@ pub mod agent;
 pub mod classroom;
 pub mod curriculum;
 pub mod knowledge;
+pub mod levels;
