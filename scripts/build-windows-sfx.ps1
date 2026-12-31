@@ -140,6 +140,9 @@ if (Test-Path $archive) { Remove-Item $archive -Force }
 if ($LASTEXITCODE -ne 0) { throw "7-Zip failed to create the archive (exit $LASTEXITCODE)" }
 Write-Note "archive: $(Get-Mb (Get-Item $archive).Length) MB"
 
+# No BeginPrompt: it is a plain system message box, and the installer's own welcome
+# page already lets the teacher cancel.
+#
 # RunProgram must be a BARE filename. SfxSetup.cpp sets the working directory to
 # the extraction folder and then launches `dirPrefix + RunProgram`, where
 # dirPrefix is ".\" by default - so an absolute path or surrounding quotes
@@ -149,7 +152,6 @@ Write-Note "archive: $(Get-Mb (Get-Item $archive).Length) MB"
 $config = @"
 ;!@Install@!UTF-8!
 Title="SkoolBox"
-BeginPrompt="Install SkoolBox, with Martha, your offline teaching assistant?"
 RunProgram="$installerName"
 ;!@InstallEnd@!
 "@

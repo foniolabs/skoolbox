@@ -33,6 +33,13 @@
       "default_curriculum_pack.json": "default_curriculum_pack.json",
       "resources/runtime/Martha.offline.Modelfile": "runtime/Martha.offline.Modelfile"
     },
+    "windows": {
+      "nsis": {
+        "installerIcon": "icons/icon.ico",
+        "headerImage": "installer/header.bmp",
+        "sidebarImage": "installer/sidebar.bmp"
+      }
+    },
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
