@@ -15,7 +15,8 @@ const isTauri = typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window
 
 async function invoke<T>(cmd: string, args?: Record<string, unknown>): Promise<T> {
   if (!isTauri) {
-    throw new Error(`Tauri not available: ${cmd}`)
+    // A plain string, like Tauri's own rejections, so screens display it as is.
+    throw 'This feature needs the SkoolBox desktop app. The web version is a demo for now.'
   }
   const { invoke: tauriInvoke } = await import('@tauri-apps/api/core')
   return tauriInvoke<T>(cmd, args)
@@ -140,6 +141,52 @@ export async function createStudent(fullName: string, classLevel: string): Promi
     return newStudent
   }
   return invoke<Student>('create_student', { fullName, classLevel })
+}
+
+// ── Level check commands ──────────────────────────────
+
+export interface LevelCheck {
+  id: string
+  student_id: string
+  subject: string // 'reading' | 'numeracy'
+  level: number // 0 to 4
+  item_set: string // 'A' | 'B'
+  responses: string // JSON
+  checked_at: string
+}
+
+// The web demo keeps checks in memory only.
+let mockLevelChecks: LevelCheck[] = []
+
+export async function saveLevelCheck(data: {
+  studentId: string
+  subject: string
+  level: number
+  itemSet: string
+  responses: string
+}): Promise<LevelCheck> {
+  if (!isTauri) {
+    const check: LevelCheck = {
+      id: `lc-${Date.now()}`, student_id: data.studentId, subject: data.subject, level: data.level,
+      item_set: data.itemSet, responses: data.responses, checked_at: new Date().toISOString(),
+    }
+    mockLevelChecks = [...mockLevelChecks, check]
+    return check
+  }
+  return invoke<LevelCheck>('save_level_check', data)
+}
+
+export async function getLevelChecks(): Promise<LevelCheck[]> {
+  if (!isTauri) return mockLevelChecks
+  return invoke<LevelCheck[]>('get_level_checks')
+}
+
+export async function deleteLevelCheck(checkId: string): Promise<void> {
+  if (!isTauri) {
+    mockLevelChecks = mockLevelChecks.filter((c) => c.id !== checkId)
+    return
+  }
+  return invoke('delete_level_check', { checkId })
 }
 
 // ── Subject & Topic commands ──────────────────────────
@@ -384,9 +431,25 @@ export async function askStudentTutor(data: {
   if (!isTauri) {
     // Browser fallback: simple mock response
     const lastMsg = data.messages[data.messages.length - 1]?.[1] || ''
-    return `Great question about "${data.topic}"! Let me explain...\n\nThis is a demo response in browser mode. In the full Tauri app, the AI tutor will give you a detailed, step-by-step explanation tailored to your ${data.classLevel} level.\n\nYou asked: "${lastMsg}"\n\nTry running the app with \`npm run tauri:dev\` and set your Claude API key in Settings to get real AI tutoring!`
+    return `This is a sample reply, because you're using the online demo.\n\nYou asked: "${lastMsg}"\n\nIn the SkoolBox desktop app, Martha works fully offline and gives a step-by-step explanation for your class level. Download it from skoolbox.xyz to try the real tutor.`
   }
   return invoke<string>('ask_student_tutor', data)
+}
+
+/** Martha for teachers. Calls `onText` with each new piece and resolves with the whole reply. */
+export async function askMartha(
+  data: { messages: [string, string][]; subject: string; classLevel: string },
+  onText: (piece: string) => void
+): Promise<string> {
+  if (!isTauri) {
+    const reply = await askStudentTutor({ ...data, topic: '' })
+    onText(reply)
+    return reply
+  }
+  const { Channel } = await import('@tauri-apps/api/core')
+  const channel = new Channel<string>()
+  channel.onmessage = onText
+  return invoke<string>('ask_martha', { ...data, onText: channel })
 }
 
 // ── Auth ─────────────────────────────────────────────

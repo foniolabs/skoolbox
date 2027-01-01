@@ -7,7 +7,7 @@ interface ClassScoreCardProps {
 }
 
 export default function ClassScoreCard({ overview, loading }: ClassScoreCardProps) {
-  const score = overview?.average_score ?? 0
+  const score = Math.round(overview?.average_score ?? 0)
   const workAssigned = overview?.total_work_assigned ?? 0
 
   return (
@@ -36,7 +36,7 @@ export default function ClassScoreCard({ overview, loading }: ClassScoreCardProp
 
       {/* Right: Work Assigned */}
       <div className="flex-1">
-        <p className="text-text-secondary text-sm font-medium mb-1">Work Assigned</p>
+        <p className="text-text-secondary text-sm font-medium mb-1">Topics Taught</p>
         <p className={`text-4xl font-bold text-text-primary mb-4 ${loading ? 'animate-pulse' : ''}`}>
           {workAssigned}
         </p>

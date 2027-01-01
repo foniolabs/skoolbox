@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { saveQuizAttempt } from '../lib/tauri/commands'
+import { useAuthStore } from './useAuthStore'
 
 export interface QuizInfo {
   id: string
@@ -157,16 +158,20 @@ export const useQuizStore = create<QuizState>((set, get) => ({
       quizResults: [result, ...state.quizResults],
     })
 
-    // Persist to backend (fire and forget)
-    const scorePercent = Math.round((score / questions.length) * 100)
-    saveQuizAttempt({
-      studentId: 's1', // current student
-      quizType: quizId.startsWith('quiz-gen') ? 'ai_generated' : 'practice',
-      totalQuestions: questions.length,
-      correctAnswers: score,
-      score: scorePercent,
-      timeTakenSeconds: timeTaken,
-      questionsData: JSON.stringify(answers),
-    }).catch((err) => console.error('Failed to save quiz attempt:', err))
+    // Persist to backend (fire and forget). Only a signed-in student has results to save;
+    // a teacher trying out a quiz must not write into some student's record.
+    const studentId = useAuthStore.getState().user?.student_id
+    if (studentId) {
+      const scorePercent = Math.round((score / questions.length) * 100)
+      saveQuizAttempt({
+        studentId,
+        quizType: quizId.startsWith('quiz-gen') ? 'ai_generated' : 'practice',
+        totalQuestions: questions.length,
+        correctAnswers: score,
+        score: scorePercent,
+        timeTakenSeconds: timeTaken,
+        questionsData: JSON.stringify(answers),
+      }).catch((err) => console.error('Failed to save quiz attempt:', err))
+    }
   },
 }))

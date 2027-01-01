@@ -62,7 +62,10 @@ jobs:
           node-version: "20"
           cache: npm
       - run: npm ci
+      # `tsc --noEmit` checks nothing here: the root tsconfig.json is solution-style
+      # ("files": [] plus references), so it has no files of its own and does not
+      # build what it references. Build mode is what actually type-checks the app.
       - name: Type-check
-        run: npx tsc --noEmit
+        run: npx tsc -b
       - name: ESLint
         run: npm run lint -- --max-warnings 0

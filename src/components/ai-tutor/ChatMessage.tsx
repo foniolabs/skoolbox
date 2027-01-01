@@ -1,57 +1,61 @@
-import { Bot, User } from 'lucide-react';
+import { MessageCircle } from 'lucide-react';
+import type { ReactNode } from 'react';
+import { dropItalics } from '../../lib/docMarkdown';
 import type { ChatMessage as ChatMessageType } from '../../stores/useChatStore';
 
 interface ChatMessageProps {
   message: ChatMessageType;
 }
 
+/** **bold** inside a line. */
+function inline(text: string): ReactNode[] {
+  return dropItalics(text).split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
+    part.startsWith('**') && part.endsWith('**') && part.length > 4 ? (
+      <strong key={i} className="font-semibold">
+        {part.slice(2, -2)}
+      </strong>
+    ) : (
+      part
+    )
+  );
+}
+
+/** Small models answer in light markdown: headings, bullets, numbered steps and bold. */
 function formatContent(content: string) {
-  const lines = content.split('\n');
+  return content.split('\n').map((raw, i) => {
+    const line = raw.trimEnd();
+    if (!line.trim() || /^\s*([-*_])\1{2,}$/.test(line)) return <div key={i} className="h-2" />;
 
-  return lines.map((line, i) => {
-    // Bold formatting: **text**
-    const parts = line.split(/(\*\*[^*]+\*\*)/g);
-    const formatted = parts.map((part, j) => {
-      if (part.startsWith('**') && part.endsWith('**')) {
-        return (
-          <strong key={j} className="font-semibold">
-            {part.slice(2, -2)}
-          </strong>
-        );
-      }
-      return part;
-    });
-
-    // Bullet points
-    const isBullet = line.trimStart().startsWith('- ') || line.trimStart().startsWith('* ');
-
-    if (isBullet) {
-      const bulletContent = line.replace(/^\s*[-*]\s/, '');
-      const bulletParts = bulletContent.split(/(\*\*[^*]+\*\*)/g).map((part, j) => {
-        if (part.startsWith('**') && part.endsWith('**')) {
-          return (
-            <strong key={j} className="font-semibold">
-              {part.slice(2, -2)}
-            </strong>
-          );
-        }
-        return part;
-      });
-
+    const heading = line.match(/^\s*#{1,6}\s+(.*)$/);
+    if (heading) {
       return (
-        <div key={i} className="flex gap-2 ml-2">
-          <span className="text-primary">&#8226;</span>
-          <span>{bulletParts}</span>
+        <p key={i} className="mt-1 font-semibold">
+          {inline(heading[1])}
+        </p>
+      );
+    }
+
+    const bullet = line.match(/^\s*[-*]\s+(.*)$/);
+    if (bullet) {
+      return (
+        <div key={i} className="flex gap-2 pl-1">
+          <span aria-hidden="true" className="text-primary">&#8226;</span>
+          <span>{inline(bullet[1])}</span>
         </div>
       );
     }
 
-    return (
-      <span key={i}>
-        {formatted}
-        {i < lines.length - 1 && <br />}
-      </span>
-    );
+    const numbered = line.match(/^\s*(\d+)[.)]\s+(.*)$/);
+    if (numbered) {
+      return (
+        <div key={i} className="flex gap-2 pl-1">
+          <span className="min-w-[1.25rem] font-medium text-primary">{numbered[1]}.</span>
+          <span>{inline(numbered[2])}</span>
+        </div>
+      );
+    }
+
+    return <p key={i}>{inline(line)}</p>;
   });
 }
 
@@ -66,38 +70,27 @@ export default function ChatMessage({ message }: ChatMessageProps) {
   const isUser = message.role === 'user';
 
   return (
-    <div className={`flex gap-3 ${isUser ? 'flex-row-reverse' : 'flex-row'}`}>
-      {/* Avatar */}
-      <div
-        className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 ${
-          isUser ? 'bg-primary' : 'bg-blue-500'
-        }`}
-      >
-        {isUser ? (
-          <User className="w-4 h-4 text-white" />
-        ) : (
-          <Bot className="w-4 h-4 text-white" />
-        )}
-      </div>
-
-      {/* Bubble */}
-      <div className={`max-w-[75%] ${isUser ? 'items-end' : 'items-start'}`}>
+    <div className={`flex items-end gap-3 ${isUser ? 'justify-end' : 'justify-start'}`}>
+      {!isUser && (
         <div
-          className={`rounded-2xl px-4 py-3 text-sm leading-relaxed ${
+          aria-hidden="true"
+          className="mb-5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-accent-light"
+        >
+          <MessageCircle className="h-4 w-4 text-primary" />
+        </div>
+      )}
+
+      <div className={`flex max-w-[85%] flex-col sm:max-w-[75%] ${isUser ? 'items-end' : 'items-start'}`}>
+        <div
+          className={`space-y-1 rounded-xl px-3.5 py-2.5 text-[13.5px] leading-relaxed ${
             isUser
-              ? 'bg-primary text-white rounded-tr-sm'
-              : 'bg-white text-text-primary shadow-sm border border-gray-100 rounded-tl-sm'
+              ? 'rounded-br-md bg-primary text-white'
+              : 'rounded-bl-md bg-bg-app text-text-primary'
           }`}
         >
           {formatContent(message.content)}
         </div>
-        <p
-          className={`text-xs text-text-muted mt-1 ${
-            isUser ? 'text-right' : 'text-left'
-          }`}
-        >
-          {formatTime(message.timestamp)}
-        </p>
+        <p className="mt-1 px-1 text-[11px] text-text-muted">{formatTime(message.timestamp)}</p>
       </div>
     </div>
   );

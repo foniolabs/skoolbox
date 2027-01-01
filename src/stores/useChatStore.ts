@@ -7,6 +7,17 @@ export interface ChatMessage {
   timestamp: number;
 }
 
+/** The greeting is shown but never sent to the AI as part of the conversation. */
+export const WELCOME_MESSAGE_ID = 'welcome-msg';
+
+const welcomeMessage = (): ChatMessage => ({
+  id: WELCOME_MESSAGE_ID,
+  role: 'assistant',
+  content:
+    "Hello! I'm Martha, your SkoolBox AI tutor. Ask me about any topic, pick a subject on the right to focus me, or tap a quick topic to start. What would you like to learn today?",
+  timestamp: Date.now(),
+});
+
 interface ChatState {
   messages: ChatMessage[];
   isTyping: boolean;
@@ -19,15 +30,7 @@ interface ChatState {
 }
 
 export const useChatStore = create<ChatState>((set) => ({
-  messages: [
-    {
-      id: 'welcome-msg',
-      role: 'assistant',
-      content:
-        'Hello Emmanuel! I\'m your SkoolBox AI tutor. I can help you understand any topic from your subjects. You can ask me questions, request explanations, or even ask me to quiz you. What would you like to learn today?',
-      timestamp: Date.now(),
-    },
-  ],
+  messages: [welcomeMessage()],
 
   isTyping: false,
   currentSubject: null,
@@ -51,16 +54,5 @@ export const useChatStore = create<ChatState>((set) => ({
   setContext: (subject, topic) =>
     set({ currentSubject: subject, currentTopic: topic }),
 
-  clearMessages: () =>
-    set({
-      messages: [
-        {
-          id: 'welcome-msg',
-          role: 'assistant',
-          content:
-            'Hello Emmanuel! I\'m your SkoolBox AI tutor. I can help you understand any topic from your subjects. You can ask me questions, request explanations, or even ask me to quiz you. What would you like to learn today?',
-          timestamp: Date.now(),
-        },
-      ],
-    }),
+  clearMessages: () => set({ messages: [welcomeMessage()] }),
 }));

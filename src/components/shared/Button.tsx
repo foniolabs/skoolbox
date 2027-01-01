@@ -13,16 +13,16 @@ interface ButtonProps {
 
 const variantClasses: Record<string, string> = {
   primary: 'bg-primary text-white hover:bg-primary-dark',
-  secondary: 'bg-accent text-white hover:bg-amber-700',
+  secondary: 'bg-bg-secondary text-text-primary hover:bg-accent-light',
   outline:
-    'border-2 border-primary text-primary hover:bg-primary hover:text-white',
+    'border border-border bg-white text-text-primary hover:border-primary hover:text-primary',
   ghost: 'text-text-secondary hover:bg-bg-secondary',
 };
 
 const sizeClasses: Record<string, string> = {
-  sm: 'px-3 py-1.5 text-sm',
-  md: 'px-5 py-2.5 text-base',
-  lg: 'px-7 py-3 text-lg',
+  sm: 'h-7 px-2.5 text-xs',
+  md: 'h-8 px-3.5 text-[13px]',
+  lg: 'h-9 px-4 text-[13px]',
 };
 
 export default function Button({
@@ -40,7 +40,7 @@ export default function Button({
       type={type}
       disabled={disabled}
       onClick={onClick}
-      className={`rounded-lg font-medium transition-all duration-200 ${variantClasses[variant]} ${sizeClasses[size]} ${
+      className={`rounded-lg font-medium transition-colors duration-200 ${variantClasses[variant]} ${sizeClasses[size]} ${
         fullWidth ? 'w-full' : ''
       } ${disabled ? 'opacity-50 cursor-not-allowed' : ''} ${className}`}
     >

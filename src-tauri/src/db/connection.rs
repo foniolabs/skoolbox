@@ -17,13 +17,37 @@ pub fn get_db_path(app: &AppHandle) -> PathBuf {
 /// Open a new connection to the SQLite database.
 pub fn open_db(app: &AppHandle) -> Result<Connection, String> {
     let path = get_db_path(app);
-    Connection::open(&path).map_err(|e| format!("Failed to open database: {}", e))
+    let conn = Connection::open(&path).map_err(|e| format!("Failed to open database: {}", e))?;
+    // WAL + NORMAL: writes stop forcing a full disk flush each time, which is
+    // very noticeable on the spinning disks common in school laptops.
+    conn.execute_batch(
+        "PRAGMA journal_mode = WAL;
+         PRAGMA synchronous = NORMAL;
+         PRAGMA busy_timeout = 5000;",
+    )
+    .map_err(|e| format!("Failed to configure database: {}", e))?;
+    Ok(conn)
 }
 
 /// Initialize the database schema. Called once at app startup.
 pub fn init_db(conn: &Connection) -> Result<(), String> {
     conn.execute_batch(
         "
+        CREATE TABLE IF NOT EXISTS documents (
+            id TEXT PRIMARY KEY,
+            kind TEXT NOT NULL,
+            title TEXT NOT NULL,
+            class_level TEXT NOT NULL,
+            subject TEXT NOT NULL,
+            topic TEXT NOT NULL,
+            content TEXT NOT NULL,
+            updated_at TEXT NOT NULL,
+            -- What the AI first wrote, kept beside the teacher's corrections.
+            original_content TEXT NOT NULL DEFAULT '',
+            -- When the teacher confirmed the current text; empty means not checked.
+            checked_at TEXT NOT NULL DEFAULT ''
+        );
+
         CREATE TABLE IF NOT EXISTS students (
             id TEXT PRIMARY KEY,
             full_name TEXT NOT NULL,
@@ -365,6 +389,25 @@ pub fn init_db(conn: &Connection) -> Result<(), String> {
     )
     .map_err(|e| format!("Failed to create generated_lessons table: {}", e))?;
 
+    // One-to-one reading and maths level checks. Every check is kept, so first
+    // and latest levels can be compared.
+    conn.execute_batch(
+        "
+        CREATE TABLE IF NOT EXISTS level_checks (
+            id TEXT PRIMARY KEY,
+            student_id TEXT NOT NULL,
+            subject TEXT NOT NULL,
+            level INTEGER NOT NULL,
+            item_set TEXT NOT NULL,
+            responses TEXT NOT NULL,
+            checked_at TEXT NOT NULL,
+            FOREIGN KEY (student_id) REFERENCES students(id)
+        );
+        CREATE INDEX IF NOT EXISTS idx_level_checks_student ON level_checks(student_id);
+        ",
+    )
+    .map_err(|e| format!("Failed to create level_checks table: {}", e))?;
+
     // Migrations for existing databases
     let _ = conn.execute("ALTER TABLE topics ADD COLUMN is_taught INTEGER DEFAULT 0", []);
     // Student lifecycle status: 'active' | 'suspended'. Suspended students can't log in.
@@ -372,6 +415,24 @@ pub fn init_db(conn: &Connection) -> Result<(), String> {
         "ALTER TABLE students ADD COLUMN status TEXT NOT NULL DEFAULT 'active'",
         [],
     );
+
+    // Indexes for the lookups the dashboard and lesson screens run constantly.
+    conn.execute_batch(
+        "
+        CREATE INDEX IF NOT EXISTS idx_students_class_level ON students(class_level);
+        CREATE INDEX IF NOT EXISTS idx_topics_subject ON topics(subject_id);
+        CREATE INDEX IF NOT EXISTS idx_questions_topic ON questions(topic_id);
+        CREATE INDEX IF NOT EXISTS idx_quiz_attempts_student ON quiz_attempts(student_id);
+        CREATE INDEX IF NOT EXISTS idx_chat_history_student ON chat_history(student_id, conversation_id);
+        CREATE INDEX IF NOT EXISTS idx_student_mistakes_student ON student_mistakes(student_id);
+        ",
+    )
+    .map_err(|e| format!("Failed to create indexes: {}", e))?;
+
+    // Documents tables made before teacher review lack these; adding twice just errors.
+    for column in ["original_content", "checked_at"] {
+        let _ = conn.execute(&format!("ALTER TABLE documents ADD COLUMN {column} TEXT NOT NULL DEFAULT ''"), []);
+    }
 
     Ok(())
 }

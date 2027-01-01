@@ -10,38 +10,8 @@ pub fn seed_if_empty(conn: &Connection) -> Result<(), String> {
         return Ok(()); // Already seeded
     }
 
-    // Seed students FIRST (users table has FK to students)
-    conn.execute_batch(
-        "INSERT INTO students (id, full_name, class_level, streak_days, total_points) VALUES
-            ('s1', 'Amina Johnson', 'Pry 5', 0, 0),
-            ('s2', 'David Okonkwo', 'Pry 5', 0, 0),
-            ('s3', 'Grace Peters', 'Pry 6', 0, 0),
-            ('s4', 'Samuel Kehinde', 'Pry 6', 0, 0),
-            ('s5', 'Fatima Bello', 'JSS1', 0, 0);",
-    ).map_err(|e| format!("Failed to seed students: {}", e))?;
-
-    // Seed default teacher account (password: "teacher123")
-    let teacher_hash = bcrypt::hash("teacher123", 10).map_err(|e| e.to_string())?;
-    conn.execute(
-        "INSERT INTO users (id, username, password_hash, full_name, role) VALUES (?1, ?2, ?3, ?4, ?5)",
-        rusqlite::params!["user-teacher-1", "teacher", &teacher_hash, "Mr. Emmanuel", "teacher"],
-    ).map_err(|e| e.to_string())?;
-
-    // Seed student user accounts (password: "student123")
-    let student_hash = bcrypt::hash("student123", 10).map_err(|e| e.to_string())?;
-    let sample_students = vec![
-        ("user-s1", "amina", "Amina Johnson", "s1"),
-        ("user-s2", "david", "David Okonkwo", "s2"),
-        ("user-s3", "grace", "Grace Peters", "s3"),
-        ("user-s4", "samuel", "Samuel Kehinde", "s4"),
-        ("user-s5", "fatima", "Fatima Bello", "s5"),
-    ];
-    for (uid, uname, fname, sid) in &sample_students {
-        conn.execute(
-            "INSERT INTO users (id, username, password_hash, full_name, role, student_id) VALUES (?1, ?2, ?3, ?4, 'student', ?5)",
-            rusqlite::params![uid, uname, &student_hash, fname, sid],
-        ).map_err(|e| e.to_string())?;
-    }
+    // No demo students or accounts are created: a new install starts empty and the
+    // first teacher signs up from the login screen. Only the curriculum is seeded.
 
     // Seed subjects and topics
     conn.execute_batch(
@@ -449,7 +419,7 @@ pub fn seed_if_empty(conn: &Connection) -> Result<(), String> {
 
         -- Default settings
         INSERT OR IGNORE INTO settings (key, value) VALUES
-            ('school_name', 'SkoolBox Demo School'),
+            ('school_name', ''),
             ('tts_voice', 'Ezinne'),
             ('tts_speed', '1.0'),
             ('offline_mode', 'false'),

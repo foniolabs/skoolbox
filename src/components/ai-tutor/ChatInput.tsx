@@ -1,4 +1,4 @@
-import { useState, useRef, useCallback } from 'react';
+import { useState, useRef, useCallback, useEffect } from 'react';
 import { SendHorizontal } from 'lucide-react';
 
 interface ChatInputProps {
@@ -14,11 +14,16 @@ export default function ChatInput({ onSend, disabled = false }: ChatInputProps) 
     const textarea = textareaRef.current;
     if (textarea) {
       textarea.style.height = 'auto';
-      const lineHeight = 24;
-      const maxHeight = lineHeight * 4;
+      const lineHeight = 21;
+      const maxHeight = lineHeight * 5;
       textarea.style.height = `${Math.min(textarea.scrollHeight, maxHeight)}px`;
     }
   }, []);
+
+  // Put the cursor back in the box when Martha has finished answering.
+  useEffect(() => {
+    if (!disabled) textareaRef.current?.focus();
+  }, [disabled]);
 
   const handleSend = () => {
     const trimmed = value.trim();
@@ -38,33 +43,35 @@ export default function ChatInput({ onSend, disabled = false }: ChatInputProps) 
   };
 
   return (
-    <div className="border-t border-gray-200 bg-white p-4">
-      <div className="flex items-end gap-3">
-        <textarea
-          ref={textareaRef}
-          value={value}
-          onChange={(e) => {
-            setValue(e.target.value);
-            adjustHeight();
-          }}
-          onKeyDown={handleKeyDown}
-          placeholder={disabled ? 'AI Tutor is typing...' : 'Ask me anything...'}
-          disabled={disabled}
-          rows={1}
-          className="flex-1 resize-none rounded-xl border border-gray-200 bg-bg-secondary px-4 py-3 text-sm
-            focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary
-            disabled:opacity-50 disabled:cursor-not-allowed
-            placeholder:text-text-muted"
-        />
-        <button
-          onClick={handleSend}
-          disabled={disabled || !value.trim()}
-          className="flex-shrink-0 w-10 h-10 rounded-xl bg-primary text-white flex items-center justify-center
-            hover:bg-primary-dark transition-colors duration-200
-            disabled:opacity-50 disabled:cursor-not-allowed"
-        >
-          <SendHorizontal className="w-5 h-5" />
-        </button>
+    <div className="border-t border-border bg-white px-4 pb-2.5 pt-2.5">
+      <div className="mx-auto w-full max-w-2xl">
+        <div className="flex items-end gap-2 rounded-xl border border-border bg-white p-1.5 shadow-sm transition-colors focus-within:border-primary-dark focus-within:ring-2 focus-within:ring-primary-dark/15">
+          <textarea
+            ref={textareaRef}
+            value={value}
+            onChange={(e) => {
+              setValue(e.target.value);
+              adjustHeight();
+            }}
+            onKeyDown={handleKeyDown}
+            placeholder={disabled ? 'Martha is thinking…' : 'Ask Martha anything…'}
+            aria-label="Message to Martha"
+            disabled={disabled}
+            rows={1}
+            className="max-h-32 flex-1 resize-none bg-transparent px-2 py-1.5 text-[13.5px] text-text-primary
+              placeholder:text-text-muted focus:outline-none disabled:cursor-not-allowed disabled:opacity-60"
+          />
+          <button
+            onClick={handleSend}
+            disabled={disabled || !value.trim()}
+            aria-label="Send message"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary text-white
+              transition-colors hover:bg-primary-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-dark focus-visible:ring-offset-2
+              disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            <SendHorizontal className="h-4 w-4" />
+          </button>
+        </div>
       </div>
     </div>
   );
