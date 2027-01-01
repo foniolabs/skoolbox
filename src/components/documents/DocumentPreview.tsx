@@ -38,6 +38,12 @@ function LineEditor({ value, onDone }: { value: string; onDone: (text: string | 
   )
 }
 
+const optionGrid = {
+  1: '',
+  2: 'sm:grid-cols-2 print:grid-cols-2',
+  4: 'grid-cols-2 sm:grid-cols-4 print:grid-cols-4',
+}
+
 interface Props {
   head: PaperHead
   content: string
@@ -95,7 +101,7 @@ export default function DocumentPreview({ head, content, onCorrect, changed }: P
       {layoutBlocks(content).map((block) => {
         if (block.type === 'options')
           return (
-            <div key={block.line} className={`mb-2 grid break-inside-avoid gap-x-4 pl-7 ${block.columns === 4 ? 'grid-cols-2 sm:grid-cols-4 print:grid-cols-4' : 'sm:grid-cols-2 print:grid-cols-2'}`}>
+            <div key={block.line} className={`mb-3 grid break-inside-avoid gap-x-6 pl-9 ${optionGrid[block.columns]}`}>
               {block.options.map((option) =>
                 line(
                   option.line,
@@ -129,7 +135,7 @@ export default function DocumentPreview({ head, content, onCorrect, changed }: P
           )
         return line(
           block.line,
-          <p className="mb-1 flex gap-2 pl-2">
+          <p className={`mb-1 flex gap-2 pl-2 ${block.keepWithNext ? 'mt-2 font-medium' : ''}`}>
             <span className="min-w-[1.25rem] shrink-0">{block.type === 'bullet' ? '•' : block.marker}</span>
             <span>
               <Runs runs={block.runs} />

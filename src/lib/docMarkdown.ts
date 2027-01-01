@@ -13,7 +13,7 @@ export interface Block {
   line: number
   /** Set on the answer key heading, so pupils can be handed the question pages alone. */
   newPage?: boolean
-  /** Set on a question followed by its options, so a page never ends between them. */
+  /** Set on a question followed by its options: it stands apart, and stays on their page. */
   keepWithNext?: boolean
   runs: Run[]
 }
@@ -50,11 +50,11 @@ export function parseBlocks(source: string): Block[] {
   return blocks
 }
 
-/** Short options A to D that share one or two rows, the way exam papers set them. */
+/** Options A to D set in columns under their question, the way exam papers set them. */
 export interface OptionRow {
   type: 'options'
   line: number
-  columns: 2 | 4
+  columns: 1 | 2 | 4
   options: Block[]
 }
 
@@ -66,12 +66,14 @@ export function layoutBlocks(source: string): (Block | OptionRow)[] {
     const four = blocks.slice(i, i + 4)
     const isSet = four.length === 4 && four.every((b, n) => b.marker?.[0].toUpperCase() === 'ABCD'[n])
     const longest = isSet ? Math.max(...four.map((b) => b.runs.reduce((sum, run) => sum + run.text.length, 0))) : Infinity
-    if (longest > 36) {
-      const asksOptions = /^\d/.test(blocks[i].marker ?? '') && /^A/i.test(blocks[i + 1]?.marker ?? '')
-      out.push(asksOptions ? { ...blocks[i], keepWithNext: true } : blocks[i])
+    if (!isSet) {
+      out.push(blocks[i])
       continue
     }
-    out.push({ type: 'options', line: four[0].line, columns: longest <= 15 ? 4 : 2, options: four })
+    const before = out[out.length - 1]
+    if (before && (before.type === 'number' || before.type === 'text')) out[out.length - 1] = { ...before, keepWithNext: true }
+    // Very long options would be a narrow ribbon of text in two columns.
+    out.push({ type: 'options', line: four[0].line, columns: longest <= 15 ? 4 : longest <= 90 ? 2 : 1, options: four })
     i += 3
   }
   return out

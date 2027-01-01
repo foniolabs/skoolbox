@@ -7,7 +7,8 @@ import { logoForExport, type PaperHead } from '../lib/school'
 import { getSubjects } from '../lib/tauri/commands'
 import {
   cancelGeneration,
-  exportFile,
+  saveAs,
+  type SaveFormat,
   generateDocument,
   kindInfo,
   listDocuments,
@@ -136,6 +137,8 @@ export default function CreatePage({ kind }: { kind: DocumentKind }) {
     // Printed and exported with the document until the teacher has confirmed it.
     note: checkedAt ? '' : 'NOT YET CHECKED BY THE TEACHER',
   }
+  const wordFile: SaveFormat = { extension: 'docx', build: async () => buildDocx(head, content, await logoForExport(school.logo)) }
+  const pdfFile: SaveFormat = { extension: 'pdf', build: async () => buildPdf(head, content, await logoForExport(school.logo)) }
   const review = corrections(original, content)
 
   useEffect(() => {
@@ -346,14 +349,28 @@ export default function CreatePage({ kind }: { kind: DocumentKind }) {
           </p>
         )}
 
+        {busy && kind === 'note' && (
+          <p className="mb-3 rounded-xl bg-white px-3.5 py-2.5 text-[13px] text-text-secondary print:hidden">
+            A full lesson note can take 10 minutes or more on a school laptop. You can read it as it is written.
+          </p>
+        )}
+
         {content && !busy && (
           <div className="z-20 mb-4 lg:sticky lg:top-3 rounded-xl bg-white p-1.5 shadow-card print:hidden">
             <div className="flex flex-wrap items-center gap-1">
               <Tool icon={editing ? Check : Pencil} label={editing ? 'Done editing' : 'Edit'} onClick={() => setEditing((v) => !v)} />
-              <Tool icon={Save} label={dirty ? 'Save changes' : 'Save'} onClick={() => action(async () => (await save(content, docId, checkedAt, original), 'Saved.'))} />
+              <Tool
+                icon={Save}
+                label={dirty ? 'Save changes' : 'Save'}
+                onClick={() => action(async () => {
+                  // Keep the corrections in My Documents; with nothing to correct, choose a folder.
+                  await save(content, docId, checkedAt, original)
+                  return dirty ? 'Saved.' : saveAs(title, [wordFile, pdfFile])
+                })}
+              />
               <span aria-hidden="true" className="mx-1 h-4 w-px bg-border" />
-              <Tool icon={FileDown} label="Word" onClick={() => action(() => logoForExport(school.logo).then((logo) => exportFile(title, 'docx', buildDocx(head, content, logo))))} />
-              <Tool icon={FileText} label="PDF" onClick={() => action(() => logoForExport(school.logo).then((logo) => exportFile(title, 'pdf', buildPdf(head, content, logo))))} />
+              <Tool icon={FileDown} label="Word" onClick={() => action(() => saveAs(title, [wordFile]))} />
+              <Tool icon={FileText} label="PDF" onClick={() => action(() => saveAs(title, [pdfFile]))} />
               <Tool
                 icon={Printer}
                 label="Print"

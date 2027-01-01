@@ -88,16 +88,32 @@ export async function deleteDocument(id: string): Promise<void> {
   localStorage.setItem(WEB_KEY, JSON.stringify(webRead().filter((d) => d.id !== id)))
 }
 
-/** Saves a Word or PDF file and returns a sentence saying where it went. */
-export async function exportFile(name: string, extension: 'docx' | 'pdf', bytes: Uint8Array): Promise<string> {
+export interface SaveFormat {
+  extension: 'docx' | 'pdf'
+  build: () => Uint8Array | Promise<Uint8Array>
+}
+
+/**
+ * Opens the Windows "Save As" window so the teacher picks the folder and name.
+ * The first format is the one offered. Returns a sentence about what happened.
+ */
+export async function saveAs(name: string, formats: SaveFormat[]): Promise<string> {
   if (isTauri) {
-    const path = await call<string>('export_document', { name, extension, bytes: Array.from(bytes) })
-    return `Saved to ${path}`
+    const choice = await call<{ name: string; extension: string } | null>('choose_save_path', {
+      name,
+      extensions: formats.map((f) => f.extension),
+    })
+    if (!choice) return 'Not saved to a folder.'
+    const format = formats.find((f) => f.extension === choice.extension) ?? formats[0]
+    await call('write_chosen_file', { bytes: Array.from(await format.build()) })
+    return `Saved to ${choice.name}`
   }
-  const url = URL.createObjectURL(new Blob([bytes as BlobPart]))
+  // The web demo can only download.
+  const { extension, build } = formats[0]
+  const url = URL.createObjectURL(new Blob([(await build()) as BlobPart]))
   const link = document.createElement('a')
   link.href = url
-  link.download = `${name}.${extension}`
+  link.download = `${name.replace(/[\\/:*?"<>|]+/g, ' ')}.${extension}`
   link.click()
   URL.revokeObjectURL(url)
   return 'Downloaded'

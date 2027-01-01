@@ -19,6 +19,7 @@ interface Style {
   center?: boolean
   newPage?: boolean
   keepNext?: boolean
+  before?: number
   after?: number
   /** Paragraph properties that come before the spacing. */
   extra?: string
@@ -26,13 +27,13 @@ interface Style {
 
 function paragraph(
   runs: Run[],
-  { size = 22, bold = false, italic = false, indent = false, center = false, newPage = false, keepNext = false, after, extra = '' }: Style = {},
+  { size = 22, bold = false, italic = false, indent = false, center = false, newPage = false, keepNext = false, before, after, extra = '' }: Style = {},
 ): string {
   const props =
     (keepNext ? '<w:keepNext/>' : '') +
     (newPage ? '<w:pageBreakBefore/>' : '') +
     extra +
-    `<w:spacing w:after="${after ?? (bold && size > 22 ? 160 : 100)}"/>` +
+    `<w:spacing${before ? ` w:before="${before}"` : ''} w:after="${after ?? (bold && size > 22 ? 160 : 100)}"/>` +
     (indent ? '<w:ind w:left="567" w:hanging="283"/>' : '') +
     (center ? '<w:jc w:val="center"/>' : '')
   const body = runs
@@ -91,20 +92,26 @@ function headXml({ school, letterhead, title, facts, pupilLine, note }: PaperHea
   return parts
 }
 
-/** Options side by side, held in place by tab stops. */
+/** Options in the columns of a table without borders, so long ones wrap inside their column. */
 function optionRows({ columns, options }: OptionRow): string {
-  const step = Math.floor((9638 - 567) / columns)
-  const stops = Array.from({ length: columns - 1 }, (_, i) => `<w:tab w:val="left" w:pos="${567 + step * (i + 1)}"/>`).join('')
+  const width = 9071 // the text width less the indent
+  const column = Math.floor(width / columns)
   const run = (part: Run) => `<w:r><w:rPr>${part.bold ? '<w:b/>' : ''}<w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">${xml(part.text)}</w:t></w:r>`
-  const cell = (option: Block) => [...plain(`${option.marker}  `), ...option.runs].map(run).join('')
-  let out = ''
+  const cell = (option: Block | undefined, last: boolean) =>
+    `<w:tc><w:tcPr><w:tcW w:w="${column}" w:type="dxa"/></w:tcPr>` +
+    `<w:p><w:pPr>${last ? '' : '<w:keepNext/>'}<w:spacing w:after="${last ? 160 : 40}"/><w:ind w:left="340" w:hanging="340"/></w:pPr>` +
+    (option ? [...plain(`${option.marker}  `), ...option.runs].map(run).join('') : '') +
+    '</w:p></w:tc>'
+  let rows = ''
   for (let i = 0; i < options.length; i += columns) {
-    out +=
-      `<w:p><w:pPr>${i + columns < options.length ? '<w:keepNext/>' : ''}<w:tabs>${stops}</w:tabs><w:spacing w:after="${i + columns < options.length ? 40 : 120}"/><w:ind w:left="567"/></w:pPr>` +
-      options.slice(i, i + columns).map(cell).join('<w:r><w:tab/></w:r>') +
-      '</w:p>'
+    const last = i + columns >= options.length
+    rows += '<w:tr><w:trPr><w:cantSplit/></w:trPr>' + Array.from({ length: columns }, (_, n) => cell(options[i + n], last)).join('') + '</w:tr>'
   }
-  return out
+  return (
+    `<w:tbl><w:tblPr><w:tblW w:w="${width}" w:type="dxa"/><w:tblInd w:w="567" w:type="dxa"/><w:tblLayout w:type="fixed"/>` +
+    '<w:tblCellMar><w:left w:w="0" w:type="dxa"/><w:right w:w="170" w:type="dxa"/></w:tblCellMar></w:tblPr>' +
+    `<w:tblGrid>${`<w:gridCol w:w="${column}"/>`.repeat(columns)}</w:tblGrid>${rows}</w:tbl>`
+  )
 }
 
 function documentXml(head: PaperHead, content: string, logo?: LogoFile): string {
@@ -114,7 +121,7 @@ function documentXml(head: PaperHead, content: string, logo?: LogoFile): string 
       if (block.type === 'options') return optionRows(block)
       if (block.type === 'heading') return paragraph(block.runs, { size: 26, bold: true, newPage: block.newPage })
       if (block.type === 'bullet') return paragraph([...plain('•  '), ...block.runs], { indent: true })
-      if (block.type === 'number') return paragraph([...plain(`${block.marker}  `), ...block.runs], { indent: true, keepNext: block.keepWithNext })
+      if (block.type === 'number') return paragraph([...plain(`${block.marker}  `), ...block.runs], { indent: true, keepNext: block.keepWithNext, before: block.keepWithNext ? 80 : 0 })
       return paragraph(block.runs)
     }),
   ]

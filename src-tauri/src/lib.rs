@@ -155,7 +155,8 @@ pub fn run() {
             commands::documents::save_document,
             commands::documents::list_documents,
             commands::documents::delete_document,
-            commands::documents::export_document,
+            commands::save_dialog::choose_save_path,
+            commands::save_dialog::write_chosen_file,
             commands::school::get_school,
             commands::school::save_school,
             // ── Level checks ────────────────────────────────────────────────

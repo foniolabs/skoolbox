@@ -6,7 +6,7 @@ use crate::db::DbState;
 use rusqlite::Connection;
 use serde::{Deserialize, Serialize};
 use std::sync::atomic::{AtomicU64, Ordering};
-use tauri::{ipc::Channel, AppHandle, Manager, State};
+use tauri::{ipc::Channel, State};
 use uuid::Uuid;
 
 /// Bumped by `cancel_generation`; a running generation stops when it changes.
@@ -111,6 +111,139 @@ fn paper_task(req: &DocumentRequest) -> Result<(String, u32), String> {
     Ok((task, (300 + objectives * 65 + essays * 150).min(2600)))
 }
 
+// A small model writes only a page or so when asked for a whole lesson note at
+// once, so a note is written in parts: the opening, one call per teaching point,
+// then the close.
+
+/// How many teaching points a lesson of this length needs.
+fn note_points(minutes: u32) -> usize {
+    match minutes {
+        0..=35 => 3,
+        36..=45 => 4,
+        46..=65 => 5,
+        _ => 6,
+    }
+}
+
+fn note_opening(minutes: u32) -> String {
+    format!(
+        "Write only the opening of a detailed lesson note for a {minutes}-minute period.\n\
+         Use these headings in this order: ## Previous knowledge, ## Objectives, ## Instructional materials, \
+         ## Reference, ## Introduction.\n\
+         Under Reference write only: (teacher to fill in the textbook used).\n\
+         Under Introduction, write how the teacher opens the lesson: two or three questions to ask the class, \
+         the answers to expect, and what the teacher says to lead into the topic.\n\
+         Stop after the Introduction. The content, evaluation and assignment come later."
+    )
+}
+
+/// The teaching points, one to a line, however the model chose to list them.
+fn parse_points(text: &str, wanted: usize) -> Vec<String> {
+    let mut points: Vec<String> = Vec::new();
+    for line in text.lines() {
+        let point = line
+            .trim()
+            .trim_start_matches(|c: char| c.is_ascii_digit() || "-*#•.) ".contains(c))
+            .trim_end_matches(|c: char| "*:. ".contains(c))
+            .replace("**", "");
+        // A line that ends the list's own introduction is not a point.
+        let is_lead_in = line.trim_end().ends_with(':') && points.is_empty();
+        if point.len() > 2 && point.chars().count() <= 90 && !is_lead_in && !points.contains(&point) {
+            points.push(point);
+        }
+    }
+    points.truncate(wanted);
+    points
+}
+
+/// Writes a full lesson note, handing each new piece of text to `send`.
+/// Returns what was written, which is less than a whole note if `keep_going` turns false.
+async fn write_note(
+    model: &str,
+    about: &str,
+    minutes: u32,
+    mut send: impl FnMut(&str),
+    keep_going: impl Fn() -> bool,
+) -> Result<String, String> {
+    let wanted = note_points(minutes);
+    let list = ollama::stream_chat(
+        model,
+        SYSTEM,
+        &format!(
+            "List the {wanted} teaching points, in teaching order, for a {minutes}-minute lesson.\n\
+             Write one short heading on each line and nothing else.\n\n{about}"
+        ),
+        200,
+        |_| keep_going(),
+    )
+    .await?;
+    let mut points = parse_points(&list, wanted);
+    if points.is_empty() {
+        points = vec!["Explanation".to_string(), "Examples".to_string()];
+    }
+    let outline = points.join("; ");
+
+    let mut note = String::new();
+    let mut steps: Vec<(String, String, u32)> =
+        vec![(String::new(), format!("{}\n\n{about}", note_opening(minutes)), 700)];
+    // Sums only where the subject has them; otherwise the model invents some.
+    let subject = about.lines().find(|l| l.starts_with("Subject:")).unwrap_or("").to_lowercase();
+    let sums = ["math", "arithmetic", "physics", "chemistry", "account", "quantitative"].iter().any(|s| subject.contains(s));
+    let working = if sums {
+        "Work each example line by line."
+    } else {
+        "Do not make up sums, figures or statistics."
+    };
+    for (i, point) in points.iter().enumerate() {
+        let heading = if i == 0 { "\n\n## Content\n" } else { "" };
+        let earlier = if i == 0 {
+            "This is the first point, so begin by defining the topic.".to_string()
+        } else {
+            format!(
+                "Already taught: {}. Do not define the topic or explain those again; go straight to what is new.",
+                points[..i].join("; ")
+            )
+        };
+        steps.push((
+            format!("{heading}\n\n### {}. {point}\n\n", i + 1),
+            format!(
+                "You are writing the Content part of a lesson note. The teaching points are: {outline}.\n\
+                 Write only the point \"{point}\", in full, so that a teacher can teach straight from it. {earlier}\n\
+                 Explain it step by step in two or three paragraphs of simple words, explaining any new term. \
+                 Then give one or two examples the pupils know, starting with 'Example:'. {working}\n\
+                 End with a line starting 'Ask the class:' and a line starting 'Expected answer:'.\n\
+                 Write 200 to 300 words. Do not write any headings.\n\n{about}"
+            ),
+            700,
+        ));
+    }
+    steps.push((
+        "\n\n".to_string(),
+        format!(
+            "Write only the close of a lesson note that taught these points: {outline}.\n\
+             Use exactly these headings in this order: ## Summary, ## Class activity, ## Evaluation, ## Assignment.\n\
+             Under Summary put short points pupils can copy. Under Class activity put numbered steps. \
+             Under Evaluation put five numbered questions.\n\n{about}"
+        ),
+        800,
+    ));
+
+    for (heading, prompt, max_tokens) in steps {
+        if !keep_going() {
+            break;
+        }
+        send(&heading);
+        note.push_str(&heading);
+        let text = ollama::stream_chat(model, SYSTEM, &prompt, max_tokens, |piece| {
+            send(piece);
+            keep_going()
+        })
+        .await?;
+        note.push_str(text.trim_end());
+    }
+    Ok(note)
+}
+
 /// The instruction and answer budget for one kind of document.
 fn prompt_for(req: &DocumentRequest) -> Result<(String, u32), String> {
     let about = format!(
@@ -119,16 +252,7 @@ fn prompt_for(req: &DocumentRequest) -> Result<(String, u32), String> {
     );
     let minutes = req.minutes.clamp(20, 120);
     let (task, max_tokens) = match req.kind.as_str() {
-        "note" => (
-            format!(
-                "Write a lesson note for a {minutes}-minute period.\n\
-                 Use these headings in this order: ## Previous knowledge, ## Objectives, ## Instructional materials, \
-                 ## Reference, ## Content, ## Evaluation, ## Assignment.\n\
-                 Under Reference write only: (teacher to fill in the textbook used).\n\
-                 Content must teach the topic clearly with two worked examples. Keep the whole note under 500 words."
-            ),
-            1100,
-        ),
+        "note" => (note_opening(minutes), 700),
         "plan" => (
             format!(
                 "Write a lesson plan for a {minutes}-minute period.\n\
@@ -180,9 +304,18 @@ pub async fn generate_document(
         .ok_or("The AI model is not running yet. Wait a minute and try again, or restart SkoolBox.")?;
 
     let epoch = CANCEL_EPOCH.load(Ordering::SeqCst);
-    ollama::stream_chat(&model, SYSTEM, &prompt, max_tokens, |piece| {
+    let keep_going = || CANCEL_EPOCH.load(Ordering::SeqCst) == epoch;
+    let send = |piece: &str| {
         let _ = on_text.send(piece.to_string());
-        CANCEL_EPOCH.load(Ordering::SeqCst) == epoch
+    };
+    if request.kind == "note" {
+        // Everything after the task in the prompt: the class, topic and reference.
+        let about = prompt.split_once("\n\n").map_or(prompt.as_str(), |(_, rest)| rest);
+        return write_note(&model, about, request.minutes.clamp(20, 120), send, keep_going).await;
+    }
+    ollama::stream_chat(&model, SYSTEM, &prompt, max_tokens, |piece| {
+        send(piece);
+        keep_going()
     })
     .await
 }
@@ -262,39 +395,6 @@ pub fn delete_document(db: State<'_, DbState>, id: String) -> Result<(), String>
     Ok(())
 }
 
-/// A file name that is safe on Windows.
-fn safe_name(name: &str) -> String {
-    let cleaned: String = name
-        .chars()
-        .map(|c| if c.is_alphanumeric() || " -_".contains(c) { c } else { ' ' })
-        .collect();
-    let cleaned: Vec<&str> = cleaned.split_whitespace().collect();
-    let joined: String = cleaned.join(" ").chars().take(80).collect();
-    if joined.is_empty() {
-        "Document".to_string()
-    } else {
-        joined
-    }
-}
-
-/// Write a Word or PDF file to Downloads without replacing an earlier one, and return its path.
-#[tauri::command]
-pub fn export_document(app: AppHandle, name: String, extension: String, bytes: Vec<u8>) -> Result<String, String> {
-    if extension != "docx" && extension != "pdf" {
-        return Err("Only Word and PDF files can be saved.".into());
-    }
-    let dir = app.path().download_dir().map_err(|e| e.to_string())?;
-    let base = safe_name(&name);
-    let mut path = dir.join(format!("{base}.{extension}"));
-    let mut n = 2;
-    while path.exists() {
-        path = dir.join(format!("{base} ({n}).{extension}"));
-        n += 1;
-    }
-    std::fs::write(&path, bytes).map_err(|e| format!("Could not save the file: {e}"))?;
-    Ok(path.display().to_string())
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -320,6 +420,16 @@ mod tests {
         }
         assert!(prompt_for(&request("essay")).is_err());
         assert!(prompt_for(&request("questions")).unwrap().0.contains("20 objective"));
+    }
+
+    #[test]
+    fn longer_lessons_get_more_points_and_the_list_is_cleaned() {
+        assert!(note_points(30) < note_points(40) && note_points(40) < note_points(80));
+        let list = "Here are the points:\n1. **Meaning of pollination**\n- Agents of pollination:\n\n## Self and cross pollination.\n4) Why it matters\n5) Extra";
+        assert_eq!(
+            parse_points(list, 4),
+            ["Meaning of pollination", "Agents of pollination", "Self and cross pollination", "Why it matters"]
+        );
     }
 
     #[test]
@@ -366,31 +476,33 @@ mod tests {
         assert_eq!(all[0].checked_at, "2027-01-01T00:00:00Z");
     }
 
-    #[test]
-    fn file_names_cannot_leave_the_folder() {
-        assert_eq!(safe_name("..\\..\\Water: cycle?"), "Water cycle");
-        assert_eq!(safe_name("///"), "Document");
-    }
-
     /// Needs the local model server running: `cargo test -- --ignored --nocapture`.
     #[tokio::test]
     #[ignore]
     async fn writes_real_documents() {
         let model = ollama::best_installed_model().await.expect("no model");
-        for kind in ["quiz", "note"] {
+        for kind in ["note"] {
             let mut req = request(kind);
             req.class_level = "Pry 5".into();
             (req.objectives, req.essays) = (5, 0);
             let (prompt, max) = prompt_for(&req).unwrap();
             let start = std::time::Instant::now();
             let mut first = None;
-            let text = ollama::stream_chat(&model, SYSTEM, &prompt, max, |_| {
+            let mut mark = |_: &str| {
                 first.get_or_insert_with(|| start.elapsed());
-                true
-            })
-            .await
-            .unwrap();
-            println!("== {kind} ({model}) first words {:?}, total {:?}\n{text}\n", first.unwrap(), start.elapsed());
+            };
+            let text = if kind == "note" {
+                let about = format!("Class: {}\nSubject: {}\nTopic: {}", "Pry 4", "Agricultural Science", "Pollination");
+                write_note(&model, &about, 40, &mut mark, || true).await.unwrap()
+            } else {
+                ollama::stream_chat(&model, SYSTEM, &prompt, max, |piece| {
+                    mark(piece);
+                    true
+                })
+                .await
+                .unwrap()
+            };
+            println!("== {kind} ({model}) first words {:?}, total {:?}, {} words\n{text}\n", first.unwrap(), start.elapsed(), text.split_whitespace().count());
         }
     }
 }

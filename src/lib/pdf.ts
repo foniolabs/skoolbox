@@ -165,24 +165,44 @@ export function buildPdf(head: PaperHead, content: string, logo?: LogoFile, meas
   for (const block of layoutBlocks(content)) {
     if (block.type === 'options') {
       const size = 11
-      const cells = block.options.map((o) => toPdfText(`${o.marker}  ${o.runs.map((run) => run.text).join('')}`))
-      const widest = Math.max(...cells.map((cell) => measure(cell, false, size)))
+      const cells = block.options.map((o) => ({ label: toPdfText(`${o.marker}  `), text: toPdfText(o.runs.map((run) => run.text).join('')) }))
       const room = TEXT_W - 26
-      // Wide letters can need fewer columns than the character count suggests.
-      const columns = [block.columns, 2, 1].find((n) => widest + 10 <= room / n) ?? 1
+      // Wide letters can need more room than the character count suggests.
+      const columns = block.columns === 4 && cells.some((c) => measure(c.label + c.text, false, size) + 10 > room / 4) ? 2 : block.columns
+      const column = room / columns
       for (let i = 0; i < cells.length; i += columns) {
-        if (y - size * 1.4 < MARGIN) {
+        const row = cells.slice(i, i + columns).map(({ label, text }) => {
+          const indent = measure(label, false, size)
+          // Words that do not fit in the column carry on underneath, clear of the letter.
+          const lines = ['']
+          for (const word of text.split(' ')) {
+            const last = lines[lines.length - 1]
+            const longer = last ? `${last} ${word}` : word
+            if (last && measure(longer, false, size) > column - indent - 12) lines.push(word)
+            else lines[lines.length - 1] = longer
+          }
+          return { label, indent, lines }
+        })
+        const height = Math.max(...row.map((cell) => cell.lines.length))
+        if (y - height * size * 1.4 < MARGIN) {
           pages.push([])
           y = PAGE_H - MARGIN
         }
-        y -= size * 1.4
-        cells.slice(i, i + columns).forEach((cell, n) => draw(cell, MARGIN + 26 + (n * room) / columns, false, size))
+        for (let n = 0; n < height; n++) {
+          y -= size * 1.4
+          row.forEach((cell, c) => {
+            const x = MARGIN + 26 + c * column
+            if (n === 0) draw(cell.label, x, false, size)
+            if (cell.lines[n]) draw(cell.lines[n], x + cell.indent, false, size)
+          })
+        }
+        y -= 2
       }
       y -= 6
       continue
     }
     // A question moves to the next page rather than leave its options behind.
-    if (block.type !== 'heading' && block.keepWithNext && y - 80 < MARGIN) {
+    if (block.type !== 'heading' && block.keepWithNext && y - 100 < MARGIN) {
       pages.push([])
       y = PAGE_H - MARGIN
     }
@@ -194,8 +214,14 @@ export function buildPdf(head: PaperHead, content: string, logo?: LogoFile, meas
       }
       y -= 6
       paragraph(block.runs, { size: 13, bold: true, after: 5 })
-    } else if (block.type === 'text') paragraph(block.runs, { size: 11 })
-    else paragraph(block.runs, { size: 11, indent: 26, marker: block.type === 'bullet' ? '•' : block.marker, after: 3 })
+    } else if (block.type === 'text') {
+      if (block.keepWithNext) y -= 5
+      paragraph(block.runs, { size: 11 })
+    }
+    else {
+      if (block.keepWithNext) y -= 5
+      paragraph(block.runs, { size: 11, indent: 26, marker: block.type === 'bullet' ? '•' : block.marker, after: 3 })
+    }
   }
 
   // Objects: 1 catalog, 2 page list, 3 to 5 fonts, the logo if there is one, then a page and its text for each page.

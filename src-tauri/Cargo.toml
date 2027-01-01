@@ -33,5 +33,5 @@ bcrypt = "0.15"
 dotenvy = "0.15"
 
 [target.'cfg(windows)'.dependencies]
-# Job object that stops the AI helper whenever the app ends (see ai/jobobject.rs).
-windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security", "Win32_System_JobObjects"] }
+# "Save As" window (commands/save_dialog.rs), and the job object that stops the AI helper whenever the app ends (see ai/jobobject.rs).
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security", "Win32_System_JobObjects", "Win32_System_Com", "Win32_UI_Controls_Dialogs"] }
