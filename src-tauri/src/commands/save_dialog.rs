@@ -106,7 +106,10 @@ pub async fn choose_save_path(
     #[cfg(windows)]
     let owner = window.hwnd().map_err(|e| e.to_string())?.0 as isize;
     #[cfg(not(windows))]
-    let owner = 0;
+    let owner = {
+        let _ = &window; // only Windows needs the owner window
+        0
+    };
     let folder = app.path().document_dir().ok();
     let name = safe_name(&name);
     let picked = tauri::async_runtime::spawn_blocking(move || ask(owner, folder, &name, &extensions))
